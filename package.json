@@ -8,7 +8,8 @@
     "build": "node scripts/build.js",
     "sync:notion": "node scripts/sync-notion.js",
     "seo": "node scripts/seo.js",
-    "prerender": "node scripts/prerender.js"
+    "prerender": "node scripts/prerender.js",
+    "migrar": "node scripts/migrar.js"
   },
   "author": "",
   "license": "ISC",
@@ -17,5 +18,8 @@
     "@supabase/supabase-js": "^2.119.0",
     "pdf-lib": "^1.17.1"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "pg": "^8.23.1"
+  }
 }

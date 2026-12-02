@@ -65,6 +65,11 @@ Sem a chave configurada o site continua funcionando com os dados locais (sem car
 
 Moderação de comentários: no Table Editor, marque `oculto = true` na linha do comentário.
 
+### Migrações (`npm run migrar`)
+Com `DATABASE_URL` no `.env` (Dashboard → Connect → Session pooler), `npm run migrar` lista as migrações de
+`supabase/migracoes/` que faltam e `npm run migrar -- --aplicar` roda cada uma numa transação. As aplicadas ficam
+registradas em `public.migracoes_aplicadas`; uma rodada à mão no SQL Editor pode ser marcada com `--registrar=010`.
+
 ### Eventos, Cenas e o mapa (migração 005)
 SQL Editor → cole `supabase/migracoes/005-eventos-cenas.sql` → Run. Ela cria `aster.eventos` e `aster.cenas`,
 acrescenta `mapa_x`/`mapa_y` em `aster.cenarios` e as categorias "evento" e "cena" nas criações da comunidade.
