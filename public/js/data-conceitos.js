@@ -5,7 +5,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Atributos Base",
     "categoria": "Conceitos",
     "grupo": "Termos Básicos",
-    "conteudo": "Esses atributos são a base do sistema, eles definem as capacidades dos personagens jogáveis bem como dos não jogáveis, em resumo esses atributos definem desde o dano causado por um ataque durante uma luta até as vantagens que um jogador terá ao realizar um teste. Existem seis atributos base diferentes, cada um abstraindo um tipo de capacidade diferente que os personagens podem ter dentro do sistema, são eles:\n\n## **Corpo**\n\nO atributo Corpo representa as capacidades físicas naturais de um personagem, como força, resistência, constituição e outros aspectos relacionados ao físico. Pense no Corpo como o **hardware**, a parte física que interage diretamente com o mundo ao seu redor. Ele é influenciado por sua Mente e Alma, mas tem seu próprio funcionamento único, responsável pelas Ações físicas que um personagem pode realizar.\n\n#### **Impacto em um personagem com alto Corpo:**\n\nUm personagem com Corpo muito elevado é capaz de feitos sobre-humanos, como erguer grandes pesos, resistir a ferimentos graves e suportar Condições extremas. Ele se destaca em combates físicos, exalando força bruta e durabilidade impressionantes. Para fora de combate um personagem com muito Corpo é excelente em testes que envolvam aptidão física ou confiança nos sentidos.\n\n#### **Mecânicas Relacionadas:**\n\nO atributo Corpo influência diretamente na quantidade de Vida que o personagem terá, tanto o atributo inicial quanto o adquirido por treinamentos são aumentados pelo modificador de Corpo.\n\n## **Mente**\n\nA Mente reflete as capacidades mentais do personagem, incluindo raciocínio, inteligência, tomada de decisões e a habilidade de aprender e reter conhecimentos. Funciona como o **software** do personagem, guiando suas escolhas e definindo como ele interage com o mundo. É a Mente que interpreta e canaliza energias, transformando-as em Ações ou estratégias que o Corpo executa.\n\n#### **Impacto em um personagem com alta Mente:**\n\nCom uma Mente altamente desenvolvida, o personagem é um estrategista brilhante, capaz de resolver problemas complexos rapidamente e compreender situações complicadas em segundos. Para além disso um personagem com muita Mente tem maestria em lidar com situações que exijam tato social e interpretação.\n\n#### **Mecânicas Relacionadas:**\n\nDurante um combate ou qualquer situação que exija organização na hora de agir, o atributo de Mente é o que define a ordem dos Turnos, em caso de empate dentre os valores a decisão fica a critério dos jogadores.\n\n---\n\n## **Alma**\n\nA Alma representa a essência vital de um personagem, sua Energia interior e sua conexão com o que é espiritual ou esotérico. Ela é a base de habilidades como intuição, sexto sentido e sensibilidade mágica. A Alma é aquilo que te mantém vivo, a **Energia que move o ser**, diferenciando o que está vivo do que não está. É algo que não pode ser explicado totalmente, mas é sentido e experimentado.\n\n#### **Impacto em um personagem com alta Alma:**\n\nUm personagem com Alma elevada é um farol de Energia espiritual, sendo capaz de sentir presenças e fenômenos mágicos com extrema clareza. Ele pode se comunicar com entidades espirituais, realizar rituais poderosos e ser um canal perfeito para magia pura. Sua intuição o torna quase impossível de enganar.\n\n#### **Mecânicas Relacionadas:**\n\nO atributo Alma influência diretamente na quantidade de Energia do personagem, tanto o atributo inicial quanto o adquirido por treinamentos são aumentados pelo modificador de Alma.\n\n---\n\n## Destreza\n\nA Destreza mede o quão bem o personagem consegue realizar Ações físicas treinadas. Esse atributo abrange reflexos, precisão e habilidade no uso de armas ou ferramentas. Ele representa o **controle racional da Mente sobre o Corpo**, onde movimentos são feitos com eficiência e precisão, quase como o funcionamento de uma máquina biológica.\n\n#### **Impacto em um personagem com alta **Aptidão**:**\n\nUm personagem extremamente habilidoso é quase imbatível em combate técnico. Seus reflexos são rápidos, sua mira é impecável, e seus movimentos são perfeitos. Tudo isso torna o personagem muito útil, dentro e fora de combate.\n\n#### **Mecânicas Relacionadas:**\n\nO atributo Destreza influência diretamente na quantidade de Reações do usuário e no valor de seu atributo de Esquiva. O valor do modificador de Destreza é somado ao atributo de Esquiva. Enquanto o número de Reações básicas do personagem aumenta de acordo com a proporção abaixo:\n\n| Valor de Destreza | Número de Reações |\n|---|---|\n| 0 | 2 |\n| 1 | 3 |\n| 2 | 3 |\n| 3 | 4 |\n| 4 | 4 |\n| 5 | 5 |\n\nPara valores ausentes da tabela pode se considerar a lógica de que a cada 2 de Destreza aumenta-se o número de Reações em +1.\n\n---\n\n## **Conhecimento**\n\nConhecimento diz respeito ao que o personagem aprendeu ao longo de sua Vida, seja por estudo, prática ou experiências. Esse atributo representa as **memórias e aprendizados acumulados** que moldam a personalidade e a capacidade de resolver problemas. Conhecimento permite que o personagem aplique o que sabe de maneira prática, seja compreendendo o funcionamento de magias ou decifrando enigmas.\n\n#### **Impacto em um personagem com alto Conhecimento:**\n\nCom Conhecimento elevado, o personagem é uma enciclopédia viva, compreendendo desde os mais antigos segredos mágicos até os detalhes mais complexos de uma situação. Ele se torna um guia valioso que consegue usar o conhecimento do passado para resolver situações futuras bem, seja isso dentro ou fora de combate. Num geral esse atributo está mais relacionado a momentos de exploração e interação com o mundo.\n\n#### **Mecânicas Relacionadas:**\n\nO atributo de Conhecimento fornece origens ou cartas extras ao jogador com base na tabela abaixo.\n\n| Valor de Conhecimento | Origem/Carta Extra |\n|---|---|\n| 0 | 0 |\n| 1 | 0 |\n| 2 | 1 |\n| 3 | 1 |\n| 4 | 2 |\n| 5 | 2 |\n\n---\n\n## **Foco**\n\nFoco é a capacidade de concentração e direcionamento de Energia do personagem. Esse atributo reflete a habilidade de manter o controle emocional, exercer vontade, canalizar crenças ou manipular a magia de forma precisa. Pense no Foco como a habilidade de **silenciar distrações externas e internas**, conectando diretamente o Corpo e a Alma. Ele representa aquele estado de concentração máxima em que o personagem ignora o caos ao redor e age com clareza e propósito.\n\n#### **Impacto em um personagem com alto Foco:**\n\nUm personagem com Foco elevado é imperturbável. Ele mantém o controle absoluto de suas emoções, transforma sua força de vontade em um recurso inesgotável e é capaz de realizar feitos extraordinários por pura determinação. Na magia, ele canaliza energias de forma precisa e poderosa, tornando-se um mestre em manipular sua própria essência e alcançar estados de concentração quase sobre-humanos.\n\n# Como Aumentar os Atributos?\n\nÉ possível aumentar os atributos do personagem por meio de itens ou cartas. O meio mais clássico é por meio das Cartas de Treinamento.\n\nCartas de Treinamento",
+    "conteudo": "Esses atributos são a base do sistema, eles definem as capacidades dos personagens jogáveis bem como dos não jogáveis, em resumo esses atributos definem desde o dano causado por um ataque durante uma luta até as vantagens que um jogador terá ao realizar um teste. Existem seis atributos base diferentes, cada um abstraindo um tipo de capacidade diferente que os personagens podem ter dentro do sistema, são eles:\n\n## **Corpo**\n\nO atributo Corpo representa as capacidades físicas naturais de um personagem, como força, resistência, constituição e outros aspectos relacionados ao físico. Pense no Corpo como o **hardware**, a parte física que interage diretamente com o mundo ao seu redor. Ele é influenciado por sua Mente e Alma, mas tem seu próprio funcionamento único, responsável pelas Ações físicas que um personagem pode realizar.\n\n#### **Impacto em um personagem com alto Corpo:**\n\nUm personagem com Corpo muito elevado é capaz de feitos sobre-humanos, como erguer grandes pesos, resistir a ferimentos graves e suportar Condições extremas. Ele se destaca em combates físicos, exalando força bruta e durabilidade impressionantes. Para fora de combate um personagem com muito Corpo é excelente em testes que envolvam aptidão física ou confiança nos sentidos.\n\n#### **Mecânicas Relacionadas:**\n\nO atributo Corpo influência diretamente na quantidade de Vida que o personagem terá, tanto o atributo inicial quanto o adquirido por treinamentos são aumentados pelo modificador de Corpo.\n\n## **Mente**\n\nA Mente reflete as capacidades mentais do personagem, incluindo raciocínio, inteligência, tomada de decisões e a habilidade de aprender e reter conhecimentos. Funciona como o **software** do personagem, guiando suas escolhas e definindo como ele interage com o mundo. É a Mente que interpreta e canaliza energias, transformando-as em Ações ou estratégias que o Corpo executa.\n\n#### **Impacto em um personagem com alta Mente:**\n\nCom uma Mente altamente desenvolvida, o personagem é um estrategista brilhante, capaz de resolver problemas complexos rapidamente e compreender situações complicadas em segundos. Para além disso um personagem com muita Mente tem maestria em lidar com situações que exijam tato social e interpretação.\n\n#### **Mecânicas Relacionadas:**\n\nDurante um combate ou qualquer situação que exija organização na hora de agir, o atributo de Mente é o que define a ordem dos Turnos, em caso de empate dentre os valores a decisão fica a critério dos jogadores.\n\n---\n\n## **Alma**\n\nA Alma representa a essência vital de um personagem, sua Energia interior e sua conexão com o que é espiritual ou esotérico. Ela é a base de habilidades como intuição, sexto sentido e sensibilidade mágica. A Alma é aquilo que te mantém vivo, a **Energia que move o ser**, diferenciando o que está vivo do que não está. É algo que não pode ser explicado totalmente, mas é sentido e experimentado.\n\n#### **Impacto em um personagem com alta Alma:**\n\nUm personagem com Alma elevada é um farol de Energia espiritual, sendo capaz de sentir presenças e fenômenos mágicos com extrema clareza. Ele pode se comunicar com entidades espirituais, realizar rituais poderosos e ser um canal perfeito para magia pura. Sua intuição o torna quase impossível de enganar.\n\n#### **Mecânicas Relacionadas:**\n\nO atributo Alma influência diretamente na quantidade de Energia do personagem, tanto o atributo inicial quanto o adquirido por treinamentos são aumentados pelo modificador de Alma.\n\n---\n\n## Destreza\n\nA Destreza mede o quão bem o personagem consegue realizar Ações físicas treinadas. Esse atributo abrange reflexos, precisão e habilidade no uso de armas ou ferramentas. Ele representa o **controle racional da Mente sobre o Corpo**, onde movimentos são feitos com eficiência e precisão, quase como o funcionamento de uma máquina biológica.\n\n#### **Impacto em um personagem com alta Destreza:**\n\nUm personagem extremamente habilidoso é quase imbatível em combate técnico. Seus reflexos são rápidos, sua mira é impecável, e seus movimentos são perfeitos. Tudo isso torna o personagem muito útil, dentro e fora de combate.\n\n#### **Mecânicas Relacionadas:**\n\nO atributo Destreza influência diretamente na quantidade de Reações do usuário e no valor de seu atributo de Esquiva. O valor do modificador de Destreza é somado ao atributo de Esquiva. Enquanto o número de Reações básicas do personagem aumenta de acordo com a proporção abaixo:\n\n| Valor de Destreza | Número de Reações |\n|---|---|\n| 0 | 2 |\n| 1 | 3 |\n| 2 | 3 |\n| 3 | 4 |\n| 4 | 4 |\n| 5 | 5 |\n\nComo os atributos têm limite natural de 5, a tabela cobre todos os valores normais. Se algum efeito levar a Destreza acima de 5, continue o padrão: +1 Reação a cada 2 pontos (6 → 5, 7 → 6, 8 → 6, 9 → 7…).\n\n---\n\n## **Conhecimento**\n\nConhecimento diz respeito ao que o personagem aprendeu ao longo de sua Vida, seja por estudo, prática ou experiências. Esse atributo representa as **memórias e aprendizados acumulados** que moldam a personalidade e a capacidade de resolver problemas. Conhecimento permite que o personagem aplique o que sabe de maneira prática, seja compreendendo o funcionamento de magias ou decifrando enigmas.\n\n#### **Impacto em um personagem com alto Conhecimento:**\n\nCom Conhecimento elevado, o personagem é uma enciclopédia viva, compreendendo desde os mais antigos segredos mágicos até os detalhes mais complexos de uma situação. Ele se torna um guia valioso que consegue usar o conhecimento do passado para resolver situações futuras bem, seja isso dentro ou fora de combate. Num geral esse atributo está mais relacionado a momentos de exploração e interação com o mundo.\n\n#### **Mecânicas Relacionadas:**\n\nO atributo de Conhecimento fornece origens ou cartas extras ao jogador com base na tabela abaixo.\n\n| Valor de Conhecimento | Origem/Carta Extra |\n|---|---|\n| 0 | 0 |\n| 1 | 0 |\n| 2 | 1 |\n| 3 | 1 |\n| 4 | 2 |\n| 5 | 2 |\n\n---\n\n## **Foco**\n\nFoco é a capacidade de concentração e direcionamento de Energia do personagem. Esse atributo reflete a habilidade de manter o controle emocional, exercer vontade, canalizar crenças ou manipular a magia de forma precisa. Pense no Foco como a habilidade de **silenciar distrações externas e internas**, conectando diretamente o Corpo e a Alma. Ele representa aquele estado de concentração máxima em que o personagem ignora o caos ao redor e age com clareza e propósito.\n\n#### **Impacto em um personagem com alto Foco:**\n\nUm personagem com Foco elevado é imperturbável. Ele mantém o controle absoluto de suas emoções, transforma sua força de vontade em um recurso inesgotável e é capaz de realizar feitos extraordinários por pura determinação. Na magia, ele canaliza energias de forma precisa e poderosa, tornando-se um mestre em manipular sua própria essência e alcançar estados de concentração quase sobre-humanos.\n\n# Modificador e Limite\n\nO modificador de um atributo é o próprio valor do atributo: um personagem com Corpo 3 soma 3 sempre que uma regra pedir o modificador de Corpo.\n\nOs atributos iniciais são definidos pela Raça e pela Classe do personagem, e podem ser aumentados por equipamentos ou cartas. Todo atributo tem um limite natural de 5; apenas efeitos específicos permitem ultrapassá-lo (por exemplo, a Habilidade Inata do Anão).\n\n# Como Aumentar os Atributos?\n\nÉ possível aumentar os atributos do personagem por meio de itens ou cartas. O meio mais clássico é por meio das Cartas de Treinamento.\n\nCartas de Treinamento",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -13,7 +13,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Ação",
     "categoria": "Conceitos",
     "grupo": "Termos Básicos",
-    "conteudo": "( Ações e Reações são usadas para balancear o tempo de jogo durante uma cena de combate ou tensão, durante cenas livre de interação, exploração ou Descanso, os jogadores podem agir livremente.)\n\nO número de Ações de um personagem no geral, define o que o personagem é capaz de fazer durante seu Turno. Ações só podem ser realizadas durante o Turno próprio e estão relacionadas a feitos mais complexos e que normalmente demandariam mais esforço do que os realizados usando [Reações](https://www.notion.so/p/b90f5867e96082f6aa5b81c0a60d2dae). O número base de Ações é 1, mas existem cartas e efeitos específicos que podem permitir a realização de um número maior de Ações.\n\nDurante uma Ação o personagem pode realizar qualquer um dos feitos abaixo (Um feito por Ação):\n\n- Usar uma Carta: O personagem gasta sua Ação para utilizar qualquer carta cujo [modo de uso](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb) seja igual ou inferior à uma Ação.\n- Utilizar um Item: O personagem gasta sua Ação para utilizar qualquer item cujo [modo de uso](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb) seja uma Ação ou inferior.\n- Golpear: O personagem gasta sua Ação para atacar usando a arma Em Mãos, isso pode ser feito com qualquer arma que tenha como [modo de uso](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb) uma Ação ou algo inferior a isso.\n- Se mover: O personagem gasta sua Ação para se mover por até o dobro da distância de seu [Deslocamento](https://www.notion.so/p/d9af5867e96082bebeb301ad9d6b0ff5).( Na prática, é como se fossem realizadas 2 Ações de movimento concatenadas)\n- Agarrar: O personagem gasta sua Ação para se agarrar a um objeto ou criatura que esteja no alcance Corpo a Corpo, infringindo a Condição [Agarrado.](https://www.notion.so/414f5867e9608014883ff8d6a649b170)\n- Realizar um Feito: O personagem descreve um feito simples, em alguns casos o feito descrito pode levar a um teste. O que pode ser realizado com essa Ação é subjetivo mas vale ao jogador o bom senso de tentar apenas o que se é possível fazer em uma pequena janela de tempo.\nO Turno de um jogador é sempre encerrado assim que ele termina de usar suas Ações.",
+    "conteudo": "( Ações e Reações são usadas para balancear o tempo de jogo durante uma cena de combate ou tensão, durante cenas livre de interação, exploração ou Descanso, os jogadores podem agir livremente.)\n\nO número de Ações de um personagem no geral, define o que o personagem é capaz de fazer durante seu Turno. Ações só podem ser realizadas durante o Turno próprio e estão relacionadas a feitos mais complexos e que normalmente demandariam mais esforço do que os realizados usando [Reações](https://www.notion.so/p/b90f5867e96082f6aa5b81c0a60d2dae). O número base de Ações é 1, mas existem cartas e efeitos específicos que podem permitir a realização de um número maior de Ações.\n\nDurante uma Ação o personagem pode realizar qualquer um dos feitos abaixo (Um feito por Ação):\n\n- Usar uma Carta: O personagem gasta sua Ação para utilizar qualquer carta cujo [modo de uso](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb) seja igual ou inferior à uma Ação.\n- Utilizar um Item: O personagem gasta sua Ação para utilizar qualquer item cujo [modo de uso](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb) seja uma Ação ou inferior.\n- Golpear: O personagem gasta sua Ação para atacar usando a arma Em Mãos, isso pode ser feito com qualquer arma que tenha como [modo de uso](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb) uma Ação ou algo inferior a isso.\n- Se mover: O personagem gasta sua Ação para se mover por até o dobro da distância de seu [Deslocamento](https://www.notion.so/p/d9af5867e96082bebeb301ad9d6b0ff5).( Na prática, é como se fossem realizadas 2 Ações de movimento concatenadas)\n- Agarrar: O personagem gasta sua Ação para se agarrar a um objeto ou criatura que esteja no alcance Corpo a Corpo, infligindo a Condição [Agarrado.](https://app.notion.com/p/414f5867e9608014883ff8d6a649b170)\n- Realizar um Feito: O personagem descreve um feito simples, em alguns casos o feito descrito pode levar a um teste. O que pode ser realizado com essa Ação é subjetivo mas vale ao jogador o bom senso de tentar apenas o que se é possível fazer em uma pequena janela de tempo.\nO Turno de um jogador é sempre encerrado assim que ele termina de usar suas Ações.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -21,7 +21,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Reação",
     "categoria": "Conceitos",
     "grupo": "Termos Básicos",
-    "conteudo": "( Ações e Reações são usadas para balancear o tempo de jogo durante uma cena de combate ou tensão, durante cenas livre de interação, exploração ou Descanso, os jogadores podem agir livremente.)\n\nAo contrário das Ações, que só podem ser realizadas durante o Turno próprio do personagem, as Reações podem ser realizadas a qualquer momento durante uma cena, já que o personagem pode escolher reagir a qualquer acontecimento. O número base de Reações de um personagem é 1 mas esse valor varia conforme o atributo de Destreza, além de cartas ou itens que podem aumentar também esse valor.\n\n| Valor de Destreza | Número de Reações |\n|---|---|\n| 0 | 2 |\n| 1 | 3 |\n| 2 | 3 |\n| 3 | 4 |\n| 4 | 4 |\n| 5 | 5 |\n\nDurante uma Reação o personagem pode realizar qualquer um dos feitos abaixo (Um feito por Reação):\n\n- Reação de Defesa: O personagem reage a um ataque que ele receberia, aplicando um Bloqueio ou uma Esquiva.\n  Bloquear: O personagem reduz o dano recebido com base no valor de seu atributo de Bloqueio.\n\n  Esquivar: O personagem força o atacante a realizar um teste de acerto, valores inferiores a seu atributo de [Esquiva](https://www.notion.so/p/890f5867e960833a9b748175fb06b48a) fazem o dano e/ou efeitos do ataque serem anulados. (No caso de um ataque em área o personagem deve se movimentar para fora da Área de Efeito como Reação de Esquiva, a Esquiva falha caso o [Deslocamento](https://www.notion.so/p/d9af5867e96082bebeb301ad9d6b0ff5) seja insuficiente.)\n- Se mover: O personagem gasta sua Reação para se mover por até a distância de seu [Deslocamento](https://www.notion.so/p/d9af5867e96082bebeb301ad9d6b0ff5).\n- Usar uma Carta: O personagem gasta sua Reação para utilizar qualquer carta cujo[ modo de uso](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb) seja igual ou inferior à uma Reação.\n- Usar um Item: O personagem gasta sua Reação para utilizar qualquer item cujo [modo de uso ](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb)seja uma Reação ou inferior.\n- Realizar Feito Simples: O personagem descreve um feito simples, em alguns casos o feito descrito pode levar a um teste. O que pode ser realizado durante uma Reação é subjetivo, mas vale ao jogador o bom senso de que o tempo é ainda menor que de uma Ação, impossibilitando qualquer feito que não seja rápido e/ou fácil.\n### Ordem das Reações:\n\nPara que a cena não perca o controle, as Reações são ordenadas da seguinte maneira.\n\n- Reações sempre ocorrem após a Ação ou evento reagido.\n- Reações de defesa ocorrem unicamente no momento que o dano seria aplicado.\n- Caso mais de uma Reação seja declarada ao mesmo tempo a ordem de acontecimentos prioriza personagens com maior Destreza (Em caso de empate, decide no d6.)\n- Caso uma Reação invalide por qualquer motivo uma Reação subsequente, a Reação invalidada é perdida.\n( Um bom exercício é pedir para os jogadores manifestarem um sinal assim que forem declarar uma Reação.)\n\nExemplo: Um jogador foi atacado por uma criatura e decidiu reagir se movimentando para fora do alcance. Nesse caso o ataque (evento reagido) ocorre primeiro, logo, o jogador recebe o dano e se move após isso.",
+    "conteudo": "( Ações e Reações são usadas para balancear o tempo de jogo durante uma cena de combate ou tensão, durante cenas livre de interação, exploração ou Descanso, os jogadores podem agir livremente.)\n\nAo contrário das Ações, que só podem ser realizadas durante o Turno próprio do personagem, as Reações podem ser realizadas a qualquer momento durante uma cena, já que o personagem pode escolher reagir a qualquer acontecimento. O número base de Reações de um personagem é definido pela Destreza, conforme a tabela abaixo (a mesma de [Atributos Base](https://app.notion.com/p/336f5867e960823ea39b0113099e1e9f)), além de cartas ou itens que podem aumentar também esse valor.\n\n| Valor de Destreza | Número de Reações |\n|---|---|\n| 0 | 2 |\n| 1 | 3 |\n| 2 | 3 |\n| 3 | 4 |\n| 4 | 4 |\n| 5 | 5 |\n\nDurante uma Reação o personagem pode realizar qualquer um dos feitos abaixo (Um feito por Reação):\n\n- Reação de Defesa: O personagem reage a um ataque que ele receberia, aplicando um Bloqueio ou uma Esquiva.\n  Bloquear: O personagem reduz o dano recebido com base no valor de seu atributo de Bloqueio.\n\n  Esquivar: O personagem força o atacante a realizar um teste de acerto, resultados iguais ou inferiores ao seu atributo de [Esquiva](https://app.notion.com/p/890f5867e960833a9b748175fb06b48a) fazem o dano e/ou efeitos do ataque serem anulados (empate erra). No caso de um ataque em área, o personagem deve usar suas Reações para se movimentar para fora da Área de Efeito; caso o número de Reações não seja suficiente para todo o movimento, a Esquiva falha.\n- Se mover: O personagem gasta sua Reação para se mover a distância que desejar, até o limite de seu [Deslocamento](https://app.notion.com/p/d9af5867e96082bebeb301ad9d6b0ff5).\n- Usar uma Carta: O personagem gasta sua Reação para utilizar qualquer carta cujo[ modo de uso](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb) seja igual ou inferior à uma Reação.\n- Usar um Item: O personagem gasta sua Reação para utilizar qualquer item cujo [modo de uso ](https://www.notion.so/22ef5867e96082c3bba58189fb065aeb)seja uma Reação ou inferior.\n- Realizar Feito Simples: O personagem descreve um feito simples, em alguns casos o feito descrito pode levar a um teste. O que pode ser realizado durante uma Reação é subjetivo, mas vale ao jogador o bom senso de que o tempo é ainda menor que de uma Ação, impossibilitando qualquer feito que não seja rápido e/ou fácil.\n### Ordem das Reações:\n\nPara que a cena não perca o controle, as Reações são ordenadas da seguinte maneira.\n\n- Reações sempre ocorrem após a Ação ou evento reagido.\n- Reações de defesa ocorrem unicamente no momento que o dano seria aplicado.\n- Caso mais de uma Reação seja declarada ao mesmo tempo a ordem de acontecimentos prioriza personagens com maior Destreza (Em caso de empate, decide no d6.)\n- Caso uma Reação invalide por qualquer motivo uma Reação subsequente, a Reação invalidada é perdida.\n( Um bom exercício é pedir para os jogadores manifestarem um sinal assim que forem declarar uma Reação.)\n\nExemplo: Um jogador foi atacado por uma criatura e decidiu reagir se movimentando para fora do alcance. Nesse caso o ataque (evento reagido) ocorre primeiro, logo, o jogador recebe o dano e se move após isso.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -29,7 +29,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Bloqueio",
     "categoria": "Conceitos",
     "grupo": "Termos Básicos",
-    "conteudo": "O atributo de Bloqueio representa a resistência a dano do personagem. Esse atributo é aplicado durante a Reação Bloquear, reduzindo o dano do ataque bloqueado conforme o valor do atributo.\n\nO atributo de Bloqueio é definido por:\n\n- Itens: Alguns itens como armaduras ou escudos podem aumentar temporariamente ou de maneira permanente o valor de Bloqueio do personagem.\n- Cartas: Alguns efeitos específicos de cartas podem reduzir o Bloqueio inimigo, aumentar o próprio e dos aliados ou até remover a necessidade do uso de Reações para Bloquear.\nUm Golpe Limpo ou ataque de Dano Verdadeiro, podem ignorar o atributo de Bloqueio durante o cálculo de dano.\n\n## Bloqueio Perene\n\nNormalmente, o atributo de Bloqueio só é aplicado caso o jogador utilize a Reação Bloquear, porém, existem itens e cartas que podem fornecedor o atributo de “Bloqueio Perene”.\n\nO Bloqueio Perene é aplicado a danos mesmo que o jogador não utilize a Reação de bloquear, funciona como o efeito de uma armadura. O valor aplicado nessa redução é apenas o valor descrito como “Bloqueio Perene”, o valor de Bloqueio normal continua sendo aplicado apenas durante a Reação de bloquear.\n\nO Bloqueio Perene anula o efeito de Golpes Limpos quando não há Reações para se defender, porém, cartas que forçam um Golpe Limpo continuam ignorando o Bloqueio mesmo que ele seja perene.",
+    "conteudo": "O atributo de Bloqueio representa a resistência a dano do personagem. Esse atributo é aplicado durante a Reação Bloquear, reduzindo o dano do ataque bloqueado conforme o valor do atributo.\n\nO atributo de Bloqueio é definido por:\n\n- Itens: Alguns itens como armaduras ou escudos podem aumentar temporariamente ou de maneira permanente o valor de Bloqueio do personagem.\n- Cartas: Alguns efeitos específicos de cartas podem reduzir o Bloqueio inimigo, aumentar o próprio e dos aliados ou até remover a necessidade do uso de Reações para Bloquear.\nUm Acerto Limpo ou um ataque de Dano Verdadeiro ignoram o atributo de Bloqueio durante o cálculo de dano (veja abaixo a exceção do Bloqueio Perene).\n\n## Bloqueio Perene\n\nNormalmente, o atributo de Bloqueio só é aplicado caso o jogador utilize a Reação Bloquear, porém, existem itens e cartas que podem fornecer o atributo de “Bloqueio Perene”.\n\nO Bloqueio Perene funciona como um Bloqueio que não gasta Reação: é aplicado a todo dano recebido, como o efeito de uma armadura. O valor aplicado nessa redução é apenas o valor descrito como “Bloqueio Perene”; o valor de Bloqueio normal continua sendo aplicado apenas durante a Reação de bloquear.\n\nQuando o Acerto Limpo acontece porque o alvo está sem Reações, o Bloqueio Perene continua sendo aplicado. Quando o efeito de uma carta obriga um Acerto Limpo, o Bloqueio Perene é ignorado.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -37,7 +37,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Esquiva",
     "categoria": "Conceitos",
     "grupo": "Termos Básicos",
-    "conteudo": "O atributo de Esquiva representa a capacidade do personagem de evitar um ataque ou efeito destinado a ele.\n\nQuando aplicada uma Esquiva, o atacante deve realizar um teste de acerto (o atributo depende do tipo de ataque). O resultado deste teste deve ser superior ao atributo de Esquiva do atacado, caso contrário todo dano e/ou efeitos do ataque são anulados. No caso de um ataque em área o personagem deve se movimentar para fora da Área de Efeito como Reação de Esquiva, a Esquiva falha caso o Deslocamento seja insuficiente, nesses casos podem ser usadas mais de uma Reação para realizar o movimento completo. \n\nO atributo de Esquiva é inicialmente fixo em 6 e pode ser alterado por:\n\n- Itens: Alguns itens como armaduras ou escudos podem aumentar temporariamente ou de maneira permanente o valor de Esquiva do personagem.\n- Cartas: Alguns efeitos específicos de habilidades podem reduzir o Bloqueio inimigo, aumentar o próprio e dos aliados ou até remover a necessidade do uso de Reações para Bloquear.\n- Destreza: Cada ponto no [Atributo de Destreza](https://www.notion.so/p/336f5867e960823ea39b0113099e1e9f) aumenta em 1 a Esquiva.\nUm [Golpe Limpo](https://www.notion.so/p/6cef5867e96083a2991c81b494ff8f18) pode ignorar o atributo de Esquiva, causando dano da mesma maneira. \n\nA Esquiva pode inclusive anular Dano Verdadeiro.\n\nCaso a Esquiva falhe, efeitos de redução de dano como o  [Bloqueio Perene](https://www.notion.so/p/165f5867e96082fb841681cc80bfcd96) ainda são aplicados.",
+    "conteudo": "O atributo de Esquiva representa a capacidade do personagem de evitar um ataque ou efeito destinado a ele. A Esquiva é sempre usada gastando uma [Reação](https://app.notion.com/p/b90f5867e96082f6aa5b81c0a60d2dae): sem Reação, não há Esquiva.\n\nQuando aplicada uma Esquiva, o atacante deve realizar um teste de acerto (o atributo depende do tipo de ataque). O resultado deste teste deve ser superior ao atributo de Esquiva do atacado; em caso de empate ou resultado menor, todo dano e/ou efeitos do ataque são anulados.\n\n## Ataques em Área\n\nPara esquivar de um ataque em área, o personagem deve usar suas Reações para se movimentar para fora da Área de Efeito (cada Reação de movimento segue as regras de [Deslocamento](https://app.notion.com/p/d9af5867e96082bebeb301ad9d6b0ff5)). Caso o número de Reações não seja suficiente para completar todo o movimento, a Esquiva falha.\n\n## Valor de Esquiva\n\nO atributo de Esquiva é inicialmente fixo em 6 e pode ser alterado por:\n\n- Itens: Alguns itens como armaduras ou escudos podem aumentar temporariamente ou de maneira permanente o valor de Esquiva do personagem.\n- Cartas: Alguns efeitos específicos de cartas podem reduzir a Esquiva inimiga, aumentar a própria e a dos aliados.\n- Destreza: Cada ponto no [Atributo de Destreza](https://www.notion.so/p/336f5867e960823ea39b0113099e1e9f) aumenta em 1 a Esquiva.\nUm [Acerto Limpo](https://app.notion.com/p/6cef5867e96083a2991c81b494ff8f18) não pode ser esquivado.\n\nA Esquiva pode inclusive anular Dano Verdadeiro.\n\nCaso a Esquiva falhe, efeitos de redução de dano como o [Bloqueio Perene](https://app.notion.com/p/165f5867e96082fb841681cc80bfcd96) ainda são aplicados.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -61,7 +61,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Deslocamento",
     "categoria": "Conceitos",
     "grupo": "Termos Básicos",
-    "conteudo": "O atributo de Deslocamento define a distância que um personagem pode se mover durante uma Ação de movimento.\n\nAção de movimento: Gasta-se uma [Reação](https://www.notion.so/p/d9af5867e96082bebeb301ad9d6b0ff5) ou[ Ação](https://www.notion.so/p/3cdf5867e9608276a10e011e38271e61) para se mover pela distância exata do Deslocamento, em qualquer direção definida. Caso seja gasta uma Ação pode se considerar o Deslocamento como o dobro do valor normal.\n\n## Como esse valor é definido?\n\nBasicamente o valor inicial é sempre de 3 metros, mas algumas cartas ou efeitos pontuais podem aumentar ou diminuir esse valor. \n\n## Em qual direção o personagem deve se mover?\n\nA direção do movimento é definida por quem estiver controlando o personagem, cabe dizer quem, a depender de algumas Condições como [Voando](https://www.notion.so/414f5867e96080b5bafcd3126554f1d1) ou [Submerso](https://www.notion.so/414f5867e960805d9adee7ffcf2e2029) é possível extrapolar as direções normais e o movimento pode ser feito para cima ou para baixo.",
+    "conteudo": "O atributo de Deslocamento define a distância que um personagem pode se mover durante uma Ação de movimento.\n\nAção de movimento: Gasta-se uma [Reação](https://app.notion.com/p/b90f5867e96082f6aa5b81c0a60d2dae) para se mover a distância que desejar, até o limite do Deslocamento, em qualquer direção possível. Caso seja gasta uma [Ação](https://app.notion.com/p/3cdf5867e9608276a10e011e38271e61), o limite passa a ser o dobro do Deslocamento.\n\n## Como esse valor é definido?\n\nBasicamente o valor inicial é sempre de 3 metros, mas algumas cartas ou efeitos pontuais podem aumentar ou diminuir esse valor. \n\n## Em qual direção o personagem deve se mover?\n\nA direção do movimento é definida por quem estiver controlando o personagem, cabe dizer quem, a depender de algumas Condições como [Voando](https://www.notion.so/414f5867e96080b5bafcd3126554f1d1) ou [Submerso](https://www.notion.so/414f5867e960805d9adee7ffcf2e2029) é possível extrapolar as direções normais e o movimento pode ser feito para cima ou para baixo.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -69,7 +69,23 @@ window.ASTER_CONCEITOS = [
     "nome": "Cicatrizes",
     "categoria": "Conceitos",
     "grupo": "Termos Básicos",
-    "conteudo": "Cicatrizes são as marcas deixada pelos ferimentos de um personagem. Essas marcas se acumulam sempre que o personagem chega a 0 de Vida e entra na Condição [Morrendo](https://www.notion.so/414f5867e96080c9bb94ee4655f581a5) durante um combate ou cena qualquer. \n\nCaso tenha 5 Cicatrizes, o personagem morre instantaneamente ao chegar a 0 de Vida, entrando pela ultima vez na Condição [**Morrendo**](https://www.notion.so/414f5867e96080c9bb94ee4655f581a5).\n\n## É possível remover?\n\nCicatrizes podem ser removidas por efeitos de algumas cartas específicas. O mestre é livre pra inserir na história outros métodos para remover essas Cicatrizes.",
+    "conteudo": "Cicatrizes são as marcas deixada pelos ferimentos de um personagem. Essas marcas se acumulam sempre que o personagem chega a 0 de Vida e entra na Condição [Morrendo](https://www.notion.so/414f5867e96080c9bb94ee4655f581a5) durante um combate ou cena qualquer. \n\n## Limite de Cicatrizes\n\nO limite é de 5 Cicatrizes. O personagem morre quando, já tendo 5 Cicatrizes, receberia a 6ª. Na prática:\n\n- Com 5 Cicatrizes, o personagem morre ao chegar a 0 de Vida, pois entrar em [**Morrendo**](https://app.notion.com/p/414f5867e96080c9bb94ee4655f581a5) marcaria a 6ª Cicatriz.\n- Já em Morrendo, o personagem morre se tiver 5 Cicatrizes e for receber mais uma (por dano sofrido nesse estado, por exemplo).\n## É possível remover?\n\nCicatrizes podem ser removidas por efeitos de algumas cartas específicas. O mestre é livre pra inserir na história outros métodos para remover essas Cicatrizes.",
+    "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
+  },
+  {
+    "slug": "testes-e-vantagem",
+    "nome": "Testes e Vantagem",
+    "categoria": "Conceitos",
+    "grupo": "Termos Básicos",
+    "conteudo": "## Teste\n\nQuando o resultado de algo é incerto, o personagem faz um teste: rola 2d6, soma o modificador do atributo que combina com o que está tentando fazer (Corpo, Mente, Alma, Destreza, Foco ou Conhecimento) e precisa superar um certo valor (a dificuldade), definido pelo mestre ou pelo efeito que pediu o teste.\n\nEm testes de acerto contra uma Esquiva, o valor a superar é a Esquiva do alvo: empate erra.\n\nResistir a algo (um veneno, um empurrão, um efeito mágico) também é um teste. O texto pode chamar isso de salvaguarda, mas não é uma regra separada.\n\n## Vantagem\n\nAo realizar um teste com Vantagem, você rola um d6 a mais e escolhe quais dados serão usados como resultado.\n\n- Teste Normal: rola 2d6 e usa os 2.\n- Vantagem: rola 3d6 e escolhe 2.",
+    "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
+  },
+  {
+    "slug": "resultados-excepcionais",
+    "nome": "Resultados Excepcionais",
+    "categoria": "Conceitos",
+    "grupo": "Termos Básicos",
+    "conteudo": "Ao realizar um teste, caso o resultado do teste seja um par de números repetidos entre 1 e 1 ou 6 e 6, o personagem recebe uma condição.\n\n- 1 e 1: O personagem recebe Desânimo.\n- 6 e 6: O personagem recebe Motivação.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -77,7 +93,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Ação Livre",
     "categoria": "Conceitos",
     "grupo": "Termos de Combate",
-    "conteudo": "Uma Ação que não consome tempo, ao realizar uma Ação Livre o personagem não gasta Ações ou Reações. Apenas cartas específicas com “Modo de Uso” marcado como “Ação Livre” podem ser utilizadas dessa maneira.",
+    "conteudo": "Ação Livre é toda ação que não consome Ações nem Reações para ser feita. Ela pode acontecer no tempo de uso de uma carta (cartas com “Modo de Uso” marcado como “Ação Livre”) ou em resposta a um efeito que permita agir dessa forma, como os testes de Corpo para impedir um movimento em [Agarrado](https://app.notion.com/p/414f5867e9608014883ff8d6a649b170) ou para se soltar de Congelado.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -85,7 +101,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Tipos de Dano",
     "categoria": "Conceitos",
     "grupo": "Termos de Combate",
-    "conteudo": "## Físico\n\n## Elemental\n\n## Especial",
+    "conteudo": "Todo dano pertence a um tipo, e cada tipo pertence a uma categoria. O tipo define o efeito aplicado em um Acerto Crítico (descrito na página de cada tipo).\n\n- Físico: Impacto, Corte e Perfuração.\n- Elemental: Queimadura, Elétrico e Congelamento.\n- Especial: Verdadeiro.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -105,19 +121,27 @@ window.ASTER_CONCEITOS = [
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
-    "slug": "golpe-limpo",
-    "nome": "Golpe Limpo",
+    "slug": "acerto-limpo",
+    "nome": "Acerto Limpo",
     "categoria": "Conceitos",
     "grupo": "Termos de Combate",
-    "conteudo": "Um ataque que não pode ser esquivado ou bloqueado, isso ocorre caso:\n\n- O alvo do ataque não tenha Reações o suficiente para reagir ao ataque.\n- Algum efeito descreve o ataque como sendo um Golpe Limpo. (nesse caso mesmo que o alvo tenha Reações ele não pode usá-las para reagir a esse ataque.)\nTodo tipo de Bloqueio, Esquiva ou qualquer Reação de defesa é ignorado por um Golpe Limpo.",
+    "conteudo": "Um ataque que não pode ser esquivado ou bloqueado com Reações. Isso ocorre caso:\n\n- O alvo do ataque não tenha Reações o suficiente para reagir ao ataque.\n- Algum efeito descreve o ataque como sendo um Acerto Limpo. (Nesse caso, mesmo que o alvo tenha Reações, ele não pode usá-las para reagir a esse ataque.)\nToda Reação de defesa (Bloqueio, Esquiva ou Aparar) é ignorada por um Acerto Limpo.\n\n## Acerto Limpo e Bloqueio Perene\n\n- Quando o Acerto Limpo acontece porque o alvo não tem Reações, o Bloqueio Perene do alvo ainda é aplicado normalmente.\n- Quando o Acerto Limpo é imposto pelo efeito de uma carta, o Bloqueio Perene também é ignorado.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
-    "slug": "golpe-critico",
-    "nome": "Golpe Crítico",
+    "slug": "acerto-critico",
+    "nome": "Acerto Crítico",
     "categoria": "Conceitos",
     "grupo": "Termos de Combate",
-    "conteudo": "Ocorre quando:\n\n- A rolagem de dano tem como resultado seu valor máximo. Ex: dano de 1d6 e o resultado foi 6.\n- Algum efeito ou carta define um Golpe Crítico. (Nesse caso o dano não precisa ser rolado e será igual ao dano máximo possível para aquele ataque.)\nAo receber um Golpe Crítico o alvo recebe o efeito daquele acerto, esse efeito depende do tipo do dano e está descrito em: [Tipos de Dano.](https://www.notion.so/p/8f7f5867e9608213b42d011e0c72ce7b)",
+    "conteudo": "Ocorre quando:\n\n- A rolagem de dano tem como resultado seu valor máximo. Ex: dano de 1d6 e o resultado foi 6. Com mais de um dado, todos precisam sair no máximo: 2d6 precisa somar 12, 3d6 precisa somar 18, e assim por diante.\n- Algum efeito ou carta define um Acerto Crítico. (Nesse caso o dano não precisa ser rolado e será igual ao dano máximo possível para aquele ataque.)\n- Durante um teste de acerto, contra uma Esquiva ou Aparar, o resultado do teste de acerto tem dados com valores repetidos. Ex: 6 e 6, 3 e 3, 1 e 1.\nAo receber um Acerto Crítico o alvo recebe o efeito daquele acerto, esse efeito depende do tipo do dano e está descrito em: [Tipos de Dano.](https://www.notion.so/p/8f7f5867e9608213b42d011e0c72ce7b)",
+    "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
+  },
+  {
+    "slug": "cobertura",
+    "nome": "Cobertura",
+    "categoria": "Conceitos",
+    "grupo": "Termos de Combate",
+    "conteudo": "Uma cobertura é qualquer objeto em cena que possa ser usado como bloqueio, permitindo um personagem se esconder atrás dele. Ao se mover até uma cobertura o personagem pode adquirir a condição Coberto, que faz com que ele tenha vantagem para esquivar de ataques de Médio ou Longo alcance.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
@@ -129,12 +153,76 @@ window.ASTER_CONCEITOS = [
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
   },
   {
+    "slug": "implantar-armadilha",
+    "nome": "Implantar Armadilha",
+    "categoria": "Conceitos",
+    "grupo": "Termos Específicos",
+    "conteudo": "Você implanta uma armadilha onde quiser em um cenário, definindo um gatilho para que ela seja ativada. Personagens e criaturas que explorarem ou passarem pelo ponto em que a armadilha foi implantada podem realizar um teste para perceber a armadilha. A dificuldade desse teste é decidida na implantação, você realiza um teste livre e o resultado do teste é o nível de dificuldade para se perceber a armadilha.\n\n- É necessário ter ou fazer uma armadilha para implementá-la.\n- Ativar o gatilho da armadilha de qualquer que seja a maneira ativa o efeito dela.\n- O jogador que implementa decide o gatilho da armadilha a menos que o gatilho esteja descrito no texto da armadilha.",
+    "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
+  },
+  {
     "slug": "racas-edinianas",
     "nome": "Raças Edinianas",
     "categoria": "Conceitos",
     "grupo": "Termos Narrativos",
     "conteudo": "A principal teoria para o surgimento das diversas raças, conclui que, no passado, existiu uma raça única de seres sencientes, que teriam dado origem ao império de Édin, por esse feito, essa raça foi nomeada como Edinianos ou Edinianos Originários ou até Edinóides\nEsses seres seriam o elo perdido que conecta todas as raças existentes atualmente, elfos, orcs, humanos, Draconatos, infernais, anões e etc.\n\n#### Algumas raças que já foram consideradas como Não-Edinianas:\n\nAsterianos: Por surgirem de uma origem diferente das outras raças e por não conseguirem se reproduzir, os asterianos foram considerados como criaturas por muito tempo, sendo aceitos posteriormente como Raças Edinianas por se comportarem de maneira civilizada e parecida com as outras raças.\n\nGoblins: Não são originais do continentes de Maresia e por muito tempo eles eram considerados como uma raça animalesca e irracional. Até que um estudo proposto por Sydney Nimdaju, revelou que eles possuíam comunicação e organização social definidas, características essas, consideradas próprias de raças Edinianas. A partir dessa constatação, Goblins foram considerados como raças Edinianas.",
     "fonte": "6e5f5867-e960-823a-bf71-010365d3e4a6"
+  },
+  {
+    "slug": "dano-de-corte",
+    "nome": "Dano de Corte",
+    "categoria": "Conceitos",
+    "grupo": "Físico",
+    "conteudo": "Dano causado por cortes como golpes de espadas, machados e qualquer objeto ou efeito cortante.\n\n- **Efeito crítico**: Aplica a Condição[ ](https://www.notion.so/414f5867e96080729311fed2cf9c8d9c)[**Sangramento x 2**](https://www.notion.so/414f5867e96080729311fed2cf9c8d9c)**.**\n- **Tipo de dano: Dano Físico.**",
+    "fonte": "8f7f5867-e960-8213-b42d-011e0c72ce7b"
+  },
+  {
+    "slug": "dano-de-perfuracao",
+    "nome": "Dano de Perfuração",
+    "categoria": "Conceitos",
+    "grupo": "Físico",
+    "conteudo": "Danos que perfuram como espinhos, tiros ou estocadas.\n\n- **Efeito crítico**: Ignora a armadura ou qualquer redução de dano do alvo.\n- **Tipo de dano:** Físico.",
+    "fonte": "8f7f5867-e960-8213-b42d-011e0c72ce7b"
+  },
+  {
+    "slug": "dano-de-impacto",
+    "nome": "Dano de Impacto",
+    "categoria": "Conceitos",
+    "grupo": "Físico",
+    "conteudo": "Dano causado por impactos, porradas, marteladas.\n\n- **Efeito crítico**: Aplica a Condição[ ](https://www.notion.so/414f5867e96080d7ba13f2979f680f15)[**Tontura**](https://www.notion.so/414f5867e96080d7ba13f2979f680f15)**.**\n- **Tipo de dano**: Físico.",
+    "fonte": "8f7f5867-e960-8213-b42d-011e0c72ce7b"
+  },
+  {
+    "slug": "dano-de-queimadura",
+    "nome": "Dano de Queimadura",
+    "categoria": "Conceitos",
+    "grupo": "Elemental",
+    "conteudo": "Dano causado por chamas, calor, raios laser.\n\n- **Efeito crítico**: Aplica a Condição [**Queimando x 2.**](https://www.notion.so/414f5867e9608098b89ac5494265aecc)\n- **Tipo de dano**: **Elemental.**",
+    "fonte": "8f7f5867-e960-8213-b42d-011e0c72ce7b"
+  },
+  {
+    "slug": "dano-de-congelamento",
+    "nome": "Dano de Congelamento",
+    "categoria": "Conceitos",
+    "grupo": "Elemental",
+    "conteudo": "Dano causado por ataques de gelo ou nevascas.\n\n- **Efeito crítico**: Aplica a Condição [**Resfriado.**](https://www.notion.so/414f5867e9608086b18ee38e30cfaeb1)\n- **Tipo de dano**: **Elemental.**",
+    "fonte": "8f7f5867-e960-8213-b42d-011e0c72ce7b"
+  },
+  {
+    "slug": "dano-eletrico",
+    "nome": "Dano Elétrico",
+    "categoria": "Conceitos",
+    "grupo": "Elemental",
+    "conteudo": "Dano causado por descargas elétricas.\n\n- **Efeito crítico**: Aplica a Condição[ ](https://www.notion.so/414f5867e96080c98586ffc0e8b95fb9)[**Paralisia.**](https://www.notion.so/414f5867e96080c98586ffc0e8b95fb9)\n- **Tipo de dano**: **Elemental.**",
+    "fonte": "8f7f5867-e960-8213-b42d-011e0c72ce7b"
+  },
+  {
+    "slug": "dano-verdadeiro",
+    "nome": "Dano Verdadeiro",
+    "categoria": "Conceitos",
+    "grupo": "Especial",
+    "conteudo": "Dano direto na Vida, que ignora qualquer Bloqueio ou redução.\n\n- **Efeito crítico**: O alvo perde 1d6 de [Vida máxima](https://www.notion.so/p/1b3f5867e96082df8d28017b159cfcf9).\n- **Tipo de dano**: Especial.",
+    "fonte": "8f7f5867-e960-8213-b42d-011e0c72ce7b"
   },
   {
     "slug": "combate",
@@ -237,7 +325,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Ritmos",
     "categoria": "Cartas",
     "grupo": "Tipos de Carta",
-    "conteudo": "Cartas musicais, focadas em uma performance artística, precisam ser ativadas e se mantém em efeito enquanto estiverem na Fila de Cooldown. Cada ritmo possui um marcador de ritmo esses marcadores podem ativar efeitos especiais quando combinados com a classe do Bardo.\n\n[Lista](https://www.notion.so/339f5867e96082c4932d01ad0aa7e8d8)",
+    "conteudo": "Cartas musicais, focadas em uma performance artística, precisam ser ativadas e se mantêm em efeito enquanto estiverem na Fila de Cooldown. Enquanto estiver ativa na fila de Cooldown as Ações e Reações usadas para ativar a Carta ficam indisponíveis. Cada carta de Ritmo tem um **marcador de ritmo**, indicado no fim da carta pela cor do símbolo em “Ritmo: {Furioso}”. Existem seis marcadores:\n\n- o Vivaz\n- o Furioso\n- o Melancólico\n- o Suave\n- o Arrepiante\n- o Potente\nMarcadores de ritmos permanecem ativos enquanto a Carta correspondente estiver ativa na Fila de Cooldown. Algumas Cartas como a Habilidade “Musicista” do Bardo podem gerar interações que dependem desses marcadores.\n\n[Lista](https://www.notion.so/339f5867e96082c4932d01ad0aa7e8d8)",
     "fonte": "79bf5867-e960-82cb-b35a-0119616317b5"
   },
   {
@@ -245,7 +333,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Magia",
     "categoria": "Cartas",
     "grupo": "Tipos de Carta",
-    "conteudo": "Magias normalmente envolvem efeitos exotéricos e trazem um custo de Energia que varia conforme o impacto da magia, além disso, cartas de magia em sua maioria não possuem Cooldown. Magias possuem interações com diversas classes, como magos ou enfeitiçados, que podem aprender magias de maneira mais fácil ou até aprimorar magias conhecidas.\n\n[Lista](https://www.notion.so/339f5867e96082c4932d01ad0aa7e8d8)",
+    "conteudo": "Magias normalmente envolvem efeitos exotéricos e são as cartas que mais geram Exaustão: o custo varia conforme o impacto da magia e, em sua maioria, elas não possuem Cooldown. Além do custo, toda Magia pede um **Teste de Ruptura**: Ao usar a carta, o jogador rola um teste com o atributo que preferir contra a sua Exaustão (empate = sucesso). Magias possuem interações com diversas classes, como magos ou enfeitiçados, que podem aprender magias de maneira mais fácil ou até aprimorar magias conhecidas.\n\nResultados do Teste de Ruptura:\n\n- **Sucesso: **a carta é usada normalmente e o custo é somado à Exaustão.\n- **Fracasso: **a carta é usada normalmente, o custo é somado à Exaustão e o jogador rola um dado de Ruptura.\n- **Sucesso Extremo (6 e 6 naturais): **sucesso imediato; a carta é usada normalmente e o custo é subtraído da Exaustão.\n- **Fracasso Extremo (1 e 1 naturais): **fracasso imediato; a carta falha, o custo é somado à Exaustão e o jogador rola um dado de Ruptura.\nA tabela do dado de Ruptura e as regras da Exaustão estão em [Rework na Energia Aster](https://www.notion.so/41ef5867e960801384fede14195e786b).\n\n[Lista](https://www.notion.so/339f5867e96082c4932d01ad0aa7e8d8)",
     "fonte": "79bf5867-e960-82cb-b35a-0119616317b5"
   },
   {
@@ -301,7 +389,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Treinamento",
     "categoria": "Cartas",
     "grupo": "Tipos de Carta",
-    "conteudo": "Cartas de treinamento permitem ao personagem evoluir atributos específicos, desde aumentar a Vida e a Energia, até atributos como Corpo, Alma, Mente, Conhecimento, Destreza e Foco.\n\n[Lista](https://www.notion.so/339f5867e96082c4932d01ad0aa7e8d8)",
+    "conteudo": "Cartas de treinamento permitem ao personagem evoluir atributos específicos, desde aumentar a Vida e a Exaustão máxima, até atributos como Corpo, Alma, Mente, Conhecimento, Destreza e Foco.\n\n[Lista](https://www.notion.so/339f5867e96082c4932d01ad0aa7e8d8)",
     "fonte": "79bf5867-e960-82cb-b35a-0119616317b5"
   },
   {
@@ -413,7 +501,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Imediato",
     "categoria": "Cartas",
     "grupo": "Cooldown",
-    "conteudo": "Cartas de modo de uso imediato ignoram a fila de prioridade de uso, ao ser declarado o uso da carta seu efeito é realizado imediatamente, sem tempo para Reação. Cartas de efeito imediato também não passam pela Fila de Cooldown.",
+    "conteudo": "Efeitos Imediatos ocorrem no momento em que são declarados e não podem ser reagidos: nenhuma Reação pode ser usada em resposta a eles. Cartas de efeito Imediato também não passam pela Fila de Cooldown.",
     "fonte": "0dcf5867-e960-834a-af3b-01c5eac758e3"
   },
   {
@@ -605,7 +693,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Origens",
     "categoria": "Personagem",
     "grupo": "",
-    "conteudo": "Origens são atributos que podem estar presentes em cartas ou em personagens, a presença desse atributo quer dizer coisas diferentes em cada caso, mas esses significados estão relacionados:\n\n## Origem nos Personagens\n\nAs origens em um personagem indicam as origens de carta que aquele personagem pode adicionar ao seu baralho.\n\n## Origem nas Cartas\n\nAs origens de uma carta indicam qual/quais origens um personagem deve ter para poder adicionar aquela carta a seu baralho.\n\nEx: Um personagem com as origens Bardo e Magia de Vento poderá adicionar ao seu baralho, durante a montagem inicial ou upgrade do seu baralho, qualquer carta que pertença a qualquer uma dessas origens.\n\n## Exceções \n\n### Origem Livre\n\nAlgumas cartas possuem a origem “Livre” o que significa que qualquer personagem pode adicionar aquela carta ao seu baralho.\n\n### Cartas de Aprendizado\n\nAlgumas cartas concedem ao personagem a capacidade de aprender habilidades independente da origem, alguns exemplos são: \n\n[Cultista](https://www.notion.so/4b6f5867e96083d39dae0176d25b41eb): Pode adicionar cartas ao seu baralho com base no seu atributo de [Ligação](https://www.notion.so/p/2c8f5867e96082c29a5d013e810ef180).\n\n[Mago](https://www.notion.so/bc9f5867e9608372a4f481ccecec837c): Magos podem adicionar a seu grimório qualquer carta do tipo Magia.\n\n## Como consigo novas origens para o meu personagem?\n\n### Novas Classes\n\nA carta principal de cada classe (que tem o tipo Habilidade Característica) concede ao personagem a origem relacionada com aquela classe, essa carta é de origem livre.\n\n### Cartas\n\nAlgumas cartas específicas podem conceder origens ao serem adicionadas ao baralho do personagem.\n\n## Lista de Origens",
+    "conteudo": "Origens são atributos que podem estar presentes em cartas ou em personagens, a presença desse atributo quer dizer coisas diferentes em cada caso, mas esses significados estão relacionados:\n\n## Origem nos Personagens\n\nAs origens em um personagem indicam as origens de carta que aquele personagem pode adicionar ao seu baralho.\n\n## Origem nas Cartas\n\nAs origens de uma carta indicam qual/quais origens um personagem deve ter para poder adicionar aquela carta a seu baralho.\n\nEx: Um personagem com as origens Bardo e Magia de Vento poderá adicionar ao seu baralho, durante a montagem inicial ou upgrade do seu baralho, qualquer carta que pertença a qualquer uma dessas origens.\n\n## Exceções \n\n### Origem Livre\n\nAlgumas cartas possuem a origem “Livre” o que significa que qualquer personagem pode adicionar aquela carta ao seu baralho.\n\n### Cartas de Aprendizado\n\nAlgumas cartas concedem ao personagem a capacidade de aprender habilidades independente da origem, alguns exemplos são: \n\n[Cultista](https://www.notion.so/4b6f5867e96083d39dae0176d25b41eb): Pode adicionar cartas ao seu baralho com base no seu atributo de [Ligação](https://www.notion.so/p/2c8f5867e96082c29a5d013e810ef180).\n\n[Mago](https://www.notion.so/bc9f5867e9608372a4f481ccecec837c): Magos podem adicionar a seu grimório qualquer carta do tipo Magia.\n\n## Como consigo novas origens para o meu personagem?\n\n### Novas Classes\n\nA carta principal de cada classe (que tem o tipo Habilidade Característica) concede ao personagem a origem relacionada com aquela classe, essa carta é de origem livre.\n\n### Cartas\n\nAlgumas cartas específicas podem conceder origens ao serem adicionadas ao baralho do personagem.",
     "fonte": "d6ef5867-e960-83b1-b8ce-819157ae63cc"
   },
   {
@@ -613,7 +701,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Raças e Classes",
     "categoria": "Personagem",
     "grupo": "",
-    "conteudo": "Essas são as características iniciais mais importantes do personagem, a Classe e Raça iniciais definem quais origens e atributos o personagem irá ter inicialmente.\n\n# Atributos\n\n### Nome\n\nNome da Raça/Classe.\n\n### Descrição\n\nUm texto da Raça/Classe contendo alguns detalhes narrativos e mecânicos.\n\n### Origens Relacionadas\n\nOrigens concedidas pela Raça/Classe ao personagem.\n\n### Atributos Iniciais\n\nAtributos Base concedido pela Raça/Classe ao personagem que a escolher como inicial. (Esses atributos não são concedido novamente casos o personagem adquira outra Raça/Classe após a criação de personagem.)\n\n### Vida Inicial\n\nQuantidade de Vida concedida pela Raça/Classe ao personagem que a escolher como inicial. (Esses atributos não são concedido novamente casos o personagem adquira outra Raça/Classe após a criação de personagem.)\n\n### Energia Inicial\n\nQuantidade de Energia concedida pela Raça/Classe ao personagem que a escolher como inicial. (Esses atributos não são concedido novamente casos o personagem adquira outra Raça/Classe após a criação de personagem.)\n\n### Habilidade Inata/Habilidade Característica \n\nCarta única, que é adquirida ao se obter aquela Raça/Classe. A adição dessa carta no baralho de personagem é obrigatória e representa a presença daquela Raça/Classe na build do personagem.\n\n# Listas",
+    "conteudo": "Essas são as características iniciais mais importantes do personagem, a Classe e Raça iniciais definem quais origens e atributos o personagem irá ter inicialmente.\n\n# Atributos\n\n### Nome\n\nNome da Raça/Classe.\n\n### Descrição\n\nUm texto da Raça/Classe contendo alguns detalhes narrativos e mecânicos.\n\n### Origens Relacionadas\n\nOrigens concedidas pela Raça/Classe ao personagem.\n\n### Atributos Iniciais\n\nAtributos Base concedido pela Raça/Classe ao personagem que a escolher como inicial. (Esses atributos não são concedido novamente casos o personagem adquira outra Raça/Classe após a criação de personagem.)\n\n### Vida Inicial\n\nQuantidade de Vida concedida pela Raça/Classe ao personagem que a escolher como inicial. (Esses atributos não são concedido novamente casos o personagem adquira outra Raça/Classe após a criação de personagem.)\n\n### Habilidade Inata/Habilidade Característica \n\nCarta única, que é adquirida ao se obter aquela Raça/Classe. A adição dessa carta no baralho de personagem é obrigatória e representa a presença daquela Raça/Classe na build do personagem.",
     "fonte": "92ef5867-e960-83fe-86fb-01fa8c9fe06d"
   },
   {
@@ -653,7 +741,15 @@ window.ASTER_CONCEITOS = [
     "nome": "Guardado",
     "categoria": "Personagem",
     "grupo": "Inventário",
-    "conteudo": "Aqui ficam os itens guardados e longe de um alcance fácil, itens que estão dentro da mochila ou de outro tipo de compartimento. Itens armazenados nesses espaços precisam de uma Ação para serem acessados.\n\nQuantidade inicial: 4 Espaços.\n\nExplicação Completa",
+    "conteudo": "Aqui ficam os itens guardados e longe de um alcance fácil, itens que estão dentro da mochila ou de outro tipo de compartimento. Itens armazenados nesses espaços precisam de uma Ação para serem acessados.\n\nQuantidade inicial: 4 Espaços.",
+    "fonte": "ac5f5867-e960-83ec-a9f8-814a8a73f330"
+  },
+  {
+    "slug": "espacos-ocupados",
+    "nome": "Espaços Ocupados",
+    "categoria": "Personagem",
+    "grupo": "Inventário",
+    "conteudo": "Cada item informa quantos espaços ocupa e em qual tipo de espaço precisa estar para ser usado. Não existe uma regra separada de empunhadura: o limite vem do número de espaços.\n\nEx.: uma espada ocupa 1 espaço e precisa estar Em Mãos; um machado ocupa 2 espaços Em Mãos. Como o personagem começa com 2 espaços Em Mãos, a espada e o machado não podem ser usados juntos.",
     "fonte": "ac5f5867-e960-83ec-a9f8-814a8a73f330"
   },
   {
@@ -685,79 +781,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Arma",
     "categoria": "Itens",
     "grupo": "Tipos de Item",
-    "conteudo": "Itens próprios para o combate, podem ser armas de diversos alcances e com diversos modos de uso.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "componente",
-    "nome": "Componente",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Itens que podem ser usados para compor receitas ou rituais.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "veste",
-    "nome": "Veste",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Roupas, armaduras ou acessórios, usados para vestir o personagem.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "consumivel",
-    "nome": "Consumível",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Itens que são gastos ao serem utilizados.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "artefato",
-    "nome": "Artefato",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Um artefato ou relíquia, não necessariamente com uma função específica.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "imovel",
-    "nome": "Imóvel",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Itens que não pode ser carregados normalmente no Inventário.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "protecao",
-    "nome": "Proteção",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Equipamentos voltados para proteção, como escudos por exemplo.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "ferramenta",
-    "nome": "Ferramenta",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Itens que podem ser utilizados como auxiliadores para Ações específicas.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "compartimento",
-    "nome": "Compartimento",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Itens que aumentam o tamanho Inventário.",
-    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
-  },
-  {
-    "slug": "instrumento-musical",
-    "nome": "Instrumento Musical",
-    "categoria": "Itens",
-    "grupo": "Tipos de Item",
-    "conteudo": "Instrumentos musicais de diversos tipos, podem ser tocados por qualquer um, mas possuem sinergia direta com a classe do Bardo.",
+    "conteudo": "Uma arma, corpo a corpo ou de disparo.",
     "fonte": "92af5867-e960-83bb-a504-81c904c99649"
   },
   {
@@ -765,39 +789,159 @@ window.ASTER_CONCEITOS = [
     "nome": "Arma de Caça",
     "categoria": "Itens",
     "grupo": "Tipos de Item",
-    "conteudo": "Armas focadas na caçada, podem ser usadas com armas normais, mas possuem sinergia direta com a classe do Caçados.",
+    "conteudo": "Armas especiais, desenvolvidas e utilizadas por caçadores. Possuem sinergia direta com a classe do Caçador.",
     "fonte": "92af5867-e960-83bb-a504-81c904c99649"
   },
   {
-    "slug": "recarregar-kit",
-    "nome": "Recarregar Kit",
+    "slug": "protecao",
+    "nome": "Proteção",
     "categoria": "Itens",
     "grupo": "Tipos de Item",
-    "conteudo": "Recargas para kits de classes.",
+    "conteudo": "Escudos ou armaduras, equipamentos usados para proteger o corpo.",
     "fonte": "92af5867-e960-83bb-a504-81c904c99649"
   },
   {
-    "slug": "acao-itens",
-    "nome": "Ação (Itens)",
+    "slug": "veste",
+    "nome": "Veste",
     "categoria": "Itens",
-    "grupo": "Modo de Uso dos Itens",
-    "conteudo": "Para ativar seu efeito, o item deve estar em um espaço “Em Mãos” do Inventário e o usuário deve gastar uma Ação.",
-    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
+    "grupo": "Tipos de Item",
+    "conteudo": "Roupas, não necessariamente voltadas para a proteção.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
   },
   {
-    "slug": "reacao-itens",
-    "nome": "Reação (Itens)",
+    "slug": "ferramenta",
+    "nome": "Ferramenta",
     "categoria": "Itens",
-    "grupo": "Modo de Uso dos Itens",
-    "conteudo": "Para ativar seu efeito, o item deve estar em um espaço “Em Mãos” do Inventário e o usuário deve gastar uma Reação.",
-    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
+    "grupo": "Tipos de Item",
+    "conteudo": "Uma ferramenta, pode cumprir funções diversas.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
   },
   {
-    "slug": "em-maos-itens",
-    "nome": "Em Mãos (Itens)",
+    "slug": "compartimento",
+    "nome": "Compartimento",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Bolsas, bainhas e coldres que concedem espaços extras ou de acesso rápido no Inventário.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "instrumento-musical",
+    "nome": "Instrumento Musical",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Instrumentos capazes de criar sons e ritmos. Possuem sinergia direta com a classe do Bardo.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "artefato",
+    "nome": "Artefato",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Um objeto geral criado por trabalho manual, artesanatos, artes, etc.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "engenhoca",
+    "nome": "Engenhoca",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Artefatos em específico que usam algum tipo de mecanismo.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "municao",
+    "nome": "Munição",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Itens utilizados para carregar uma arma ou engenhoca que precisa de munição.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "medicamento",
+    "nome": "Medicamento",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Itens voltados para cura e funções biológicas.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "imovel",
+    "nome": "Imóvel",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Itens grandes demais para serem carregados no Inventário.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "planta",
+    "nome": "Planta",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Material de origem vegetal: frutas, verduras, ervas, sementes, etc.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "fungo",
+    "nome": "Fungo",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Materiais de origem fúngica: cogumelos, esporos, etc.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "animal",
+    "nome": "Animal",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Material de origem animal: pelagens, carnes, ossos.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "mineral",
+    "nome": "Mineral",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Material de origem mineral.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "quimico",
+    "nome": "Químico",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Material químico, natural ou criado.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "antigo",
+    "nome": "Antigo",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Itens antigos, que existem há muito tempo, como relíquias recuperadas.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "magico",
+    "nome": "Mágico",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Itens que possuem certa magia aplicada.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "luxo",
+    "nome": "Luxo",
+    "categoria": "Itens",
+    "grupo": "Tipos de Item",
+    "conteudo": "Itens luxuosos, caros e de prestígio.",
+    "fonte": "92af5867-e960-83bb-a504-81c904c99649"
+  },
+  {
+    "slug": "guardado-itens",
+    "nome": "Guardado (Itens)",
     "categoria": "Itens",
     "grupo": "Modo de Uso dos Itens",
-    "conteudo": "Para ativar seu efeito, o item deve estar em um espaço “Em Mãos” do Inventário.",
+    "conteudo": "Deve estar dentro do Inventário para ser usado.",
     "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
   },
   {
@@ -805,56 +949,80 @@ window.ASTER_CONCEITOS = [
     "nome": "Equipado (Itens)",
     "categoria": "Itens",
     "grupo": "Modo de Uso dos Itens",
-    "conteudo": "Para ativar seu efeito, o item deve estar em um espaço “Equipado” do Inventário.",
+    "conteudo": "Deve estar em um espaço “Equipado” do Inventário para ser usado.",
     "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
   },
   {
-    "slug": "guardado-itens",
-    "nome": "Guardado (Itens)",
+    "slug": "em-maos-itens",
+    "nome": "Em Mãos (Itens)",
     "categoria": "Itens",
     "grupo": "Modo de Uso dos Itens",
-    "conteudo": "Para ativar seu efeito, o item deve estar em um espaço “Guardado” do Inventário.",
+    "conteudo": "Deve estar em um espaço “Em Mãos” do Inventário para ser usado.",
     "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
   },
   {
-    "slug": "duas-maos",
-    "nome": "Duas mãos",
+    "slug": "imovel-itens",
+    "nome": "Imóvel (Itens)",
     "categoria": "Itens",
-    "grupo": "Empunhadura",
-    "conteudo": "Ocupa os dois espaços “Em Mãos” para ser empunhada.",
-    "fonte": "da6f5867-e960-8399-bd4f-8114786cc571"
+    "grupo": "Modo de Uso dos Itens",
+    "conteudo": "Deve estar fora do Inventário para ser usado (itens grandes demais para serem carregados).",
+    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
   },
   {
-    "slug": "mao-e-meia",
-    "nome": "Mão e Meia",
+    "slug": "passivo-itens",
+    "nome": "Passivo (Itens)",
     "categoria": "Itens",
-    "grupo": "Empunhadura",
-    "conteudo": "Ocupa apenas um espaço “Em Mãos” para ser empunhada, porém, não pode ser empunhada juntamente com outra arma. (Pode ser usada junto de escudos por exemplo)",
-    "fonte": "da6f5867-e960-8399-bd4f-8114786cc571"
+    "grupo": "Modo de Uso dos Itens",
+    "conteudo": "O efeito está sempre ativo enquanto o item estiver no Espaço de Uso.",
+    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
   },
   {
-    "slug": "uma-mao",
-    "nome": "Uma mão",
+    "slug": "acao-itens",
+    "nome": "Ação (Itens)",
     "categoria": "Itens",
-    "grupo": "Empunhadura",
-    "conteudo": "Ocupa apenas um espaço “Em Mãos” para ser empunhada.",
-    "fonte": "da6f5867-e960-8399-bd4f-8114786cc571"
+    "grupo": "Modo de Uso dos Itens",
+    "conteudo": "Para ativar o efeito, o usuário gasta uma Ação.",
+    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
   },
   {
-    "slug": "meia-mao",
-    "nome": "Meia mão",
+    "slug": "reacao-itens",
+    "nome": "Reação (Itens)",
     "categoria": "Itens",
-    "grupo": "Empunhadura",
-    "conteudo": "Ocupa apenas um espaço “Em Mãos” para ser empunhada e pode ser utilizada junto de itens “Mão e meia”",
-    "fonte": "da6f5867-e960-8399-bd4f-8114786cc571"
+    "grupo": "Modo de Uso dos Itens",
+    "conteudo": "Para ativar o efeito, o usuário gasta uma Reação.",
+    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
   },
   {
-    "slug": "vestir",
-    "nome": "Vestir",
+    "slug": "acao-livre-itens",
+    "nome": "Ação Livre (Itens)",
     "categoria": "Itens",
-    "grupo": "Empunhadura",
-    "conteudo": "Precisa ser equipado.",
-    "fonte": "da6f5867-e960-8399-bd4f-8114786cc571"
+    "grupo": "Modo de Uso dos Itens",
+    "conteudo": "O efeito é ativado sem gastar Ação nem Reação.",
+    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
+  },
+  {
+    "slug": "sem-uso",
+    "nome": "Sem Uso",
+    "categoria": "Itens",
+    "grupo": "Modo de Uso dos Itens",
+    "conteudo": "O item não tem efeito próprio (materiais, componentes de receita, objetos de valor).",
+    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
+  },
+  {
+    "slug": "duravel",
+    "nome": "Durável",
+    "categoria": "Itens",
+    "grupo": "Modo de Uso dos Itens",
+    "conteudo": "Pode ser usado diversas vezes sem se gastar.",
+    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
+  },
+  {
+    "slug": "consumivel",
+    "nome": "Consumível",
+    "categoria": "Itens",
+    "grupo": "Modo de Uso dos Itens",
+    "conteudo": "É consumido ao ser usado.",
+    "fonte": "07ef5867-e960-8395-bd7a-019a353304c4"
   },
   {
     "slug": "condicoes",
@@ -913,11 +1081,27 @@ window.ASTER_CONCEITOS = [
     "fonte": "d57f5867-e960-83a1-9f8b-814f1b00b0b8"
   },
   {
+    "slug": "acumulo-de-vitoria",
+    "nome": "Acúmulo de Vitória",
+    "categoria": "Condições",
+    "grupo": "Complexas",
+    "conteudo": "Essa Condição é concedida pela classe “Combatente” e pode ser removida como custo para a ativação das Cartas desta classe.",
+    "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
+    "condicao": {
+      "nivel": "Complexa",
+      "descricao": "Essa Condição representa o número de vitórias do combantente.",
+      "remocao": "Removida por Cartas da classe “Combatente”",
+      "maximo": 5,
+      "subtipo": "",
+      "icone": null
+    }
+  },
+  {
     "slug": "agarrado",
     "nome": "Agarrado",
     "categoria": "Condições",
     "grupo": "Complexas",
-    "conteudo": "## Efeito\n\nO alvo fica **preso** a quem o está agarrando e não pode se mover para longe dele.\n\n- **Se o alvo tentar se mover:** quem agarrou pode fazer um **teste de Corpo** como Ação Livre para tentar impedir.\n- **Se quem agarrou se mover:** o alvo pode gastar uma **Reação** para fazer um teste de Corpo e resistir ao movimento. Se resistir, a distância do movimento cai **pela metade**.\n## Agarrar\n\nQualquer um pode usar uma **Ação** para agarrar um alvo. O alvo deve reagir a essa Ação ou recebe esta Condição. Ele pode reagir com qualquer Ação de defesa:\n\n| Defesa | Para o alvo ser Agarrado… |\n|---|---|\n| 🍃 Esquivar | O teste de Corpo de quem agarra deve **superar a Esquiva** do alvo. |\n| 🛡️ Bloquear | O teste deve **superar o Bloqueio** do alvo. |\n| ⚔️ Aparar | O alvo faz um teste para aparar, com base no **teste de Corpo** de quem tentou agarrar. |\n\n## Remoção\n\n> 🔓 A qualquer momento, o alvo pode gastar uma **Reação** para tentar se soltar. Duas coisas podem acontecer:\n\n  - **Quem agarrou gasta uma Reação para impedir:** os dois fazem um conflito de testes de Corpo, e vence o maior resultado. O alvo se solta se vencer.\n  - **Quem agarrou não gasta Reação:** o alvo se solta.\n## Situações especiais\n\nAlgumas criaturas ou NPCs podem ter um **valor de agarrão fixo**, sem fazer teste na hora de agarrar. Também podem existir situações em que quem está agarrando não gasta Reações para impedir o alvo de se soltar.",
+    "conteudo": "## Efeito\n\nO alvo fica **preso** a quem o está agarrando e não pode se mover para longe dele.\n\n- **Se o alvo tentar se mover:** quem agarrou pode fazer um **teste de Corpo** como Ação Livre para tentar impedir.\n- **Se quem agarrou se mover:** o alvo pode gastar uma **Reação** para fazer um teste de Corpo e resistir ao movimento. Se resistir, a distância do movimento cai **pela metade**.\n## Agarrar\n\nQualquer um pode usar uma **Ação** para agarrar um alvo. O alvo deve reagir a essa Ação ou recebe esta Condição. Ele pode reagir com qualquer Reação de defesa:\n\n| Defesa | Para o alvo ser Agarrado… |\n|---|---|\n| 🍃 Esquivar | O teste de Corpo de quem agarra deve **superar a Esquiva** do alvo. |\n| 🛡️ Bloquear | O teste deve **superar o Bloqueio** do alvo. |\n| ⚔️ Aparar (só Samurai) | O alvo faz um teste para aparar, com base no **teste de Corpo** de quem tentou agarrar. |\n\n## Remoção\n\n> 🔓 A qualquer momento, o alvo pode gastar uma **Reação** para tentar se soltar. Duas coisas podem acontecer:\n\n  - **Quem agarrou gasta uma Reação para impedir:** os dois fazem um conflito de testes de Corpo, e vence o maior resultado. O alvo se solta se vencer.\n  - **Quem agarrou não gasta Reação:** o alvo se solta.\n## Situações especiais\n\nAlgumas criaturas ou NPCs podem ter um **valor de agarrão fixo**, sem fazer teste na hora de agarrar. Também podem existir situações em que quem está agarrando não gasta Reações para impedir o alvo de se soltar.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
       "nivel": "Complexa",
@@ -948,11 +1132,11 @@ window.ASTER_CONCEITOS = [
     "slug": "atordoamento",
     "nome": "Atordoamento",
     "categoria": "Condições",
-    "grupo": "Normais",
+    "grupo": "Simples",
     "conteudo": "## Efeito\n\nImpede o uso de **Ações** e de **Reações**.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "Não pode usar ações nem reações.",
       "remocao": "",
       "maximo": null,
@@ -980,11 +1164,11 @@ window.ASTER_CONCEITOS = [
     "slug": "cegueira",
     "nome": "Cegueira",
     "categoria": "Condições",
-    "grupo": "Normais",
+    "grupo": "Simples",
     "conteudo": "## Efeito\n\nTodas as criaturas e objetos em cena estão **Furtivos** para você.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "Todas as criaturas e objetos em cena estão Furtivos para você.",
       "remocao": "",
       "maximo": null,
@@ -1006,6 +1190,22 @@ window.ASTER_CONCEITOS = [
       "maximo": null,
       "subtipo": "Queimando",
       "icone": "🌑"
+    }
+  },
+  {
+    "slug": "coberto",
+    "nome": "Coberto",
+    "categoria": "Condições",
+    "grupo": "Complexas",
+    "conteudo": "Essa condição é concedida sempre que você estiver protegido por uma Cobertura.\n\nEfeito: Sua esquiva aumenta em 1d6 para ataques de Alcance Médio ou Longo.",
+    "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
+    "condicao": {
+      "nivel": "Complexa",
+      "descricao": "Você está escondido atrás de algum objeto.",
+      "remocao": "Ao deixar a cobertura você perde essa condição.",
+      "maximo": 1,
+      "subtipo": "",
+      "icone": null
     }
   },
   {
@@ -1089,51 +1289,51 @@ window.ASTER_CONCEITOS = [
     }
   },
   {
+    "slug": "desanimo",
+    "nome": "Desânimo",
+    "categoria": "Condições",
+    "grupo": "Complexas",
+    "conteudo": "## Efeito\n\nEsta Condição é gasta no seu próximo teste, concedendo um **Fracasso imediato**.\n\n> 🎲 Vale para **ataques**, **salvaguardas** e qualquer rolagem que envolva uma dificuldade a ser superada.\n\n> 💡 Motivação e Desânimo se Anulam",
+    "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
+    "condicao": {
+      "nivel": "Complexa",
+      "descricao": "Essa Condição te faz fracassar automaticamente no seu próximo teste",
+      "remocao": "É Gasto ao ser utilizado.",
+      "maximo": 3,
+      "subtipo": "",
+      "icone": null
+    }
+  },
+  {
     "slug": "envenenamento",
     "nome": "Envenenamento",
     "categoria": "Condições",
-    "grupo": "Normais",
-    "conteudo": "## Efeito\n\nAo ser afetado por esta Condição, você recebe um efeito diferente **dependendo do tipo da toxina** usada. O efeito é **permanente** até que o veneno seja purificado.\n\nAo receber o **terceiro acúmulo** de Envenenamento, o efeito é aumentado: o efeito leve passa a ser o **efeito pesado**.\n\n| Toxina | Efeito leve | Efeito pesado |\n|---|---|---|\n| 🧠 Neurotoxina | Tontura | Atordoamento |\n| 🩸 Citotoxinas | Sangramento 2 | Ferimento Grave |\n| 🫧 Ácido | Queimadura 3 | Queimadura 7 |\n| ⚙️ Metais Pesados | Exaustão | Exaustão Avançada |\n\n## Remoção\n\n> 🌿 Purificar o veneno. Ao purificá-lo, **as Condições causadas por ele também são removidas**, mesmo que sejam complexas.",
+    "grupo": "Simples",
+    "conteudo": "## Efeito\n\nAo ser afetado por esta Condição, você recebe um efeito diferente **dependendo do tipo da toxina** usada. O efeito é **permanente** até que o veneno seja purificado.\n\nAo receber o **terceiro acúmulo** de Envenenamento, o efeito é aumentado: o efeito leve passa a ser o **efeito pesado**.\n\n| Toxina | Efeito leve | Efeito pesado |\n|---|---|---|\n| 🧠 Neurotoxina | Tontura | Atordoamento |\n| 🩸 Citotoxinas | Sangramento 2 | Ferimento Grave |\n| 🫧 Ácido | Queimadura 3 | Queimadura 7 |\n| ⚙️ Metais Pesados | Esgotamento 2 | Esgotamento 5 |\n\n## Remoção\n\n> 🌿 Purificar o veneno. Ao purificá-lo, **as Condições causadas por ele também são removidas**, mesmo que sejam complexas.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "O efeito depende do tipo de toxina e dura até o veneno ser purificado. No terceiro acúmulo, o efeito se torna pesado.",
       "remocao": "Purificar o veneno. Isso também remove as condições causadas por ele, mesmo as complexas.",
-      "maximo": null,
+      "maximo": 3,
       "subtipo": "",
       "icone": "🧪"
     }
   },
   {
-    "slug": "exaustao",
-    "nome": "Exaustão",
+    "slug": "esgotamento",
+    "nome": "Esgotamento",
     "categoria": "Condições",
-    "grupo": "Normais",
-    "conteudo": "## Efeito\n\nVocê fica sem disposição e limitado: **−1 dado em qualquer teste**.",
+    "grupo": "Simples",
+    "conteudo": "Início do turno: Sua exaustão aumenta em 1 para cada acúmulo.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
-      "descricao": "Sem disposição e limitado: −1 dado em qualquer teste.",
+      "nivel": "Simples",
+      "descricao": "Um cansaço que vai se acumulando com o passar o tempo.",
       "remocao": "",
       "maximo": null,
       "subtipo": "",
-      "icone": "😮‍💨"
-    }
-  },
-  {
-    "slug": "exaustao-avancada",
-    "nome": "Exaustão Avançada",
-    "categoria": "Condições",
-    "grupo": "Complexas",
-    "conteudo": "## Efeito\n\nVocê **falha automaticamente** em qualquer teste.\n\n## Remoção\n\n> 🛏️ Passar por um Descanso de **pelo menos 12 horas**.",
-    "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
-    "condicao": {
-      "nivel": "Complexa",
-      "descricao": "Falha automaticamente em qualquer teste.",
-      "remocao": "Passar por um descanso de pelo menos 12 horas.",
-      "maximo": null,
-      "subtipo": "",
-      "icone": "😴"
+      "icone": null
     }
   },
   {
@@ -1172,11 +1372,11 @@ window.ASTER_CONCEITOS = [
     "slug": "imobilizado",
     "nome": "Imobilizado",
     "categoria": "Condições",
-    "grupo": "Normais",
+    "grupo": "Simples",
     "conteudo": "## Efeito\n\n- Não pode **se mover**.\n- Não pode **reagir**.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "Não pode se mover nem reagir.",
       "remocao": "",
       "maximo": null,
@@ -1201,14 +1401,30 @@ window.ASTER_CONCEITOS = [
     }
   },
   {
+    "slug": "marcado-como-presa",
+    "nome": "Marcado como Presa",
+    "categoria": "Condições",
+    "grupo": "Complexas",
+    "conteudo": "Essa Criatura está marcada com Presa de um Caçador.",
+    "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
+    "condicao": {
+      "nivel": "Complexa",
+      "descricao": "Um caçador estudou os movimentos e características dessa criatura, marcando ele como presa para uma caçada.",
+      "remocao": "Deve ser removida pelo caçador.",
+      "maximo": 1,
+      "subtipo": "",
+      "icone": null
+    }
+  },
+  {
     "slug": "molhado",
     "nome": "Molhado",
     "categoria": "Condições",
-    "grupo": "Normais",
+    "grupo": "Simples",
     "conteudo": "## Efeito\n\n- ⚡ **Ataques elétricos:** o dano recebido **aumenta em 1d6**.\n- 🔥 **Ataques de fogo:** o dano recebido **diminui em 1d6**.\n- ❄️ **Resfriado:** se receber a Condição Resfriado, recebe o efeito de **Congelamento**.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "Sofre +1d6 de dano de ataques elétricos e −1d6 de dano de ataques de fogo. Fica Congelado se receber Resfriado.",
       "remocao": "",
       "maximo": null,
@@ -1221,7 +1437,7 @@ window.ASTER_CONCEITOS = [
     "nome": "Morrendo",
     "categoria": "Condições",
     "grupo": "Complexas",
-    "conteudo": "Esta Condição é acionada **automaticamente** quando se chega a **0 de Vida**.\n\n## Efeito\n\n- Ao entrar neste estado, **marque uma Cicatriz**.\n- Todo dano recebido é **anulado**. No lugar do dano, marque **1 Cicatriz** (ou **2** no caso de um Golpe Crítico).\n- Você é **incapaz de agir ou reagir** normalmente neste estado.\n> ⚔️ **Regra opcional:** enquanto você estiver neste estado, qualquer um pode gastar uma **Ação** para abatê-lo instantaneamente.\n\n## Remoção\n\n> ❤️ Finalizar o Turno com **Vida maior que 0**.",
+    "conteudo": "Esta Condição é acionada **automaticamente** quando se chega a **0 de Vida**.\n\n## Efeito\n\n- Ao entrar neste estado, **marque uma Cicatriz**.\n- Todo dano recebido é **anulado**. No lugar do dano, marque **1 Cicatriz** (ou **2** no caso de um Acerto Crítico).\n- Você é **incapaz de agir ou reagir** normalmente neste estado.\n- Se você já tem **5 Cicatrizes** e receberia mais uma, você **morre** (veja Cicatrizes).\n- Sem cura, você **permanece em Morrendo até o fim da cena**.\n> ⚔️ **Regra opcional:** enquanto você estiver neste estado, qualquer um pode gastar uma **Ação** para abatê-lo instantaneamente.\n\n## Remoção\n\n> ❤️ Finalizar o Turno com **Vida maior que 0**.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
       "nivel": "Complexa",
@@ -1237,13 +1453,13 @@ window.ASTER_CONCEITOS = [
     "nome": "Motivação",
     "categoria": "Condições",
     "grupo": "Complexas",
-    "conteudo": "## Efeito\n\nVocê pode **gastar** esta Condição para ter **sucesso imediato** em um teste à sua escolha.\n\n> 🎲 Vale para **ataques**, **salvaguardas** e qualquer rolagem que envolva uma dificuldade a ser superada.",
+    "conteudo": "## Efeito\n\nVocê pode **gastar** esta Condição para rolar 1d6 e utilizar o resultado a seu favor, o resultado desse dado pode ser somado a um teste, somado a um dano causado ou até reduzido de um dano sofrido, pode ser usado em qualquer situação envolvendo uma rolagem.\n\nCada acúmulo equivale a 1d6 e eles podem ser usados simultaneamente.\n\n> 🎲 Vale para **ataques**, **salvaguardas** e qualquer rolagem que envolva uma dificuldade a ser superada.\n\n> 💡 Motivação e Desânimo se Anulam",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
       "nivel": "Complexa",
-      "descricao": "Gaste esta condição para ter sucesso imediato em um teste à sua escolha.",
+      "descricao": "Gaste esta condição para ter dados extras para rolagens diversas.",
       "remocao": "É gasta ao ser usada.",
-      "maximo": null,
+      "maximo": 3,
       "subtipo": "",
       "icone": "✨"
     }
@@ -1252,11 +1468,11 @@ window.ASTER_CONCEITOS = [
     "slug": "paralisia",
     "nome": "Paralisia",
     "categoria": "Condições",
-    "grupo": "Normais",
+    "grupo": "Simples",
     "conteudo": "## Efeito\n\n- O atributo **Destreza** se torna igual a **0**.\n- Não pode realizar **Ações de movimento**.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "Destreza se torna 0. Não pode realizar ações de movimento.",
       "remocao": "",
       "maximo": null,
@@ -1268,11 +1484,11 @@ window.ASTER_CONCEITOS = [
     "slug": "queimando",
     "nome": "Queimando",
     "categoria": "Condições",
-    "grupo": "Normais",
+    "grupo": "Simples",
     "conteudo": "## Efeito\n\n- **Fim do Turno:** o alvo sofre **1 de dano de fogo** para cada acúmulo de Queimando.\n- Curas recebidas têm seu valor **reduzido pela metade**.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "No fim do turno, sofre 1 de dano de fogo para cada acúmulo. Curas recebidas são reduzidas pela metade.",
       "remocao": "",
       "maximo": null,
@@ -1300,11 +1516,11 @@ window.ASTER_CONCEITOS = [
     "slug": "sangramento",
     "nome": "Sangramento",
     "categoria": "Condições",
-    "grupo": "Normais",
+    "grupo": "Simples",
     "conteudo": "## Efeito\n\n**Fim do Turno:** o alvo sofre **1 de Dano Verdadeiro** para cada acúmulo de Sangramento.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "No fim do turno, o alvo sofre 1 de dano verdadeiro para cada acúmulo de Sangramento.",
       "remocao": "",
       "maximo": null,
@@ -1364,14 +1580,14 @@ window.ASTER_CONCEITOS = [
     "slug": "tontura",
     "nome": "Tontura",
     "categoria": "Condições",
-    "grupo": "Normais",
-    "conteudo": "## Efeito\n\nImpede o uso de **Reações**.",
+    "grupo": "Simples",
+    "conteudo": "## Efeito\n\nImpede o uso de **Reações**.\n\nAcúmulo 2: Causa Atordoamento por 1 Turno. Remove todos os Acúmulos de Tontura.",
     "fonte": "381ba432-3d84-4fe1-9ffa-45c7a91d596c",
     "condicao": {
-      "nivel": "Normal",
+      "nivel": "Simples",
       "descricao": "Não pode usar reações.",
       "remocao": "",
-      "maximo": null,
+      "maximo": 2,
       "subtipo": "",
       "icone": "💫"
     }
@@ -1393,4 +1609,4 @@ window.ASTER_CONCEITOS = [
     }
   }
 ];
-window.ASTER_TERMOS = [{"forma":"Habilidades Características","slug":"habilidade-caracteristica"},{"forma":"Habilidade Característica","slug":"habilidade-caracteristica"},{"forma":"Hierarquia de Tempo","slug":"hierarquia-de-tempo"},{"forma":"Condições Complexas","slug":"condicoes-complexas"},{"forma":"Habilidades Inatas","slug":"habilidade-inata"},{"forma":"Cartas de Descanso","slug":"cartas-de-descanso"},{"forma":"Correntes de Vento","slug":"corrente-de-vento"},{"forma":"Cenas de Entreato","slug":"cenas-de-entreato"},{"forma":"Carta de Descanso","slug":"cartas-de-descanso"},{"forma":"Múltiplas Classes","slug":"multiplas-classes"},{"forma":"Condições Simples","slug":"condicoes-simples"},{"forma":"Condição Complexa","slug":"condicoes-complexas"},{"forma":"Exaustão Avançada","slug":"exaustao-avancada"},{"forma":"Ferimentos Graves","slug":"ferimento-grave"},{"forma":"Corrente de Vento","slug":"corrente-de-vento"},{"forma":"Maldição de Morte","slug":"maldicao-de-morte"},{"forma":"Danos Elementais","slug":"tipos-de-dano"},{"forma":"Fila de Cooldown","slug":"fila-de-cooldown"},{"forma":"Repouso Completo","slug":"repouso-completo"},{"forma":"Cena de Entreato","slug":"cenas-de-entreato"},{"forma":"Habilidade Inata","slug":"habilidade-inata"},{"forma":"Condição Simples","slug":"condicoes-simples"},{"forma":"Superaquecimento","slug":"superaquecer"},{"forma":"Cristais de Mana","slug":"cristal-de-mana"},{"forma":"Bloqueio Perene","slug":"bloqueio-perene"},{"forma":"Dano Verdadeiro","slug":"tipos-de-dano"},{"forma":"Golpes Críticos","slug":"golpe-critico"},{"forma":"Raças Edinianas","slug":"racas-edinianas"},{"forma":"Efeitos em Área","slug":"efeitos-em-area"},{"forma":"Múltiplas Raças","slug":"multiplas-racas"},{"forma":"Ferimento Grave","slug":"ferimento-grave"},{"forma":"Chamas Sombrias","slug":"chamas-sombrias"},{"forma":"Cristal de Mana","slug":"cristal-de-mana"},{"forma":"Atributos Base","slug":"atributos-base"},{"forma":"Esquiva Perene","slug":"esquiva-perene"},{"forma":"Dano Elemental","slug":"tipos-de-dano"},{"forma":"Efeito em Área","slug":"efeitos-em-area"},{"forma":"Área de Efeito","slug":"efeitos-em-area"},{"forma":"Superaquecidos","slug":"superaquecer"},{"forma":"Superaquecidas","slug":"superaquecer"},{"forma":"Atributo Base","slug":"atributos-base"},{"forma":"Tipos de Dano","slug":"tipos-de-dano"},{"forma":"Danos Físicos","slug":"tipos-de-dano"},{"forma":"Golpes Limpos","slug":"golpe-limpo"},{"forma":"Golpe Crítico","slug":"golpe-critico"},{"forma":"Raça Ediniana","slug":"racas-edinianas"},{"forma":"Repouso Curto","slug":"repouso-curto"},{"forma":"Corpo a Corpo","slug":"corpo-a-corpo"},{"forma":"Acesso Rápido","slug":"acesso-rapido"},{"forma":"Envenenamento","slug":"envenenamento"},{"forma":"Superaquecido","slug":"superaquecer"},{"forma":"Superaquecida","slug":"superaquecer"},{"forma":"Conhecimento","slug":"atributos-base","contexto":true},{"forma":"Ações Livres","slug":"acao-livre"},{"forma":"Deslocamento","slug":"deslocamento"},{"forma":"Tipo de Dano","slug":"tipos-de-dano"},{"forma":"Treinamentos","slug":"treinamento"},{"forma":"Modos de Uso","slug":"modo-de-uso"},{"forma":"Imobilizados","slug":"imobilizado"},{"forma":"Imobilizadas","slug":"imobilizado"},{"forma":"Atordoamento","slug":"atordoamento"},{"forma":"Congelamento","slug":"congelado"},{"forma":"Superaquecer","slug":"superaquecer"},{"forma":"Resfriamento","slug":"resfriamento-resfriado"},{"forma":"Dano Físico","slug":"tipos-de-dano"},{"forma":"Golpe Limpo","slug":"golpe-limpo"},{"forma":"Treinamento","slug":"treinamento"},{"forma":"Modo de Uso","slug":"modo-de-uso"},{"forma":"Sangramento","slug":"sangramento"},{"forma":"Imobilizado","slug":"imobilizado"},{"forma":"Imobilizada","slug":"imobilizado"},{"forma":"Queimaduras","slug":"queimando"},{"forma":"Paralisados","slug":"paralisia"},{"forma":"Paralisadas","slug":"paralisia"},{"forma":"Envenenados","slug":"envenenamento"},{"forma":"Envenenadas","slug":"envenenamento"},{"forma":"Furtividade","slug":"furtivo"},{"forma":"Ação Livre","slug":"acao-livre"},{"forma":"Cicatrizes","slug":"cicatrizes"},{"forma":"Inventário","slug":"inventario"},{"forma":"Mão e Meia","slug":"mao-e-meia"},{"forma":"Queimadura","slug":"queimando"},{"forma":"Paralisado","slug":"paralisia"},{"forma":"Paralisada","slug":"paralisia"},{"forma":"Atordoados","slug":"atordoamento"},{"forma":"Atordoadas","slug":"atordoamento"},{"forma":"Envenenado","slug":"envenenamento"},{"forma":"Envenenada","slug":"envenenamento"},{"forma":"Congelados","slug":"congelado"},{"forma":"Congeladas","slug":"congelado"},{"forma":"Derrubados","slug":"derrubado"},{"forma":"Derrubadas","slug":"derrubado"},{"forma":"Conectados","slug":"conectado"},{"forma":"Conectadas","slug":"conectado"},{"forma":"Resfriados","slug":"resfriamento-resfriado"},{"forma":"Resfriadas","slug":"resfriamento-resfriado"},{"forma":"Bloqueios","slug":"bloqueio"},{"forma":"Uso Único","slug":"uso-unico"},{"forma":"Uso Livre","slug":"uso-livre"},{"forma":"Raridades","slug":"raridade"},{"forma":"Evoluções","slug":"evolucao"},{"forma":"Equipados","slug":"equipado"},{"forma":"Equipadas","slug":"equipado"},{"forma":"Guardados","slug":"guardado"},{"forma":"Guardadas","slug":"guardado"},{"forma":"Duas Mãos","slug":"duas-maos"},{"forma":"Condições","slug":"condicoes"},{"forma":"Sangrando","slug":"sangramento"},{"forma":"Queimando","slug":"queimando"},{"forma":"Paralisia","slug":"paralisia"},{"forma":"Atordoado","slug":"atordoamento"},{"forma":"Atordoada","slug":"atordoamento"},{"forma":"Congelado","slug":"congelado"},{"forma":"Congelada","slug":"congelado"},{"forma":"Agarrados","slug":"agarrado"},{"forma":"Agarradas","slug":"agarrado"},{"forma":"Derrubado","slug":"derrubado"},{"forma":"Derrubada","slug":"derrubado"},{"forma":"Motivação","slug":"motivacao"},{"forma":"Amputados","slug":"amputado"},{"forma":"Amputadas","slug":"amputado"},{"forma":"Sufocando","slug":"sufocando"},{"forma":"Conectado","slug":"conectado"},{"forma":"Conectada","slug":"conectado"},{"forma":"Submersos","slug":"submerso"},{"forma":"Submersas","slug":"submerso"},{"forma":"Resfriado","slug":"resfriamento-resfriado"},{"forma":"Resfriada","slug":"resfriamento-resfriado"},{"forma":"Selamento","slug":"condicoes"},{"forma":"Destreza","slug":"atributos-base","contexto":true},{"forma":"Bloqueio","slug":"bloqueio"},{"forma":"Esquivas","slug":"esquiva"},{"forma":"Cicatriz","slug":"cicatrizes"},{"forma":"Disparos","slug":"disparo"},{"forma":"Cooldown","slug":"cooldown"},{"forma":"Descanso","slug":"descanso"},{"forma":"Entreato","slug":"cenas-de-entreato"},{"forma":"Raridade","slug":"raridade"},{"forma":"Receitas","slug":"receita"},{"forma":"Passivas","slug":"passivo"},{"forma":"Passivos","slug":"passivo"},{"forma":"Evolução","slug":"evolucao"},{"forma":"Si Mesmo","slug":"si-mesmo"},{"forma":"Equipado","slug":"equipado"},{"forma":"Equipada","slug":"equipado"},{"forma":"Guardado","slug":"guardado"},{"forma":"Guardada","slug":"guardado"},{"forma":"Meia Mão","slug":"meia-mao"},{"forma":"Condição","slug":"condicoes"},{"forma":"Molhados","slug":"molhado"},{"forma":"Molhadas","slug":"molhado"},{"forma":"Cegueira","slug":"cegueira"},{"forma":"Exaustão","slug":"exaustao"},{"forma":"Exaustos","slug":"exaustao"},{"forma":"Exaustas","slug":"exaustao"},{"forma":"Agarrado","slug":"agarrado"},{"forma":"Agarrada","slug":"agarrado"},{"forma":"Morrendo","slug":"morrendo"},{"forma":"Furtivos","slug":"furtivo"},{"forma":"Furtivas","slug":"furtivo"},{"forma":"Amputado","slug":"amputado"},{"forma":"Amputada","slug":"amputado"},{"forma":"Submerso","slug":"submerso"},{"forma":"Submersa","slug":"submerso"},{"forma":"Reações","slug":"reacao"},{"forma":"Esquiva","slug":"esquiva"},{"forma":"Energia","slug":"energia"},{"forma":"Disparo","slug":"disparo"},{"forma":"Ligação","slug":"ligacao"},{"forma":"Rodadas","slug":"rodadas"},{"forma":"Origens","slug":"origens"},{"forma":"Em Mãos","slug":"em-maos"},{"forma":"Rituais","slug":"ritual"},{"forma":"Receita","slug":"receita"},{"forma":"Passivo","slug":"passivo"},{"forma":"Passiva","slug":"passivo"},{"forma":"Em Cena","slug":"em-cena"},{"forma":"Em Área","slug":"efeitos-em-area"},{"forma":"Uma Mão","slug":"uma-mao"},{"forma":"Tontura","slug":"tontura"},{"forma":"Molhado","slug":"molhado"},{"forma":"Molhada","slug":"molhado"},{"forma":"Exausto","slug":"exaustao"},{"forma":"Exausta","slug":"exaustao"},{"forma":"Furtivo","slug":"furtivo"},{"forma":"Furtiva","slug":"furtivo"},{"forma":"Reação","slug":"reacao"},{"forma":"Turnos","slug":"turnos"},{"forma":"Rodada","slug":"rodadas"},{"forma":"Origem","slug":"origens"},{"forma":"Magias","slug":"magia"},{"forma":"Ritual","slug":"ritual"},{"forma":"Ritmos","slug":"ritmos"},{"forma":"Tontos","slug":"tontura"},{"forma":"Tontas","slug":"tontura"},{"forma":"Voando","slug":"voando"},{"forma":"Corpo","slug":"atributos-base","contexto":true},{"forma":"Mente","slug":"atributos-base","contexto":true},{"forma":"Ações","slug":"acao"},{"forma":"Turno","slug":"turnos"},{"forma":"Pausa","slug":"pausa"},{"forma":"Magia","slug":"magia"},{"forma":"Ritmo","slug":"ritmos"},{"forma":"Tonto","slug":"tontura"},{"forma":"Tonta","slug":"tontura"},{"forma":"Cegos","slug":"cegueira"},{"forma":"Cegas","slug":"cegueira"},{"forma":"Carga","slug":"carga","evitar":"\\s*(?::|Inicial|M[aá]x)"},{"forma":"Alma","slug":"atributos-base","contexto":true},{"forma":"Foco","slug":"atributos-base","contexto":true},{"forma":"Ação","slug":"acao"},{"forma":"Vida","slug":"vida"},{"forma":"Cego","slug":"cegueira"},{"forma":"Cega","slug":"cegueira"}];
+window.ASTER_TERMOS = [{"forma":"Habilidades Características","slug":"habilidade-caracteristica"},{"forma":"Habilidade Característica","slug":"habilidade-caracteristica"},{"forma":"Hierarquia de Tempo","slug":"hierarquia-de-tempo"},{"forma":"Condições Complexas","slug":"condicoes-complexas"},{"forma":"Habilidades Inatas","slug":"habilidade-inata"},{"forma":"Cartas de Descanso","slug":"cartas-de-descanso"},{"forma":"Correntes de Vento","slug":"corrente-de-vento"},{"forma":"Cenas de Entreato","slug":"cenas-de-entreato"},{"forma":"Carta de Descanso","slug":"cartas-de-descanso"},{"forma":"Múltiplas Classes","slug":"multiplas-classes"},{"forma":"Condições Simples","slug":"condicoes-simples"},{"forma":"Condição Complexa","slug":"condicoes-complexas"},{"forma":"Exaustão Avançada","slug":"condicoes"},{"forma":"Ferimentos Graves","slug":"ferimento-grave"},{"forma":"Corrente de Vento","slug":"corrente-de-vento"},{"forma":"Maldição de Morte","slug":"maldicao-de-morte"},{"forma":"Danos Elementais","slug":"tipos-de-dano"},{"forma":"Acertos Críticos","slug":"acerto-critico"},{"forma":"Fila de Cooldown","slug":"fila-de-cooldown"},{"forma":"Repouso Completo","slug":"repouso-completo"},{"forma":"Cena de Entreato","slug":"cenas-de-entreato"},{"forma":"Habilidade Inata","slug":"habilidade-inata"},{"forma":"Condição Simples","slug":"condicoes-simples"},{"forma":"Superaquecimento","slug":"superaquecer"},{"forma":"Cristais de Mana","slug":"cristal-de-mana"},{"forma":"Bloqueio Perene","slug":"bloqueio-perene"},{"forma":"Dano Verdadeiro","slug":"tipos-de-dano"},{"forma":"Raças Edinianas","slug":"racas-edinianas"},{"forma":"Efeitos em Área","slug":"efeitos-em-area"},{"forma":"Múltiplas Raças","slug":"multiplas-racas"},{"forma":"Ferimento Grave","slug":"ferimento-grave"},{"forma":"Chamas Sombrias","slug":"chamas-sombrias"},{"forma":"Cristal de Mana","slug":"cristal-de-mana"},{"forma":"Atributos Base","slug":"atributos-base"},{"forma":"Esquiva Perene","slug":"esquiva-perene"},{"forma":"Dano Elemental","slug":"tipos-de-dano"},{"forma":"Acertos Limpos","slug":"acerto-limpo"},{"forma":"Acerto Crítico","slug":"acerto-critico"},{"forma":"Efeito em Área","slug":"efeitos-em-area"},{"forma":"Área de Efeito","slug":"efeitos-em-area"},{"forma":"Superaquecidos","slug":"superaquecer"},{"forma":"Superaquecidas","slug":"superaquecer"},{"forma":"Atributo Base","slug":"atributos-base"},{"forma":"Tipos de Dano","slug":"tipos-de-dano"},{"forma":"Danos Físicos","slug":"tipos-de-dano"},{"forma":"Raça Ediniana","slug":"racas-edinianas"},{"forma":"Repouso Curto","slug":"repouso-curto"},{"forma":"Corpo a Corpo","slug":"corpo-a-corpo"},{"forma":"Acesso Rápido","slug":"acesso-rapido"},{"forma":"Envenenamento","slug":"envenenamento"},{"forma":"Superaquecido","slug":"superaquecer"},{"forma":"Superaquecida","slug":"superaquecer"},{"forma":"Conhecimento","slug":"atributos-base","contexto":true},{"forma":"Ações Livres","slug":"acao-livre"},{"forma":"Deslocamento","slug":"deslocamento"},{"forma":"Tipo de Dano","slug":"tipos-de-dano"},{"forma":"Acerto Limpo","slug":"acerto-limpo"},{"forma":"Treinamentos","slug":"treinamento"},{"forma":"Modos de Uso","slug":"modo-de-uso"},{"forma":"Imobilizados","slug":"imobilizado"},{"forma":"Imobilizadas","slug":"imobilizado"},{"forma":"Atordoamento","slug":"atordoamento"},{"forma":"Congelamento","slug":"congelado"},{"forma":"Superaquecer","slug":"superaquecer"},{"forma":"Resfriamento","slug":"resfriamento-resfriado"},{"forma":"Dano Físico","slug":"tipos-de-dano"},{"forma":"Treinamento","slug":"treinamento"},{"forma":"Modo de Uso","slug":"modo-de-uso"},{"forma":"Sangramento","slug":"sangramento"},{"forma":"Imobilizado","slug":"imobilizado"},{"forma":"Imobilizada","slug":"imobilizado"},{"forma":"Queimaduras","slug":"queimando"},{"forma":"Paralisados","slug":"paralisia"},{"forma":"Paralisadas","slug":"paralisia"},{"forma":"Envenenados","slug":"envenenamento"},{"forma":"Envenenadas","slug":"envenenamento"},{"forma":"Furtividade","slug":"furtivo"},{"forma":"Ação Livre","slug":"acao-livre"},{"forma":"Cicatrizes","slug":"cicatrizes"},{"forma":"Inventário","slug":"inventario"},{"forma":"Queimadura","slug":"queimando"},{"forma":"Paralisado","slug":"paralisia"},{"forma":"Paralisada","slug":"paralisia"},{"forma":"Atordoados","slug":"atordoamento"},{"forma":"Atordoadas","slug":"atordoamento"},{"forma":"Envenenado","slug":"envenenamento"},{"forma":"Envenenada","slug":"envenenamento"},{"forma":"Congelados","slug":"congelado"},{"forma":"Congeladas","slug":"congelado"},{"forma":"Derrubados","slug":"derrubado"},{"forma":"Derrubadas","slug":"derrubado"},{"forma":"Conectados","slug":"conectado"},{"forma":"Conectadas","slug":"conectado"},{"forma":"Resfriados","slug":"resfriamento-resfriado"},{"forma":"Resfriadas","slug":"resfriamento-resfriado"},{"forma":"Bloqueios","slug":"bloqueio"},{"forma":"Vantagens","slug":"testes-e-vantagem"},{"forma":"Uso Único","slug":"uso-unico"},{"forma":"Uso Livre","slug":"uso-livre"},{"forma":"Raridades","slug":"raridade"},{"forma":"Evoluções","slug":"evolucao"},{"forma":"Equipados","slug":"equipado"},{"forma":"Equipadas","slug":"equipado"},{"forma":"Guardados","slug":"guardado"},{"forma":"Guardadas","slug":"guardado"},{"forma":"Condições","slug":"condicoes"},{"forma":"Sangrando","slug":"sangramento"},{"forma":"Queimando","slug":"queimando"},{"forma":"Paralisia","slug":"paralisia"},{"forma":"Atordoado","slug":"atordoamento"},{"forma":"Atordoada","slug":"atordoamento"},{"forma":"Congelado","slug":"congelado"},{"forma":"Congelada","slug":"congelado"},{"forma":"Agarrados","slug":"agarrado"},{"forma":"Agarradas","slug":"agarrado"},{"forma":"Derrubado","slug":"derrubado"},{"forma":"Derrubada","slug":"derrubado"},{"forma":"Motivação","slug":"motivacao"},{"forma":"Amputados","slug":"amputado"},{"forma":"Amputadas","slug":"amputado"},{"forma":"Sufocando","slug":"sufocando"},{"forma":"Conectado","slug":"conectado"},{"forma":"Conectada","slug":"conectado"},{"forma":"Submersos","slug":"submerso"},{"forma":"Submersas","slug":"submerso"},{"forma":"Resfriado","slug":"resfriamento-resfriado"},{"forma":"Resfriada","slug":"resfriamento-resfriado"},{"forma":"Selamento","slug":"condicoes"},{"forma":"Destreza","slug":"atributos-base","contexto":true},{"forma":"Bloqueio","slug":"bloqueio"},{"forma":"Esquivas","slug":"esquiva"},{"forma":"Cicatriz","slug":"cicatrizes"},{"forma":"Vantagem","slug":"testes-e-vantagem"},{"forma":"Disparos","slug":"disparo"},{"forma":"Cooldown","slug":"cooldown"},{"forma":"Descanso","slug":"descanso"},{"forma":"Entreato","slug":"cenas-de-entreato"},{"forma":"Raridade","slug":"raridade"},{"forma":"Receitas","slug":"receita"},{"forma":"Passivas","slug":"passivo"},{"forma":"Passivos","slug":"passivo"},{"forma":"Evolução","slug":"evolucao"},{"forma":"Si Mesmo","slug":"si-mesmo"},{"forma":"Equipado","slug":"equipado"},{"forma":"Equipada","slug":"equipado"},{"forma":"Guardado","slug":"guardado"},{"forma":"Guardada","slug":"guardado"},{"forma":"Condição","slug":"condicoes"},{"forma":"Molhados","slug":"molhado"},{"forma":"Molhadas","slug":"molhado"},{"forma":"Cegueira","slug":"cegueira"},{"forma":"Exaustão","slug":"condicoes"},{"forma":"Exaustos","slug":"condicoes"},{"forma":"Exaustas","slug":"condicoes"},{"forma":"Agarrado","slug":"agarrado"},{"forma":"Agarrada","slug":"agarrado"},{"forma":"Morrendo","slug":"morrendo"},{"forma":"Furtivos","slug":"furtivo"},{"forma":"Furtivas","slug":"furtivo"},{"forma":"Amputado","slug":"amputado"},{"forma":"Amputada","slug":"amputado"},{"forma":"Submerso","slug":"submerso"},{"forma":"Submersa","slug":"submerso"},{"forma":"Reações","slug":"reacao"},{"forma":"Esquiva","slug":"esquiva"},{"forma":"Energia","slug":"energia"},{"forma":"Disparo","slug":"disparo"},{"forma":"Ligação","slug":"ligacao"},{"forma":"Rodadas","slug":"rodadas"},{"forma":"Origens","slug":"origens"},{"forma":"Em Mãos","slug":"em-maos"},{"forma":"Rituais","slug":"ritual"},{"forma":"Receita","slug":"receita"},{"forma":"Passivo","slug":"passivo"},{"forma":"Passiva","slug":"passivo"},{"forma":"Em Cena","slug":"em-cena"},{"forma":"Em Área","slug":"efeitos-em-area"},{"forma":"Tontura","slug":"tontura"},{"forma":"Molhado","slug":"molhado"},{"forma":"Molhada","slug":"molhado"},{"forma":"Exausto","slug":"condicoes"},{"forma":"Exausta","slug":"condicoes"},{"forma":"Furtivo","slug":"furtivo"},{"forma":"Furtiva","slug":"furtivo"},{"forma":"Reação","slug":"reacao"},{"forma":"Turnos","slug":"turnos"},{"forma":"Rodada","slug":"rodadas"},{"forma":"Origem","slug":"origens"},{"forma":"Magias","slug":"magia"},{"forma":"Ritual","slug":"ritual"},{"forma":"Ritmos","slug":"ritmos"},{"forma":"Tontos","slug":"tontura"},{"forma":"Tontas","slug":"tontura"},{"forma":"Voando","slug":"voando"},{"forma":"Corpo","slug":"atributos-base","contexto":true},{"forma":"Mente","slug":"atributos-base","contexto":true},{"forma":"Ações","slug":"acao"},{"forma":"Turno","slug":"turnos"},{"forma":"Pausa","slug":"pausa"},{"forma":"Magia","slug":"magia"},{"forma":"Ritmo","slug":"ritmos"},{"forma":"Tonto","slug":"tontura"},{"forma":"Tonta","slug":"tontura"},{"forma":"Cegos","slug":"cegueira"},{"forma":"Cegas","slug":"cegueira"},{"forma":"Carga","slug":"carga","evitar":"\\s*(?::|Inicial|M[aá]x)"},{"forma":"Alma","slug":"atributos-base","contexto":true},{"forma":"Foco","slug":"atributos-base","contexto":true},{"forma":"Ação","slug":"acao"},{"forma":"Vida","slug":"vida"},{"forma":"Cego","slug":"cegueira"},{"forma":"Cega","slug":"cegueira"}];

@@ -4,3 +4,4 @@ data/comments.json
 .claude/
 data/notion-export/
 data/padronizacao*.md
+dist/

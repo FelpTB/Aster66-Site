@@ -50,7 +50,9 @@ window.CatalogoSimples = (() => {
       $("lista").innerHTML = visiveis.slice(0, limite).map((x, i) => window.AsterUI.cardEntidade({
         idx: i, simbolo: simbolo ? simbolo(x) : (x.icone && x.icone.length <= 4 ? esc(x.icone) : window.monograma(x.nome)),
         nome: x.nome, sub: sub(x), texto: resumoDe(x),
-      })).join("") || `<p class="empty">${DADOS.length ? "Nada encontrado com esses filtros." : "Ainda não há nada neste catálogo."}</p>`;
+      })).join("") || (DADOS.length ? `<p class="empty">Nada encontrado com esses filtros.</p>`
+        : `<div class="vazio-breve"><span class="tag">Em breve</span><p>Este catálogo ainda está sendo escrito. As entradas aparecem aqui assim que forem publicadas.</p></div>`);
+      raiz.classList.toggle("catalogo-vazio", !DADOS.length);
       $("mais").hidden = visiveis.length <= limite;
     }
 

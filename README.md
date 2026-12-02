@@ -158,8 +158,23 @@ vão para a coluna `extras` (JSON) e aparecem como aviso — para virarem coluna
 
 Site: https://felptb.github.io/Aster66-Site/
 
-O GitHub Pages só serve arquivos estáticos, então o que vai para o ar é a pasta `public/`.
-O workflow `.github/workflows/pages.yml` publica automaticamente a cada push na branch `main`.
+O GitHub Pages só serve arquivos estáticos. O workflow `.github/workflows/pages.yml` roda a cada push na branch `main`:
+copia `public/` para `dist/`, **pré-renderiza** as páginas de conteúdo e publica `dist/`.
+
+### Pré-renderização (buscadores e prévias de link)
+
+`npm run prerender` abre cada página num Chrome sem interface (`--dump-dom`), espera os dados do Supabase e grava no HTML
+o conteúdo dos elementos marcados com `data-prerender` (listas de cartas, conceitos, personagens, países…). No navegador o JS
+substitui esse conteúdo ao carregar, então **só marque contêineres que o JS preenche por inteiro (`innerHTML`)** — nunca um que
+recebe `insertAdjacentHTML`/`append`. Páginas na lista `PAGINAS` de `scripts/prerender.js`. Se o Chrome faltar ou uma página
+falhar, ela sai sem pré-renderização e o deploy continua. Para testar localmente a versão gerada:
+`npm run prerender` e depois `SITE_DIR=dist PORT=5174 node server.js` (ou a configuração `aster-dist` do preview).
+
+### SEO
+
+Títulos, descrições, canonical, Open Graph/Twitter e o `sitemap.xml` vêm de `scripts/seo.js` (tabela `P`).
+Depois de mudar um título ou criar uma página, rode `npm run seo` (pode rodar quantas vezes quiser). A imagem de
+compartilhamento é `public/img/og-aster66.png` (1200×630).
 
 Antes de commitar mudanças de biblioteca ou de chave, rode:
 

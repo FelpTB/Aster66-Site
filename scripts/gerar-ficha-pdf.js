@@ -135,7 +135,7 @@ const W = 595.28, H = 841.89, M = 28;
   for (let i = 0; i < 6; i++) check(p1, `acao_${i + 1}`, dx + 12 + i * 25, dy + 146, 15);
   line(p1, dx + 10, dy + 128, dx + dw - 10, dy + 128, { dash: [3, 3] });
   text(p1, "REAÇÕES", dx + 12, dy + 108, { size: 7.5, color: CINZA });
-  for (let i = 0; i < 4; i++) check(p1, `reacao_${i + 1}`, dx + 12 + i * 25, dy + 86, 15);
+  for (let i = 0; i < 6; i++) check(p1, `reacao_${i + 1}`, dx + 12 + i * 25, dy + 86, 15);
   text(p1, "Marque as ações e reações", dx + 12, dy + 50, { size: 6.5, color: CINZA });
   text(p1, "usadas no turno.", dx + 12, dy + 41, { size: 6.5, color: CINZA });
 

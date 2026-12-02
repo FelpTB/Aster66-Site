@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Padroniza os termos técnicos nos textos das cartas, raças e classes do Notion:
-// "acerto crítico" → "Golpe Crítico", "fila de cooldown" → "Fila de Cooldown"…
+// "golpe crítico" → "Acerto Crítico", "fila de cooldown" → "Fila de Cooldown"…
 // Os termos e as expressões ficam em scripts/glossario.js (TERMOS[].padronizar).
 //
 //   node scripts/padronizar-termos.js                 → só gera o relatório data/padronizacao.md (não muda nada)
@@ -30,7 +30,9 @@ const TABELAS = ["cartas", "racas", "classes", "condicoes", "regras"].filter((t)
 // \b do JavaScript não entende acentos ("área", "única"): troca por limites Unicode.
 const L = "[\\p{L}\\p{N}_]";
 const LIMITE = `(?:(?<!${L})(?=${L})|(?<=${L})(?!${L}))`;
-const REGRAS = TERMOS.filter((t) => t.padronizar && !SEM.has(t.entrada)).flatMap((t) =>
+// --apenas="Acerto Limpo,Acerto Crítico" → só esses termos (nome da entrada)
+const APENAS = new Set((opcao("apenas") || "").split(",").map((s) => s.trim()).filter(Boolean));
+const REGRAS = TERMOS.filter((t) => t.padronizar && !SEM.has(t.entrada) && (!APENAS.size || APENAS.has(t.entrada))).flatMap((t) =>
   t.padronizar.map((re) => ({ termo: t.entrada, renomear: t.renomear || {}, re: new RegExp(re.source.replace(/\\b/g, LIMITE), re.flags.replace("u", "") + "u") })));
 
 // Aplica as regras num texto; devolve o texto novo e a lista de trocas.

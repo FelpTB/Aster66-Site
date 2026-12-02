@@ -24,7 +24,7 @@
   $("cicatrizes").innerHTML = Array.from({ length: 8 }, (_, i) =>
     `<input name="cicatriz_${i + 1}" aria-label="Cicatriz ou condição ${i + 1}" placeholder="${i === 0 ? "Cicatrizes e condições…" : ""}">`).join("");
   $("acoes").innerHTML = Array.from({ length: 6 }, (_, i) => `<input type="checkbox" name="acao_${i + 1}" aria-label="Ação ${i + 1}">`).join("");
-  $("reacoes").innerHTML = Array.from({ length: 4 }, (_, i) => `<input type="checkbox" name="reacao_${i + 1}" aria-label="Reação ${i + 1}">`).join("");
+  $("reacoes").innerHTML = Array.from({ length: 6 }, (_, i) => `<input type="checkbox" name="reacao_${i + 1}" aria-label="Reação ${i + 1}">`).join("");
 
   const SLOTS = [["maos", "Em mãos", 2, "2 iniciais"], ["equip", "Equipado", 4, "4 iniciais"], ["rapido", "Acesso rápido", 4, "0 iniciais"], ["guard", "Guardado", 4, "4 iniciais"]];
   $("slots").innerHTML = SLOTS.map(([k, label, n, ini]) => `
@@ -75,8 +75,9 @@
     set("esquiva", 6 + num("attr_destreza"));
     if (!el("bloqueio").value) set("bloqueio", 0);
     if (!el("deslocamento").value) set("deslocamento", 3);
-    const reacoes = Math.min(4, 2 + num("attr_destreza"));
-    for (let i = 1; i <= 4; i++) el(`reacao_${i}`).closest("input").style.opacity = i <= reacoes ? "1" : ".35";
+    // Tabela de Atributos Base: Destreza 0→2, 1→3, 2→3, 3→4, 4→4, 5→5 (+1 a cada 2 acima disso).
+    const reacoes = 2 + Math.floor((Math.max(0, num("attr_destreza")) + 1) / 2);
+    for (let i = 1; i <= 6; i++) el(`reacao_${i}`).closest("input").style.opacity = i <= reacoes ? "1" : ".35";
   }
 
   function addUnique(prefix, max, value) {
@@ -224,7 +225,7 @@
       status("PDF gerado — ele continua editável.");
     } catch (err) {
       console.error(err);
-      status("Não foi possível gerar o PDF. O servidor local está rodando?", true);
+      status("Não foi possível gerar o PDF. Verifique sua conexão e tente de novo.", true);
     } finally {
       btn.disabled = false; btn.textContent = "Baixar PDF preenchido";
     }

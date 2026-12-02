@@ -3,9 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ficha online — Aster66</title>
-  <meta name="description" content="Preencha sua ficha de personagem Aster66 no navegador e exporte para PDF.">
+  <title>Montador de fichas de personagem — Aster66</title>
+  <meta name="description" content="Monte sua ficha do Aster66 no navegador: escolha raça e classe, a ficha se preenche sozinha, salve na nuvem e exporte para o PDF editável.">
+  <!-- seo:inicio -->
+  <link rel="canonical" href="https://felptb.github.io/Aster66-Site/ficha.html">
+  <meta name="theme-color" content="#08080a">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aster66">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Montador de fichas de personagem — Aster66">
+  <meta property="og:description" content="Monte sua ficha do Aster66 no navegador: escolha raça e classe, a ficha se preenche sozinha, salve na nuvem e exporte para o PDF editável.">
+  <meta property="og:url" content="https://felptb.github.io/Aster66-Site/ficha.html">
+  <meta property="og:image" content="https://felptb.github.io/Aster66-Site/img/og-aster66.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aster66 — RPG de mesa por cartas. Um mundo vivo, tocado pela magia.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Montador de fichas de personagem — Aster66">
+  <meta name="twitter:description" content="Monte sua ficha do Aster66 no navegador: escolha raça e classe, a ficha se preenche sozinha, salve na nuvem e exporte para o PDF editável.">
+  <meta name="twitter:image" content="https://felptb.github.io/Aster66-Site/img/og-aster66.png">
+  <!-- seo:fim -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -67,7 +88,7 @@
   <form id="ficha" class="wrap ficha" autocomplete="off" onsubmit="return false">
     <!-- ================= FRENTE ================= -->
     <div class="sheet">
-      <div class="sheet-title"><span>Ficha de personagem</span><span class="mark">Aster<b>66</b></span></div>
+      <div class="sheet-title"><h2>Ficha de personagem</h2><span class="mark">Aster<b>66</b></span></div>
 
       <div class="sheet-grid top">
         <fieldset class="block">
@@ -81,7 +102,7 @@
           </div>
           <div class="pools">
             <div class="pool vida">
-              <h4>Vida</h4>
+              <h3>Vida</h3>
               <div class="pool-row">
                 <label>Atual<input class="num" name="vida_atual" inputmode="numeric"></label>
                 <span>/</span>
@@ -89,7 +110,7 @@
               </div>
             </div>
             <div class="pool energia">
-              <h4>Energia</h4>
+              <h3>Energia</h3>
               <div class="pool-row">
                 <label>Atual<input class="num" name="energia_atual" inputmode="numeric"></label>
                 <span>/</span>
@@ -116,7 +137,7 @@
           <label class="def"><span>Esquiva</span><input class="num big" name="esquiva" inputmode="numeric"></label>
           <label class="def"><span>Deslocamento</span><input class="num big" name="deslocamento" inputmode="numeric"></label>
           <hr class="dash">
-          <h4 class="sub-legend">Ações e reações</h4>
+          <h3 class="sub-legend">Ações e reações</h3>
           <span class="mini">Ações</span>
           <div class="checks" id="acoes"></div>
           <span class="mini">Reações</span>

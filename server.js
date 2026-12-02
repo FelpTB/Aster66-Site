@@ -34,7 +34,7 @@ const PUBLIC_KEY = chavePublicaSegura(SUPABASE_ANON_KEY);
 if (SUPABASE_ANON_KEY && !PUBLIC_KEY) {
   console.warn("⚠ SUPABASE_ANON_KEY não é uma chave pública (anon/publishable). Ela NÃO será enviada ao navegador.");
 }
-const ROOT = path.join(__dirname, "public");
+const ROOT = path.join(__dirname, process.env.SITE_DIR || "public"); // SITE_DIR=dist testa a versão pré-renderizada
 const DATA_FILE = path.join(__dirname, "data", "comments.json");
 const VENDOR = {
   "/vendor/pdf-lib.min.js": path.join(__dirname, "node_modules", "pdf-lib", "dist", "pdf-lib.min.js"),
@@ -51,6 +51,10 @@ const TYPES = {
   ".jpg": "image/jpeg",
   ".pdf": "application/pdf",
   ".ico": "image/x-icon",
+  ".webp": "image/webp",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
 };
 
 function readComments() {
@@ -127,7 +131,8 @@ http
       res.writeHead(200, { "Content-Type": TYPES[".js"], "Cache-Control": "no-store" });
       return res.end(`window.ASTER_SUPABASE = ${JSON.stringify(SUPABASE_URL && PUBLIC_KEY ? { url: SUPABASE_URL, key: PUBLIC_KEY } : null)};\n`);
     }
-    if (VENDOR[p]) return serveFile(res, VENDOR[p]);
+    // Bibliotecas: node_modules quando instalado; senão, a cópia em public/vendor/ (npm run build).
+    if (VENDOR[p] && fs.existsSync(VENDOR[p])) return serveFile(res, VENDOR[p]);
     if (p.endsWith("/")) p += "index.html";
     if (!path.extname(p)) p += ".html"; // /explorar -> /explorar.html
     const file = path.normalize(path.join(ROOT, p));

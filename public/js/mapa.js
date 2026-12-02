@@ -98,8 +98,14 @@
     tela.innerHTML = texto;
     svg = tela.querySelector("svg");
     svg.classList.add("mapa-svg", "com-locais");
+    // Tem marcadores clicáveis dentro: role="img" os esconderia dos leitores de tela.
+    svg.setAttribute("role", "group");
+    svg.setAttribute("aria-label", "Mapa interativo de Maresia: países, locais e eventos da era escolhida");
+    svg.removeAttribute("aria-labelledby");
     svg.setAttribute("viewBox", "70 96 1010 810");
     svg.querySelector("title")?.remove();
+    // O grupo dos países no SVG não pode repetir o id da seção #paises da página.
+    svg.querySelector("#paises")?.setAttribute("id", "mapa-paises");
     locais = comCapitais(doBanco && locais.length ? locais : locaisReserva());
     // hachura para territórios sem governo
     const defs = svg.querySelector("defs");
@@ -152,7 +158,7 @@
     svg.classList.toggle("unificado", !!era.unificado);
     svg.dataset.edingirra = era.edingirra || "corrompida";
     const estados = era.estados || {};
-    svg.querySelectorAll("#paises [data-nome]").forEach((p) => p.classList.toggle("sem-estado", (estados[p.dataset.nome] || [])[0] === "sem-estado"));
+    svg.querySelectorAll("#mapa-paises [data-nome]").forEach((p) => p.classList.toggle("sem-estado", (estados[p.dataset.nome] || [])[0] === "sem-estado"));
     svg.querySelectorAll("#rotulos [data-pais]").forEach((t) =>
       t.classList.toggle("sem-estado", (estados[t.dataset.pais] || [])[0] === "sem-estado"));
 
@@ -197,7 +203,7 @@
     const local = e.target.closest(".local");
     if (local) return abrirLocal(locais[+local.dataset.l]);
     if (e.target.closest("#edingirra")) return abrirEdingirra();
-    const pais = e.target.closest("#paises [data-nome]");
+    const pais = e.target.closest("#mapa-paises [data-nome]");
     if (!pais) return;
     const nome = pais.dataset.nome, era = ERAS[eraAtual];
     if (era.unificado) {

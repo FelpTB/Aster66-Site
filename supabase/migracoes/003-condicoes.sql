@@ -6,7 +6,7 @@ BEGIN;
 CREATE TABLE IF NOT EXISTS aster.condicoes (
   id                  UUID PRIMARY KEY,
   nome                TEXT NOT NULL DEFAULT '',
-  nivel               TEXT,                         -- Nível (Normal / Complexa)
+  nivel               TEXT,                         -- Nível (Simples / Complexa)
   descricao           TEXT,                         -- Descrição (resumo do efeito)
   remocao             TEXT,                         -- Remoção
   maximo_de_acumulos  NUMERIC,                      -- Máximo de acúmulos

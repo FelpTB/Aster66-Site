@@ -68,13 +68,15 @@ const BASES = {
   itens: {
     database: "9e2f5867e9608358976781b82cb9125c",
     props: {
+      // Formato novo (Databases › Itens › Rework da Base): o efeito em jogo é o corpo da página (conteudo);
+      // Descrição é só aparência/narrativa.
       "Name": "nome",
       "Tipo": "tipo",
       "Raridade": "raridade",
-      "Empunhadura": "empunhadura",
-      "Modo de Uso": "modo_de_uso",
-      "Alcançe": "alcance",
-      "Efeito": "efeito",
+      "Espaço de Uso": "espaco_de_uso",
+      "Tempo de Uso": "tempo_de_uso",
+      "Modo de Consumo": "modo_de_consumo",
+      "Descrição": "descricao",
       "Preço Unitário": "preco_unitario",
       "Qtd. por espaço": "qtd_por_espaco",
     },
@@ -170,9 +172,9 @@ const BASES = {
 const COLUNAS_ARRAY = new Set([
   "tipo", "modo_de_uso", "cooldown", "custo_em_energia", "origem", "alcance", "palavra_chave",
   "atributos_iniciais", "origens_relacionadas", "atributos", "locais_relacionados", "organizacoes_relacionadas",
-  "carta_relacionada", "habilidade_inata", "habilidade_caracteristica", "cartas", "cenarios_relacionados", "periodo",
+  "carta_relacionada", "habilidade_inata", "habilidade_caracteristica", "cartas", "cenarios_relacionados", "periodo", "espaco_de_uso", "tempo_de_uso",
 ]);
-const COLUNAS_NUMERO = new Set(["qtd_por_espaco", "vida", "acoes", "reacoes", "movimento", "maximo_de_acumulos", "mapa_x", "mapa_y", "ordem"]);
+const COLUNAS_NUMERO = new Set(["vida", "acoes", "reacoes", "movimento", "maximo_de_acumulos", "mapa_x", "mapa_y", "ordem"]);
 
 // ---------------------------------------------------------------------------
 // Utilidades
@@ -647,7 +649,23 @@ const { FONTES: FONTES_GLOSSARIO, TERMOS } = require("./glossario.js");
 const nivelTitulo = (b) => { const m = /^heading_(\d)$/.exec(b.type); return m ? +m[1] : 0; };
 const tituloDe = (b) => textoPuro(b[b.type]?.rich_text).replace(/\*/g, "").trim();
 const slugDe = (nome) => norm(nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const limparMd = (md) => md.replace(/^\[[^\]]*\]\(notion:[^)]*\)\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+// Títulos sem texto até o próximo título do mesmo nível (ou maior) somem — ex.: seções que só
+// tinham subpáginas, que viram entradas próprias.
+function semTitulosVazios(md) {
+  const linhas = md.split("\n");
+  const nivel = (l) => { const m = /^(#{1,6})\s/.exec(l); return m ? m[1].length : 0; };
+  return linhas.filter((l, i) => {
+    const n = nivel(l);
+    if (!n) return true;
+    for (let k = i + 1; k < linhas.length; k++) {
+      if (!linhas[k].trim()) continue;
+      const nk = nivel(linhas[k]);
+      return !(nk && nk <= n);
+    }
+    return false;
+  }).join("\n");
+}
+const limparMd = (md) => semTitulosVazios(md.replace(/^\[[^\]]*\]\(notion:[^)]*\)\s*$/gm, "")).replace(/\n{3,}/g, "\n\n").trim();
 const RE_LISTA = /^\s*([^:\n]{2,40}):\s*([\s\S]+)$/;
 
 async function entradasDaFonte(notion, fonte) {
@@ -726,7 +744,7 @@ async function entradasDeCondicoes(notion) {
     out.push({
       nome,
       conteudo: limparMd(blocosMd(await notion.blocos(p.id))) || descricao,
-      grupo: nivel === "Normal" ? "Normais" : nivel === "Complexa" ? "Complexas" : "",
+      grupo: nivel === "Simples" ? "Simples" : nivel === "Complexa" ? "Complexas" : "",
       condicao: {
         nivel, descricao, remocao: prop(p, "Remoção") || "",
         maximo: prop(p, "Máximo de acúmulos"), subtipo: prop(p, "Subtipo") || "",

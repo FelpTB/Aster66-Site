@@ -1,0 +1,7 @@
+# Aster66 — o site fica em felptb.github.io/Aster66-Site/.
+# (Buscadores só leem o robots.txt na raiz do domínio; este vale caso o site ganhe domínio próprio.)
+User-agent: *
+Allow: /
+Disallow: /explorar.html
+
+Sitemap: https://felptb.github.io/Aster66-Site/sitemap.xml

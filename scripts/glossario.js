@@ -12,12 +12,13 @@
 // entrada do sumário (`entrada`). `formas` são as variações aceitas (plural etc.), já com maiúscula.
 // `padronizar` = expressões que o script de padronização troca pela forma com maiúscula no Notion
 // (sem mudar o sentido). Se a expressão tem 2 grupos, só o último é trocado (o 1º é contexto).
-// `renomear` troca palavras na forma padronizada (ex.: "acerto crítico" → "Golpe Crítico").
+// `renomear` troca palavras na forma padronizada (ex.: "golpe crítico" → "Acerto Crítico").
 // Ordem não importa: o termo mais longo sempre vence ("Corpo a Corpo" > "Corpo").
 "use strict";
 
 const FONTES = [
   { id: "6e5f5867e960823abf71010365d3e4a6", categoria: "Conceitos", entradas: [{ tipo: "subpaginas" }] },
+  { id: "8f7f5867e9608213b42d011e0c72ce7b", categoria: "Conceitos", grupo: "Tipos de Dano", entradas: [{ tipo: "subpaginas" }] },
   {
     id: "3acf5867e96083afb833812df176ed95", categoria: "Combate", entradas: [
       { tipo: "intro", nome: "Combate" },
@@ -75,7 +76,6 @@ const FONTES = [
   },
   { id: "92af5867e96083bba50481c904c99649", categoria: "Itens", grupo: "Tipos de Item", entradas: [{ tipo: "lista" }] },
   { id: "07ef5867e9608395bd7a019a353304c4", categoria: "Itens", grupo: "Modo de Uso dos Itens", entradas: [{ tipo: "lista" }] },
-  { id: "da6f5867e9608399bd4f8114786cc571", categoria: "Itens", grupo: "Empunhadura", entradas: [{ tipo: "lista" }] },
   {
     id: "d94f5867e96082798d15010d3c731851", categoria: "Condições", entradas: [
       { tipo: "intro", nome: "Condições" },
@@ -151,11 +151,12 @@ const TERMOS = [
   { entrada: "Tipos de Dano", formas: ["Tipos de Dano", "Tipo de Dano", "Dano Verdadeiro", "Dano Físico", "Danos Físicos", "Dano Elemental", "Danos Elementais"],
     padronizar: [/\b(danos? verdadeiros?|Danos? verdadeiros?)\b/g, /\b(danos? físicos?|Danos? físicos?)\b/g, /\b(dano elemental|danos elementais|Dano elemental)\b/g] },
   { entrada: "Hierarquia de Tempo", formas: ["Hierarquia de Tempo"] },
+  { entrada: "Testes e Vantagem", formas: ["Vantagem", "Vantagens"] },
   { entrada: "Disparo", formas: ["Disparo", "Disparos"], padronizar: [/\b(disparo|disparos)\b/g] },
-  { entrada: "Golpe Limpo", formas: ["Golpe Limpo", "Golpes Limpos"], renomear: { Acerto: "Golpe", Acertos: "Golpes" },
-    padronizar: [/\b(golpes? limpos?|acertos? limpos?|Acertos? limpos?|Golpes? limpos?|Acerto Limpo|Acertos Limpos)\b/g] },
-  { entrada: "Golpe Crítico", formas: ["Golpe Crítico", "Golpes Críticos"], renomear: { Acerto: "Golpe", Acertos: "Golpes", Critico: "Crítico", Criticos: "Críticos" },
-    padronizar: [/\b(golpes? cr[ií]ticos?|acertos? cr[ií]ticos?|Acertos? cr[ií]ticos?|Golpes? cr[ií]ticos?|Acerto Cr[ií]tico|Acertos Cr[ií]ticos|Golpe Critico)\b/g] },
+  { entrada: "Acerto Limpo", formas: ["Acerto Limpo", "Acertos Limpos"], renomear: { Golpe: "Acerto", Golpes: "Acertos" },
+    padronizar: [/\b(golpes? limpos?|acertos? limpos?|Acertos? limpos?|Golpes? limpos?|Golpe Limpo|Golpes Limpos)\b/g] },
+  { entrada: "Acerto Crítico", formas: ["Acerto Crítico", "Acertos Críticos"], renomear: { Golpe: "Acerto", Golpes: "Acertos", Critico: "Crítico", Criticos: "Críticos" },
+    padronizar: [/\b(golpes? cr[ií]ticos?|acertos? cr[ií]ticos?|Acertos? cr[ií]ticos?|Golpes? cr[ií]ticos?|Golpe Cr[ií]tico|Golpes Cr[ií]ticos|Acerto Critico)\b/g] },
   { entrada: "Ligação", formas: ["Ligação"], padronizar: [/\b(ligação)\b/g] },
   { entrada: "Raças Edinianas", formas: ["Raças Edinianas", "Raça Ediniana"], padronizar: [/\b(raças edinianas|raça ediniana)\b/g] },
 
@@ -202,10 +203,6 @@ const TERMOS = [
   // Itens
   { entrada: "Equipado", formas: ["Equipado", "Equipada", "Equipados", "Equipadas"] },
   { entrada: "Guardado", formas: ["Guardado", "Guardada", "Guardados", "Guardadas"] },
-  { entrada: "Duas mãos", formas: ["Duas Mãos"], padronizar: [/(duas mãos|Duas mãos)/g] },
-  { entrada: "Uma mão", formas: ["Uma Mão"] },
-  { entrada: "Mão e Meia", formas: ["Mão e Meia"], padronizar: [/(mão e meia|Mão e meia)/g] },
-  { entrada: "Meia mão", formas: ["Meia Mão"], padronizar: [/(meia mão|Meia mão)/g] },
   { entrada: "Múltiplas Raças", formas: ["Múltiplas Raças"] },
   { entrada: "Múltiplas Classes", formas: ["Múltiplas Classes"] },
   { entrada: "Condições", formas: ["Condição", "Condições"], padronizar: [/\b(condição|condições)\b(?! (?:simples|complexas?))/g] },

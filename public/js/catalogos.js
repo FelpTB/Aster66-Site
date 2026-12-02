@@ -255,12 +255,17 @@
 
   montar("cat-itens", {
     rotulo: ["item", "itens"], termos: true,
-    carregar: () => DB.tabela("itens"),
+    // Formato novo: corpo da página (conteudo) = efeito em jogo; descricao = aparência/narrativa.
+    carregar: async () => (await DB.tabela("itens")).map((x) => ({
+      ...x,
+      conteudo: [x.descricao && `*${x.descricao.trim()}*`, (x.conteudo || "").trim() && `### Efeito\n\n${x.conteudo.trim()}`].filter(Boolean).join("\n\n"),
+    })),
     sub: (x) => [juntar(x.tipo), x.raridade].filter(Boolean).join(" · "),
     filtros: [{ rotulo: "Tipo", valores: (x) => x.tipo }, { rotulo: "Raridade", valores: (x) => x.raridade },
-      { rotulo: "Modo de uso", valores: (x) => x.modo_de_uso }, { rotulo: "Empunhadura", valores: (x) => x.empunhadura }],
-    ficha: (x) => [["Efeito", x.efeito], ["Modo de uso", x.modo_de_uso], ["Empunhadura", x.empunhadura], ["Alcance", x.alcance],
-      ["Preço unitário", x.preco_unitario], ["Quantidade por espaço", x.qtd_por_espaco]],
+      { rotulo: "Espaço de uso", valores: (x) => x.espaco_de_uso }, { rotulo: "Tempo de uso", valores: (x) => x.tempo_de_uso },
+      { rotulo: "Consumo", valores: (x) => x.modo_de_consumo }],
+    ficha: (x) => [["Espaço de uso", x.espaco_de_uso], ["Tempo de uso", x.tempo_de_uso], ["Consumo", x.modo_de_consumo],
+      ["Preço unitário", x.preco_unitario], ["Espaço ocupado", x.qtd_por_espaco]],
   });
 
   // Locais: os Cenários do Notion; o "pertence a" vem das relações entre cenários.

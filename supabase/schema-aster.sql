@@ -107,13 +107,13 @@ CREATE TABLE IF NOT EXISTS aster.itens (
   nome             TEXT NOT NULL DEFAULT '',
   tipo             TEXT[] NOT NULL DEFAULT '{}', -- Tipo
   raridade         TEXT,                         -- Raridade
-  empunhadura      TEXT,                         -- Empunhadura
-  modo_de_uso      TEXT[] NOT NULL DEFAULT '{}', -- Modo de Uso
-  alcance          TEXT[] NOT NULL DEFAULT '{}', -- Alcançe
-  efeito           TEXT,                         -- Efeito
+  espaco_de_uso    TEXT[] NOT NULL DEFAULT '{}', -- Espaço de Uso (Guardado, Equipado, Em mãos, Imóvel)
+  tempo_de_uso     TEXT[] NOT NULL DEFAULT '{}', -- Tempo de Uso (Passivo, Ação, Reação, Ação Livre, Sem Uso)
+  modo_de_consumo  TEXT,                         -- Modo de Consumo (Durável, Consumível)
+  descricao        TEXT,                         -- Descrição (aparência e narrativa)
   preco_unitario   TEXT,                         -- Preço Unitário
-  qtd_por_espaco   NUMERIC,                      -- Qtd. por espaço
-  conteudo         TEXT NOT NULL DEFAULT '',
+  qtd_por_espaco   TEXT,                         -- Qtd. por espaço ("Ocupa 1 Espaço", "5x Ocupam 1 Espaço"…)
+  conteudo         TEXT NOT NULL DEFAULT '',     -- corpo da página = efeito em jogo
   icone            TEXT,
   capa             TEXT,
   extras           JSONB NOT NULL DEFAULT '{}'::JSONB,
@@ -216,7 +216,7 @@ CREATE TABLE IF NOT EXISTS aster.cenarios (
 CREATE TABLE IF NOT EXISTS aster.condicoes (
   id                  UUID PRIMARY KEY,
   nome                TEXT NOT NULL DEFAULT '',
-  nivel               TEXT,                         -- Nível (Normal / Complexa)
+  nivel               TEXT,                         -- Nível (Simples / Complexa)
   descricao           TEXT,                         -- Descrição (resumo do efeito)
   remocao             TEXT,                         -- Remoção
   maximo_de_acumulos  NUMERIC,                      -- Máximo de acúmulos

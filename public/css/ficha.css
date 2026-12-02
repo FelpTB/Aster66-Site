@@ -16,7 +16,7 @@
 }
 .sheet::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(229,169,60,.12); border-radius: 3px; pointer-events: none; }
 .sheet-title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line-ouro); padding-bottom: 10px; }
-.sheet-title span { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.sheet-title h2, .sheet-title span { margin: 0; line-height: 1.1; font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 .sheet-title .mark b { color: var(--rubedo); }
 
 .sheet-grid { display: grid; gap: 16px; }
@@ -58,9 +58,9 @@ input.num.big { width: 64px; height: 44px; font-size: 1.3rem; }
 .vertex.left span { right: 78%; top: -14px; }
 
 .pools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
-.pool h4 { font-family: var(--font-body); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 6px; }
-.pool.vida h4 { color: #ff6b78; }
-.pool.energia h4 { color: var(--ouro); }
+.pool h3 { font-family: var(--font-body); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 6px; }
+.pool.vida h3 { color: #ff6b78; }
+.pool.energia h3 { color: var(--ouro); }
 .pool + .pool { border-left: 1px solid var(--line); padding-left: 12px; }
 .pool-row { display: flex; align-items: flex-end; gap: 6px; }
 .pool-row label { display: grid; gap: 2px; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-faint); flex: 1; }
@@ -128,7 +128,7 @@ hr.dash { border: 0; border-top: 1px dashed var(--line); margin: 16px 0 8px; }
   .ficha input, .ficha textarea, .tbl th, .vertex input { color: #000; background: #fff; border-color: #999; }
   .tbl th { background: #08080a; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .block, .tbl td, .slots, .slot + .slot, .pools { border-color: #999; }
-  .vertex span, .sheet-title span, .block legend { color: #000; }
+  .vertex span, .sheet-title h2, .sheet-title span, .block legend { color: #000; }
 }
 
 /* Nuvem */

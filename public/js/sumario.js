@@ -37,7 +37,7 @@
     const visiveis = CONDICOES.filter((c) => (!nivelSel || c.condicao.nivel === nivelSel) && (!soAcumula || c.acumula) &&
       (!q || norm([c.nome, c.condicao.descricao, c.condicao.remocao, c.condicao.subtipo, c.conteudo].join(" ")).includes(q)));
     document.getElementById("condicoes-contagem").textContent = `${visiveis.length} de ${CONDICOES.length} condições`;
-    const grupos = [["Normal", "Normais"], ["Complexa", "Complexas"]];
+    const grupos = [["Simples", "Simples"], ["Complexa", "Complexas"]];
     lista.innerHTML = grupos.map(([nivel, titulo]) => {
       const itens = visiveis.filter((c) => c.condicao.nivel === nivel);
       return itens.length ? `<h3 class="conceito-sub">${titulo}</h3><div class="condicoes-grid">${itens.map(card).join("")}</div>` : "";

@@ -3,9 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sumário — Aster66</title>
-  <meta name="description" content="Sumário de regras, termos e condições do Aster66.">
+  <title>Sumário de regras e condições — Aster66</title>
+  <meta name="description" content="Sumário de regras do Aster66: conceitos, termos e a lista completa de condições, com busca e explicações ligadas entre si.">
+  <!-- seo:inicio -->
+  <link rel="canonical" href="https://felptb.github.io/Aster66-Site/sumario.html">
+  <meta name="theme-color" content="#08080a">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aster66">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Sumário de regras e condições — Aster66">
+  <meta property="og:description" content="Sumário de regras do Aster66: conceitos, termos e a lista completa de condições, com busca e explicações ligadas entre si.">
+  <meta property="og:url" content="https://felptb.github.io/Aster66-Site/sumario.html">
+  <meta property="og:image" content="https://felptb.github.io/Aster66-Site/img/og-aster66.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aster66 — RPG de mesa por cartas. Um mundo vivo, tocado pela magia.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sumário de regras e condições — Aster66">
+  <meta name="twitter:description" content="Sumário de regras do Aster66: conceitos, termos e a lista completa de condições, com busca e explicações ligadas entre si.">
+  <meta name="twitter:image" content="https://felptb.github.io/Aster66-Site/img/og-aster66.png">
+  <!-- seo:fim -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -43,7 +64,7 @@
         </div>
         <div class="linha" id="grupos-conceitos" role="group" aria-label="Categoria"><span class="rotulo">Categoria</span></div>
       </div>
-      <div id="conceitos-lista"></div>
+      <div id="conceitos-lista" data-prerender></div>
     </div>
   </section>
   <hr class="rule-ouro">
@@ -64,13 +85,13 @@
         </div>
         <div class="linha" id="nivel-condicoes" role="group" aria-label="Nível">
           <span class="rotulo">Nível</span>
-          <button class="chip" type="button" aria-pressed="false" data-nivel="Normal">Normal</button>
+          <button class="chip" type="button" aria-pressed="false" data-nivel="Simples">Simples</button>
           <button class="chip" type="button" aria-pressed="false" data-nivel="Complexa">Complexa</button>
           <button class="chip" type="button" aria-pressed="false" data-acumula="1" title="Condições que somam acúmulos">Acumuláveis</button>
         </div>
       </div>
-      <p class="dim" id="condicoes-contagem" style="font-size:.9rem"></p>
-      <div id="condicoes-lista"><p class="empty">Carregando…</p></div>
+      <p class="dim" id="condicoes-contagem" data-prerender style="font-size:.9rem"></p>
+      <div id="condicoes-lista" data-prerender><p class="empty">Carregando…</p></div>
     </div>
   </section>
 </main>

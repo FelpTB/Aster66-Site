@@ -25,8 +25,15 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Copia public/ para dist/ e grava no HTML o conteúdo das listas (Chrome do runner, sem dependências).
+      # Se algo falhar, as páginas seguem sem pré-renderização.
+      - name: Pré-renderizar páginas
+        run: node scripts/prerender.js
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

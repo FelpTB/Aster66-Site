@@ -3,9 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mundo de Aster — Aster66</title>
-  <meta name="description" content="Mapa, linha do tempo, panteão, países, raças e classes do mundo de Aster.">
+  <title>Mundo de Aster: mapa e linha do tempo — Aster66</title>
+  <meta name="description" content="Mapa interativo de Maresia com a linha do tempo de Aster: eras, eventos, o Panteão de Édin, países, raças e classes do RPG Aster66.">
+  <!-- seo:inicio -->
+  <link rel="canonical" href="https://felptb.github.io/Aster66-Site/mundo.html">
+  <meta name="theme-color" content="#08080a">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aster66">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Mundo de Aster: mapa e linha do tempo — Aster66">
+  <meta property="og:description" content="Mapa interativo de Maresia com a linha do tempo de Aster: eras, eventos, o Panteão de Édin, países, raças e classes do RPG Aster66.">
+  <meta property="og:url" content="https://felptb.github.io/Aster66-Site/mundo.html">
+  <meta property="og:image" content="https://felptb.github.io/Aster66-Site/img/og-aster66.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aster66 — RPG de mesa por cartas. Um mundo vivo, tocado pela magia.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mundo de Aster: mapa e linha do tempo — Aster66">
+  <meta name="twitter:description" content="Mapa interativo de Maresia com a linha do tempo de Aster: eras, eventos, o Panteão de Édin, países, raças e classes do RPG Aster66.">
+  <meta name="twitter:image" content="https://felptb.github.io/Aster66-Site/img/og-aster66.png">
+  <!-- seo:fim -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -51,7 +72,7 @@
         </div>
         <div class="mapa-corpo">
           <div class="mapa-tela" id="mapa-tela"><p class="empty">Carregando o mapa…</p></div>
-          <aside class="mapa-painel" id="mapa-painel" aria-live="polite"></aside>
+          <aside class="mapa-painel" id="mapa-painel" data-prerender aria-live="polite"></aside>
         </div>
         <div class="mapa-legenda" id="mapa-legenda"></div>
       </div>
@@ -67,7 +88,7 @@
         <h2>O Panteão de Édin</h2>
         <p class="dim">Clique em uma divindade para ler sua história.</p>
       </div>
-      <div class="entidades" id="panteao-lista"></div>
+      <div class="entidades" id="panteao-lista" data-prerender></div>
     </div>
   </section>
 
@@ -80,7 +101,7 @@
         <h2>Países de Maresia</h2>
         <p class="dim">Clique em um país para ler sua história, política e economia — e conhecer seus locais.</p>
       </div>
-      <div class="entidades" id="paises-lista"></div>
+      <div class="entidades" id="paises-lista" data-prerender></div>
     </div>
   </section>
 
@@ -97,7 +118,7 @@
       <div class="toolbar">
         <input class="input" type="search" id="busca-racas" placeholder="Buscar raça, origem ou habilidade…" aria-label="Buscar raças">
       </div>
-      <div class="entidades" id="racas-lista"></div>
+      <div class="entidades" id="racas-lista" data-prerender></div>
     </div>
   </section>
 
@@ -112,7 +133,7 @@
         <input class="input" type="search" id="busca-classes" placeholder="Buscar classe, origem ou habilidade…" aria-label="Buscar classes">
         <div class="chip-group" id="filtro-attr" role="group" aria-label="Filtrar por atributo"></div>
       </div>
-      <div class="entidades" id="classes-lista"></div>
+      <div class="entidades" id="classes-lista" data-prerender></div>
       <p class="dim" style="margin-top:32px">Quer filtrar por origem, vida ou energia? Use os <a href="catalogos.html#racas">catálogos de raças e classes</a>. As cartas estão no <a href="catalogos.html#cartas">catálogo de cartas</a>.</p>
     </div>
   </section>

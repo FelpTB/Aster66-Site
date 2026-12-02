@@ -31,10 +31,14 @@
     const d = DOCS.find((x) => x.id === id);
     if (!d) {
       document.getElementById("doc-titulo").textContent = "Documento não encontrado";
+      document.title = "Documento não encontrado — Aster66";
+      document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
       corpo.innerHTML = `<p class="empty">Esse documento não existe. <a href="documentos.html">Ver todos os documentos</a>.</p>`;
       return;
     }
     document.title = `${d.titulo} — Aster66`;
+    // SEO: descrição, canonical e Open Graph próprios de cada documento.
+    window.metaPagina && window.metaPagina({ titulo: document.title, descricao: d.resumo, caminho: `documento.html?id=${d.id}` });
     document.getElementById("doc-trilha").textContent = d.titulo;
     document.getElementById("doc-titulo").textContent = d.titulo;
     document.getElementById("doc-resumo").textContent = d.resumo;
@@ -42,7 +46,7 @@
       <div>
         <div class="doc-status"><span class="tag">${esc(d.tipo)}</span> <span class="tag${d.status === "disponivel" ? "" : " tag-red"}">${esc(STATUS[d.status][0])}</span></div>
         <p>${esc(d.descricao)}</p>
-        <h3>O que tem dentro</h3>
+        <h2 class="h3">O que tem dentro</h2>
         <ul class="doc-conteudo">${d.conteudo.map((c) => `<li>${window.linkarTermos(esc(c))}</li>`).join("")}</ul>
         <div class="doc-actions" style="margin-top:28px">${acoes(d)}</div>
       </div>

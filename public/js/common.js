@@ -144,7 +144,7 @@ const NAV = [
     </div>
     <div class="site-footer">
       <div class="wrap">
-        <span>Aster66 — RPG de cartas no mundo de Aster.</span>
+        <span>© ${new Date().getFullYear()} Aster66 — RPG de mesa por cartas no mundo de Aster.</span>
         <nav class="footer-links" aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="documentos.html">Documentos</a><a href="comunidade.html">Contato</a><a href="apoie.html">Apoie</a></nav>
         <span><a href="mailto:${window.ASTER_CONFIG.email}">${window.ASTER_CONFIG.email}</a></span>
       </div>
@@ -156,6 +156,19 @@ const NAV = [
     if (el.tagName === "A") el.href = `mailto:${window.ASTER_CONFIG.email}`;
   });
 })();
+
+// SEO de páginas montadas por JS (ex.: documento.html?id=…): título, descrição, canonical e Open Graph.
+window.metaPagina = ({ titulo, descricao, caminho } = {}) => {
+  const BASE = "https://felptb.github.io/Aster66-Site/";
+  const meta = (sel, attr, valor) => { const el = document.head.querySelector(sel); if (el && valor) el.setAttribute(attr, valor); };
+  if (titulo) document.title = titulo;
+  meta('meta[name="description"]', "content", descricao);
+  meta('meta[property="og:title"]', "content", titulo);
+  meta('meta[name="twitter:title"]', "content", titulo);
+  meta('meta[property="og:description"]', "content", descricao);
+  meta('meta[name="twitter:description"]', "content", descricao);
+  if (caminho) { meta('link[rel="canonical"]', "href", BASE + caminho); meta('meta[property="og:url"]', "content", BASE + caminho); }
+};
 
 window.escapeHTML = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
