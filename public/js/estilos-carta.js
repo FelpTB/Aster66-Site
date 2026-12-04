@@ -26,8 +26,8 @@
   document.querySelectorAll(".estilo-fila").forEach((f) => {
     f.innerHTML = CARTAS.map((c) => window.AsterCarta.html(c, { estilo: f.dataset.estilo, tag: "div" })).join("");
   });
-  document.getElementById("lado-a-lado").innerHTML = ["a", "b", "c"].map((e) =>
-    `<div><p>Estilo ${e.toUpperCase()}</p>${window.AsterCarta.html(CARTAS[1], { estilo: e, tag: "div" })}</div>`).join("");
+  document.getElementById("lado-a-lado").innerHTML = ["a1", "a2", "a3"].map((e, i) =>
+    `<div><p>Variação ${i + 1}</p>${window.AsterCarta.html(CARTAS[1], { estilo: e, tag: "div" })}</div>`).join("");
 
   const ajustar = () => window.AsterCarta.ajustar(document);
   ajustar();

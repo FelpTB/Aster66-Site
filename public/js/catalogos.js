@@ -62,13 +62,13 @@
     const de = (prop, mapa, chave) => Object.keys(window.ASTER_CORES.cartas[prop] || {}).filter((v) => v !== "Livre")
       .map((v) => item(I.px(chave(v)), v, cor(prop, v)));
     const FAM = { magia: "Magias", pacto: "Pactos", raca: "Raças", criatura: "Criaturas", livre: "Classes e outras" };
-    $("como-ler-corpo").innerHTML = `<p class="dim">A <b>borda</b> da carta tem a cor da raridade. A <b>gema</b> no canto é o custo em Exaustão. Cada símbolo usa a cor do seu valor no Notion. Passe o mouse sobre um símbolo para ver o nome.</p>`
-      + grupo("Raridade", Object.keys(window.ASTER_CORES.cartas.Raridade).map((v) => item(I.px("raridade"), v, cor("Raridade", v))))
+    $("como-ler-corpo").innerHTML = `<p class="dim">A <b>borda</b> da carta tem a cor do tipo. A <b>forma</b> no rodapé é a raridade. A <b>gema</b> é o custo em Exaustão e o <b>destaque amarelo</b> no topo do texto é o custo extra. A recarga mostra o número e a unidade (rod., h). Passe o mouse sobre um símbolo para ver o nome.</p>`
+      + grupo("Raridade (forma)", ["Comum", "Notável", "Renomado", "Heróico", "Lendário", "Inigualável", "Antigo", "Raça", "Classe"].map((v) => item(window.AsterCarta.formaRaridade(v), v, cor("Raridade", v))))
       + grupo("Modo de uso", de("Modo de Uso", null, I.modo))
       + grupo("Alcance", de("Alcançe", null, I.alcance))
       + grupo("Recarga", [["Uso Livre", "Uso livre"], ["Uso único", "Uso único"], ["Imediato", "Imediato"], ["2 Rodadas", "Rodadas / horas"]]
           .map(([v, n]) => item(I.px(I.tempo(v)), n, cor("Cooldown", v))))
-      + grupo("Tipo", de("Tipo", null, I.tipo))
+      + grupo("Tipo (e cor da borda)", de("Tipo", null, I.tipo))
       + grupo("Outros", [item(I.px("extra"), "Custo extra", "var(--ouro-l)")])
       + Object.entries(FAM).map(([f, titulo]) => grupo("Origens · " + titulo,
           I.ORIGENS.filter((o) => I.FAMILIA[o] === f).map((o) => item(I.origem(o), o, cor("Origem", o))))).join("");
