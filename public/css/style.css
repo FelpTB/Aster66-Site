@@ -25,8 +25,9 @@
   /* Largura útil: ocupa a tela toda, só limitando em monitores muito largos */
   --wrap: 1920px;
   --gutter: clamp(16px, 4vw, 80px);
-  --banner-h: 92px; /* altura do banner no computador (rola junto com a página) */
-  --topo: 0px;      /* quanto do topo fica coberto por barra fixa: 0 no computador */
+  --banner-h: 92px;          /* altura do banner no computador, no topo da página */
+  --banner-h-compacto: 64px; /* altura da barra fixa depois que a página rola */
+  --topo: 68px;              /* quanto do topo fica coberto pela barra fixa (compacta + friso de 4px) */
 }
 @media (max-width: 1150px) { :root { --topo: 60px; } }
 html { scroll-padding-top: var(--topo); }
@@ -64,10 +65,10 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 16px; top: 16px; z-index: 100; background: var(--ouro); color: var(--nigredo); padding: 8px 12px; }
 
 /* ---------- Header ----------
-   Computador (> 1024px): banner de largura total no topo da página, que rola junto com o conteúdo.
+   Computador (> 1150px): banner de largura total que acompanha a tela; ao rolar, encolhe para a altura compacta.
    Celular/tablet (≤ 1024px): barra fixa no topo; o botão abre um painel com o menu e a conta. */
 .site-header {
-  position: relative; z-index: 50;
+  position: sticky; top: 0; z-index: 50;
   background:
     radial-gradient(1px 1px at 8% 30%, rgba(255, 255, 255, .5) 50%, transparent 51%),
     radial-gradient(1px 1px at 23% 70%, rgba(255, 255, 255, .35) 50%, transparent 51%),
@@ -79,7 +80,15 @@ p { margin: 0 0 1em; }
 .navbar {
   display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 24px;
   height: var(--banner-h); padding: 0 var(--gutter); max-width: var(--wrap); margin: 0 auto;
+  transition: height .2s ease;
 }
+@media (min-width: 1151px) {
+  .site-header.compacta { box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+  .site-header.compacta .navbar { height: var(--banner-h-compacto); }
+  .site-header.compacta .brand svg { width: 36px; height: 36px; }
+  .site-header.compacta .brand-name { font-size: 1.55rem; }
+}
+@media (prefers-reduced-motion: reduce) { .navbar { transition: none; } }
 .nav-painel { display: contents; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; justify-self: start; }
 .brand svg { width: 44px; height: 44px; flex: none; }

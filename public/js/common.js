@@ -103,6 +103,28 @@ const NAV = [
     <div class="banner-friso" aria-hidden="true"><span></span></div>`;
   document.body.prepend(header);
 
+  // Computador: a barra acompanha a tela e encolhe depois de rolar um pouco
+  // (com folga entre os limites, para não ficar alternando perto do topo).
+  const compactar = () => {
+    const y = scrollY, c = header.classList.contains("compacta");
+    if (!c && y > 120) header.classList.add("compacta");
+    else if (c && y < 40) header.classList.remove("compacta");
+  };
+  addEventListener("scroll", compactar, { passive: true });
+  compactar();
+
+  // Link para a página em que já se está (sem âncora): não recarrega.
+  const mesmaPagina = (a) => {
+    const u = new URL(a.href, location.href);
+    const norm = (p) => p.replace(/\/index\.html$/, "/");
+    return !u.hash && u.origin === location.origin && norm(u.pathname) === norm(location.pathname) && u.search === location.search;
+  };
+  header.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (mesmaPagina(link)) { e.preventDefault(); fechar(); }
+  });
+
   // Dropdowns: o clique abre e fecha (no computador também abrem ao passar o mouse, pelo CSS).
   const grupos = [...header.querySelectorAll(".nav-grupo")];
   const fechar = (exceto) => grupos.forEach((g) => {
