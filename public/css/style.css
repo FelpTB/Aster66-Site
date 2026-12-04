@@ -479,6 +479,18 @@ details.tecnica .stats { margin-top: 0; }
 .locais summary .tag { font-size: .62rem; }
 .locais .md { padding: 0 14px 12px; font-size: .93rem; }
 
+/* Origens próprias de uma classe (Pactos do Cultista) */
+.suborigens { margin-top: 22px; }
+.suborigens .locais { margin-top: 8px; }
+.suborigem-corpo { padding: 0 14px 14px; }
+.suborigem-corpo > .md { font-size: .93rem; padding: 0; }
+.suborigem-corpo .origem-link { display: inline-block; margin-top: 10px; }
+.hab-lista { display: grid; gap: 6px; margin-top: 10px; }
+.hab-item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--nigredo); }
+.hab-item > summary { cursor: pointer; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; font-weight: 600; }
+.hab-item .hab-meta { font-size: .75rem; font-weight: 400; color: var(--text-dim); }
+.hab-item .md { padding: 0 12px 10px; font-size: .9rem; }
+
 /* ---------- Testes (home) ---------- */
 .teste { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
 .formula { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--font-display); font-size: 1.6rem; }

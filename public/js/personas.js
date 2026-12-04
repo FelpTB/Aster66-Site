@@ -59,11 +59,68 @@
       </details>`;
   }
 
-  const abrirPersona = (x, opcoes) => window.abrirModal(`
+  // ---------- Origens próprias de uma classe (ex.: os Pactos do Cultista) ----------
+  // Cada sub-origem vira uma lista de habilidades (cartas daquela origem) dentro da página da classe.
+  // As sub-origens são descobertas nas cartas, então novos pactos aparecem sozinhos.
+  const SUBORIGENS = {
+    Cultista: { titulo: "Pactos", casa: (o) => /^pacto\s+d/i.test(o) },
+  };
+  const subOrigensDe = (x) => x.tipo === "classe" && x.origens.map((o) => SUBORIGENS[o]).find(Boolean);
+
+  const itemHabilidade = (c) => {
+    const meta = [c.tipo, c.modo, c.custo && `Custo ${c.custo}`, c.raridade].filter(Boolean).join(" · ");
+    return `
+      <details class="hab-item">
+        <summary><span>${esc(c.nome)}</span>${meta ? `<span class="hab-meta">${esc(meta)}</span>` : ""}</summary>
+        <div class="md">${mdRegras(c.conteudo || c.texto) || '<p class="dim">Sem descrição.</p>'}</div>
+      </details>`;
+  };
+
+  function htmlSubOrigens(cfg, cartas) {
+    const origens = [...new Set(cartas.flatMap((c) => c.origens))].filter(cfg.casa).sort((a, b) => a.localeCompare(b, "pt"));
+    if (!origens.length) return `<p class="dim">Nenhuma habilidade de ${esc(cfg.titulo.toLowerCase())} encontrada.</p>`;
+    return `<div class="locais">${origens.map((o) => {
+      const daOrigem = cartas.filter((c) => c.origens.includes(o));
+      // A carta com o mesmo nome da origem é a descrição do próprio pacto.
+      const intro = daOrigem.find((c) => norm(c.nome) === norm(o));
+      const habs = daOrigem.filter((c) => c !== intro).sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
+      return `
+        <details class="suborigem">
+          <summary><span>${esc(o)}</span><span class="tag">${habs.length} ${habs.length === 1 ? "habilidade" : "habilidades"}</span></summary>
+          <div class="suborigem-corpo">
+            ${intro ? `<div class="md">${mdRegras(intro.conteudo || intro.texto)}</div>` : ""}
+            <div class="hab-lista">${habs.map(itemHabilidade).join("") || '<p class="dim">Nenhuma habilidade.</p>'}</div>
+            <a class="origem-link" href="catalogos.html?origem=${encodeURIComponent(o)}#cartas" data-filtra-origem="${esc(o)}">Ver no catálogo de cartas →</a>
+          </div>
+        </details>`;
+    }).join("")}</div>`;
+  }
+
+  function preencherSubOrigens(dlg, cfg) {
+    const alvo = dlg.querySelector("[data-suborigens]");
+    if (!alvo) return;
+    const pronto = window.AsterDB?.cartas ? window.AsterDB.cartas() : Promise.resolve([]);
+    pronto.then((cartas) => {
+      if (!alvo.isConnected) return; // outra janela foi aberta nesse meio tempo
+      alvo.innerHTML = cartas.length ? htmlSubOrigens(cfg, cartas)
+        : '<p class="dim">O catálogo de cartas não está disponível agora.</p>';
+    }).catch(() => { if (alvo.isConnected) alvo.innerHTML = '<p class="dim">Não foi possível carregar as habilidades.</p>'; });
+  }
+
+  const abrirPersona = (x, opcoes) => {
+    const sub = subOrigensDe(x);
+    const dlg = window.abrirModal(`
     ${cabecaModal(window.monograma(nomeExibido(x)), nomeExibido(x), x.tipo === "raca" ? "Raça" : "Classe", x.tipo === "classe")}
     <div class="md">${mdRegras(x.conteudo || x.resumo)}</div>
     ${fichaTecnica(x, opcoes)}
+    ${sub ? `<section class="suborigens">
+      <span class="eyebrow">${esc(sub.titulo)} · Origens da classe</span>
+      <div data-suborigens><p class="dim">Carregando habilidades…</p></div>
+    </section>` : ""}
     ${x.lore ? `<div class="lore"><span class="eyebrow">Do livro · Lore</span><div class="md">${md(x.lore)}</div></div>` : ""}`, { largo: true });
+    if (sub) preencherSubOrigens(dlg, sub);
+    return dlg;
+  };
 
   const casaBusca = (x, q) => !q ||
     norm([x.nome, x.resumo, x.origens.join(" "), x.habilidade.nome, x.habilidade.texto, x.lore || ""].join(" ")).includes(norm(q));
