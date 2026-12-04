@@ -40,7 +40,8 @@
       [/relation .* does not exist|Could not find the table/i, "A tabela ainda não existe no Supabase — rode supabase/migracao-site.sql."],
       [/permission denied|row-level security/i, "Sem permissão. Verifique se a migração do site foi aplicada no Supabase."],
       [/Failed to fetch|NetworkError/i, "Sem conexão com o servidor do Supabase."],
-      [/Invalid schema|schema must be one of/i, "O esquema “comunidade” ainda não está exposto na API do Supabase (Settings → API → Exposed schemas)."],
+      [/Invalid schema:\s*(\w+)/i, "O esquema “$1” ainda não está exposto na API do Supabase (Settings → API → Exposed schemas)."],
+      [/schema must be one of/i, "Esse esquema ainda não está exposto na API do Supabase (Settings → API → Exposed schemas)."],
     ];
     for (const [re, msg] of mapa) {
       const hit = m.match(re);
@@ -404,5 +405,11 @@
     return (cacheTabelas[chave] = data);
   }
 
-  window.AsterDB = { ativo: !!cfg, pronto, catalogoPersonagens, cartas, panteao, paises, tabela, auth, fichas, comentarios, criacoes, traduzErro, mdTexto };
+  // Mesa do Mestre online (esquema `mesa`, migração 007). O cliente cru serve para os canais do Realtime.
+  const mesa = {
+    async esquema() { const db = await pronto; if (!db) throw new Error("Sem conexão com o Supabase."); return db.schema("mesa"); },
+    async cliente() { return pronto; },
+  };
+
+  window.AsterDB = { ativo: !!cfg, pronto, mesa, catalogoPersonagens, cartas, panteao, paises, tabela, auth, fichas, comentarios, criacoes, traduzErro, mdTexto };
 })();

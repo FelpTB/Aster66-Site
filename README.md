@@ -81,6 +81,17 @@ A migração `006-eras-linha-do-tempo.sql` troca as opções de *Época* no form
 Em **Cenários**, o campo *Período* (múltipla escolha com as mesmas eras) diz em que eras o local aparece no mapa;
 vazio = todas. Ele precisa da migração `007-periodo-locais.sql`.
 
+### Mesa do Mestre online (esquema `mesa`)
+1. SQL Editor → cole `supabase/migracoes/007-mesa-online.sql` → Run.
+2. Project Settings → API (Data API) → *Exposed schemas* → adicione `mesa` → Save.
+3. Database → Publications → confirme que `supabase_realtime` inclui `mesa.evento`, `mesa.participante` e `mesa.sessao`
+   (a migração já adiciona).
+
+Tabelas: `mesa.sessao` (mesa aberta, código de convite, modo, snapshot público), `mesa.participante` (papel e tokens
+de cada jogador), `mesa.evento` (cada mudança da cena, em ordem; `pendente` no modo aprovação) e `mesa.segredo`
+(tokens ocultos e notas, só o mestre lê). Sem a migração, a opção "Só este navegador" da mesa continua funcionando
+entre abas do mesmo navegador.
+
 ### Criações da comunidade (esquema `comunidade`)
 1. SQL Editor → cole `supabase/migracoes/004-comunidade.sql` → Run.
 2. Project Settings → API (Data API) → *Exposed schemas* → adicione `comunidade` → Save.

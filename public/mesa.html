@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesa do Mestre — Aster66</title>
+  <meta name="description" content="Mapa quadriculado para conduzir cenas de combate e exploração de Aster66: tokens, objetos, paredes e régua.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mesa.css">
+  <link rel="stylesheet" href="css/pixel.css">
+  <script>if(sessionStorage.getItem("px-transicao"))document.documentElement.classList.add("px-entrando")</script>
+</head>
+<body>
+<main id="conteudo" class="mesa">
+  <div class="mesa-barra">
+    <input class="mesa-nome" id="mesa-nome" aria-label="Nome da cena" maxlength="80">
+    <div class="mesa-grupo">
+      <button class="mesa-btn" id="btn-desfazer" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button class="mesa-btn" id="btn-refazer" title="Refazer (Ctrl+Y)" aria-label="Refazer">
+        <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    </div>
+    <div class="mesa-grupo">
+      <button class="mesa-btn" id="btn-zoom-menos" title="Afastar (-)" aria-label="Afastar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="mesa-btn" id="btn-enquadrar" title="Enquadrar o mapa (F)" aria-label="Enquadrar o mapa">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="mesa-btn" id="btn-zoom-mais" title="Aproximar (+)" aria-label="Aproximar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <div class="mesa-grupo mesa-arquivo">
+      <button class="mesa-btn mesa-btn-texto so-mestre" id="btn-novo">Nova</button>
+      <button class="mesa-btn mesa-btn-texto so-mestre" id="btn-abrir">Abrir</button>
+      <button class="mesa-btn mesa-btn-texto" id="btn-salvar">Salvar arquivo</button>
+      <input type="file" id="arq-cena" accept=".json,application/json" hidden>
+    </div>
+    <span class="mesa-online" id="mesa-online" hidden></span>
+    <span class="mesa-salvo" id="mesa-salvo" aria-live="polite"></span>
+  </div>
+  <div class="mesa-turno" id="mesa-turno" aria-live="polite"></div>
+
+  <div class="mesa-corpo">
+    <div class="mesa-ferramentas" role="toolbar" aria-label="Ferramentas do mapa">
+      <button class="mesa-ferr" data-ferr="selecionar" title="Selecionar e mover (V)">
+        <svg viewBox="0 0 24 24"><path d="m5 3 14 8-6 2-3 6z"/></svg><span>Mover</span></button>
+      <button class="mesa-ferr so-mestre" data-ferr="token" title="Colocar token (T)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Token</span></button>
+      <button class="mesa-ferr so-mestre" data-ferr="objeto" title="Desenhar objeto: arraste para cobrir uma área (O)">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg><span>Objeto</span></button>
+      <button class="mesa-ferr so-mestre" data-ferr="parede" title="Desenhar parede nas linhas da grade; Shift trava reto (P)">
+        <svg viewBox="0 0 24 24"><path d="M4 20V8h6v12M10 14h10v6"/></svg><span>Parede</span></button>
+      <button class="mesa-ferr so-mestre" data-ferr="zona" title="Desenhar zona de efeito: arraste para cobrir a área (Z)">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2"/><path d="M8 16l8-8M8 11l3-3M13 16l3-3"/></svg><span>Zona</span></button>
+      <button class="mesa-ferr" data-ferr="regua" title="Régua: distância e alcance (R)">
+        <svg viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Régua</span></button>
+      <button class="mesa-ferr so-mestre" data-ferr="apagar" title="Apagar item clicado (E)">
+        <svg viewBox="0 0 24 24"><path d="m7 21-4-4L14 6l6 6-9 9zM9 9l6 6M7 21h13"/></svg><span>Apagar</span></button>
+    </div>
+
+    <div class="mesa-palco">
+      <canvas id="mesa-canvas" data-ferramenta="selecionar" aria-label="Mapa da cena"></canvas>
+      <div class="mesa-dica" id="mesa-dica"></div>
+      <div class="mesa-coord" id="mesa-coord"></div>
+    </div>
+
+    <aside class="mesa-painel" id="mesa-painel" aria-label="Painel da cena">
+      <div class="mesa-abas" role="tablist">
+        <button role="tab" data-aba="token" aria-selected="true">Token</button>
+        <button role="tab" data-aba="acao" aria-selected="false">Ação</button>
+        <button role="tab" data-aba="combate" aria-selected="false">Combate</button>
+        <button role="tab" data-aba="cena" aria-selected="false">Cena</button>
+        <button role="tab" data-aba="registro" aria-selected="false">Registro</button>
+      </div>
+
+      <div class="mesa-aba" data-aba="token">
+        <section class="mesa-sec" id="sec-colocar"></section>
+        <section class="mesa-sec" id="sec-selecionado"></section>
+      </div>
+
+      <div class="mesa-aba" data-aba="acao" hidden>
+        <section class="mesa-sec" id="sec-acao"></section>
+      </div>
+
+      <div class="mesa-aba" data-aba="combate" hidden>
+        <section class="mesa-sec mesa-pend" id="sec-pendencias" hidden></section>
+        <section class="mesa-sec" id="sec-ordem"></section>
+        <section class="mesa-sec" id="sec-lembretes"></section>
+        <section class="mesa-sec" id="sec-efeitos"></section>
+      </div>
+
+      <div class="mesa-aba" data-aba="cena" hidden>
+        <details class="mesa-sec" id="sec-online"><summary>Mesa online</summary></details>
+        <details class="mesa-sec so-mestre" id="sec-importar"><summary>Trazer para a mesa</summary></details>
+        <section class="mesa-sec" id="sec-lista"></section>
+        <details class="mesa-sec so-mestre" id="sec-mapa">
+          <summary>Mapa e fundo</summary>
+          <div class="mesa-form">
+            <div class="mesa-linha">
+              <label>Largura (m) <input class="input" type="number" id="mapa-largura" min="5" max="200"></label>
+              <label>Altura (m) <input class="input" type="number" id="mapa-altura" min="5" max="200"></label>
+            </div>
+            <label>Imagem de fundo <input class="input" type="file" id="mapa-fundo" accept="image/*"></label>
+            <div id="mapa-fundo-ajustes" hidden>
+              <div class="mesa-linha">
+                <label>Largura da imagem (m) <input class="input" type="number" id="fundo-celulas" min="1" max="400" step="0.5"></label>
+                <label>Opacidade <input type="range" id="fundo-opacidade" min="0.1" max="1" step="0.05"></label>
+              </div>
+              <div class="mesa-linha">
+                <label>Deslocar X (m) <input class="input" type="number" id="fundo-x" step="0.25"></label>
+                <label>Deslocar Y (m) <input class="input" type="number" id="fundo-y" step="0.25"></label>
+              </div>
+              <button class="mesa-btn mesa-btn-texto" id="fundo-remover">Remover imagem</button>
+            </div>
+            <p class="mesa-nota">1 quadrado = 1 metro. A distância conta diagonais como 1 (Corpo a Corpo 1 m, Médio 6 m, Longo 12 m).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="mesa-aba" data-aba="registro" hidden>
+        <section class="mesa-sec">
+          <h2>Rolar dados</h2>
+          <form class="mesa-rolador" id="form-rolar">
+            <input class="input" id="rolar-expr" placeholder="2d6+3" aria-label="Expressão de dados" autocomplete="off">
+            <button class="mesa-btn mesa-btn-texto" type="submit">Rolar</button>
+          </form>
+          <div class="mesa-acoes" style="margin-top:8px">
+            <button class="mesa-btn mesa-btn-texto" data-rolar="1d6">1d6</button>
+            <button class="mesa-btn mesa-btn-texto" data-rolar="2d6">2d6</button>
+            <button class="mesa-btn mesa-btn-texto" data-rolar="vantagem">2d6 Vantagem</button>
+            <button class="mesa-btn mesa-btn-texto" data-rolar="ruptura">Ruptura</button>
+          </div>
+        </section>
+        <section class="mesa-sec" id="sec-registro"></section>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/auth-ui.js"></script>
+<script src="js/data-conceitos.js"></script>
+<script src="js/mesa/regras.js"></script>
+<script src="js/mesa/geometria.js"></script>
+<script src="js/mesa/dados.js"></script>
+<script src="js/mesa/estado.js"></script>
+<script src="js/mesa/combate.js"></script>
+<script src="js/mesa/movimento.js"></script>
+<script src="js/mesa/efeitos.js"></script>
+<script src="js/mesa/acao.js"></script>
+<script src="js/mesa/fichas.js"></script>
+<script src="js/mesa/mapa.js"></script>
+<script src="js/mesa/ui-combate.js"></script>
+<script src="js/mesa/ui-acao.js"></script>
+<script src="js/mesa/ui-efeitos.js"></script>
+<script src="js/mesa/online.js"></script>
+<script src="js/mesa/ui-fichas.js"></script>
+<script src="js/mesa/ui-online.js"></script>
+<script src="js/mesa/ui.js"></script>
+</body>
+</html>

@@ -44,8 +44,9 @@ const NAV = [
     ["ceu.html", "Geologia e o Céu de Aster", "A magia, o planeta e os astros"],
     ["personagens.html", "Personagens", "Catálogo das figuras de Aster"],
   ] },
-  { rotulo: "Ferramentas", paginas: ["ferramentas.html", "ficha.html", "catalogos.html", "sumario.html"], itens: [
+  { rotulo: "Ferramentas", paginas: ["ferramentas.html", "ficha.html", "mesa.html", "catalogos.html", "sumario.html"], itens: [
     ["ficha.html", "Montador de fichas", "Monte a ficha e exporte para PDF"],
+    ["mesa.html", "Mesa do Mestre", "Mapa quadriculado com tokens, objetos e régua"],
     ["catalogos.html", "Catálogos", "Raças, classes, cartas, bestiário, itens, locais, eventos e cenas"],
     ["sumario.html", "Sumário", "Regras, termos e condições"],
   ] },
