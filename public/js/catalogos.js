@@ -22,7 +22,9 @@
   }
 
   let CARTAS = [];
-  let limite = 30;
+  // A galeria é paginada: 25 cartas por página (grade 5×5 no computador), com ou sem filtro.
+  const POR_PAGINA = 25;
+  let pagina = 0;
   let custoSel = null;
 
   const filtros = ["filtro-origem", "filtro-tipo", "filtro-raridade", "filtro-modo", "filtro-palavra", "filtro-ritmo"];
@@ -54,11 +56,48 @@
       (!m || c.modos.includes(m)) && (!p || c.palavras.includes(p)) && (!ri || c.ritmos.includes(ri)) &&
       (!custoSel || faixasDaCarta(c).includes(custoSel)) &&
       (!q || norm(c.nome + " " + c.texto + " " + c.palavras.join(" ")).includes(q)));
-    $("cartas-contagem").textContent = `${LISTA.length} carta${LISTA.length === 1 ? "" : "s"}`;
-    $("cartas-lista").innerHTML = LISTA.slice(0, limite).map(cartaHTML).join("") || `<p class="empty">Nenhuma carta encontrada.</p>`;
-    $("cartas-mais").hidden = LISTA.length <= limite;
+    const paginas = Math.max(1, Math.ceil(LISTA.length / POR_PAGINA));
+    pagina = Math.min(pagina, paginas - 1);
+    const inicio = pagina * POR_PAGINA;
+    const fim = Math.min(inicio + POR_PAGINA, LISTA.length);
+    const total = `${LISTA.length} carta${LISTA.length === 1 ? "" : "s"}`;
+    $("cartas-contagem").textContent = LISTA.length > POR_PAGINA ? `${total} · mostrando ${inicio + 1}–${fim}` : total;
+    $("cartas-lista").innerHTML = LISTA.slice(inicio, fim).map((c, i) => cartaHTML(c, inicio + i)).join("")
+      || `<p class="empty">Nenhuma carta encontrada.</p>`;
+    $("cartas-paginas").innerHTML = paginas > 1 ? paginadorHTML(pagina, paginas) : "";
   }
-  const resetar = () => { limite = 30; render(); };
+
+  // Botões de página: ◀ 1 … 4 5 6 … 30 ▶ (sempre a primeira, a última e as vizinhas da atual).
+  function paginadorHTML(atual, total) {
+    const nums = [...new Set([0, total - 1, atual - 1, atual, atual + 1])].filter((n) => n >= 0 && n < total).sort((a, b) => a - b);
+    let html = `<button class="pag-btn pag-seta" type="button" data-pag="${atual - 1}" ${atual === 0 ? "disabled" : ""} aria-label="Página anterior">◀</button>`;
+    nums.forEach((n, k) => {
+      if (k && n - nums[k - 1] > 1) html += `<span class="pag-reticencias" aria-hidden="true">…</span>`;
+      html += `<button class="pag-btn" type="button" data-pag="${n}"${n === atual ? ' aria-current="page"' : ""} aria-label="Página ${n + 1}">${n + 1}</button>`;
+    });
+    html += `<button class="pag-btn pag-seta" type="button" data-pag="${atual + 1}" ${atual === total - 1 ? "disabled" : ""} aria-label="Próxima página">▶</button>`;
+    return html + `<span class="pag-info">Página ${atual + 1} de ${total}</span>`;
+  }
+  const irPara = (n) => {
+    pagina = n;
+    render();
+    const topo = $("cartas-contagem").getBoundingClientRect().top;
+    if (topo < 0 || topo > innerHeight * .6) $("cartas-contagem").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("cartas-paginas").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pag]");
+    if (b && !b.disabled) irPara(+b.dataset.pag);
+  });
+  // Setas do teclado trocam de página (quando o foco não está num campo de texto/seleção)
+  document.addEventListener("keydown", (e) => {
+    if (document.querySelector("dialog[open]") || e.target.closest("input, select, textarea")) return;
+    const paginas = Math.ceil(LISTA.length / POR_PAGINA);
+    const r = $("cartas-lista").getBoundingClientRect();
+    if (paginas < 2 || r.bottom < 0 || r.top > innerHeight) return;   // só com a galeria na tela
+    if (e.key === "ArrowRight" && pagina < paginas - 1) irPara(pagina + 1);
+    if (e.key === "ArrowLeft" && pagina > 0) irPara(pagina - 1);
+  });
+  const resetar = () => { pagina = 0; render(); };
 
   $("busca-cartas").addEventListener("input", resetar);
   filtros.forEach((id) => $(id).addEventListener("change", resetar));
@@ -73,7 +112,6 @@
     $("filtro-custo").querySelectorAll("[data-custo]").forEach((x) => x.setAttribute("aria-pressed", "false"));
     resetar();
   });
-  $("cartas-mais").addEventListener("click", () => { limite += 60; render(); });
 
   $("cartas-lista").addEventListener("click", (e) => {
     const b = e.target.closest("[data-idx]"); if (!b) return;

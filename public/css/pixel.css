@@ -1,0 +1,825 @@
+/* =====================================================================
+   Aster66 — tema PIXEL ART
+   Camada carregada depois de style.css (e de ficha.css / mesa.css).
+   Mantém a paleta oficial (Nigredo · Albedo · Rubedo · Ouro de Édin) e
+   troca a forma: fontes pixeladas, cantos retos, bordas em degrau,
+   sombras duras, botões com "profundidade" e animações de jogo.
+   As partículas, o fundo animado e as transições ficam em js/pixel.js.
+   ===================================================================== */
+
+:root {
+  --px: 4px;                         /* 1 "pixel" da interface */
+  --font-display: "Pixelify Sans", "Silkscreen", monospace;
+  --font-body: "Pixelify Sans", "Silkscreen", monospace;
+  --font-ui: "Silkscreen", "Pixelify Sans", monospace;
+
+  --surface: #14121b;
+  --surface-2: #1d1927;
+  --surface-3: #262033;
+  --line: #3a3349;
+  --line-ouro: #6b4f1d;
+  --text-dim: #c2bdd0;
+  --text-faint: #8a8499;
+
+  --rubedo-d: #7c101c;               /* sombra do carmesim */
+  --rubedo-l: #ff4a5c;
+  --ouro-d: #8a5c12;                 /* sombra do ouro */
+  --ouro-l: #ffd27a;
+  --sombra: rgba(0, 0, 0, .65);
+
+  --radius: 0px;
+
+  /* Sprites em pixel (gerados por script): chamas da carta Heróica e céu da Inigualável */
+  --spr-chamas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10' shape-rendering='crispEdges'%3E%3Crect x='0' y='7' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='10' y='3' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='10' y='4' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='11' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='13' y='5' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='14' y='2' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='14' y='3' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='14' y='4' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='14' y='5' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3Crect x='15' y='6' width='1' height='1' fill='%23c91d2e'/%3E%3Crect x='15' y='7' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%23ff6a2a'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%23ffb03a'/%3E%3C/svg%3E");
+  --spr-estrelas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='52' viewBox='0 0 40 52' shape-rendering='crispEdges'%3E%3Crect x='1' y='35' width='1' height='1' fill='%23ff9bd0' opacity='.55'/%3E%3Crect x='7' y='23' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='32' y='35' width='1' height='1' fill='%23ffffff' opacity='.55'/%3E%3Crect x='33' y='15' width='1' height='1' fill='%239fb4ff'/%3E%3Crect x='12' y='26' width='1' height='1' fill='%23ffffff' opacity='.55'/%3E%3Crect x='22' y='17' width='1' height='1' fill='%23ff9bd0' opacity='.55'/%3E%3Crect x='33' y='39' width='1' height='1' fill='%23ffffff' opacity='.55'/%3E%3Crect x='18' y='14' width='1' height='1' fill='%23ffffff' opacity='.55'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%239fb4ff'/%3E%3Crect x='29' y='47' width='1' height='1' fill='%23cfd8ff' opacity='.55'/%3E%3Crect x='12' y='43' width='1' height='1' fill='%23e5a93c'/%3E%3Crect x='1' y='40' width='1' height='1' fill='%23e5a93c' opacity='.55'/%3E%3Crect x='38' y='41' width='1' height='1' fill='%239fb4ff'/%3E%3Crect x='27' y='8' width='1' height='1' fill='%23e5a93c'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='27' y='15' width='1' height='1' fill='%23ffffff' opacity='.55'/%3E%3C/svg%3E");
+  --spr-cintila: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57' height='71' viewBox='0 0 57 71' shape-rendering='crispEdges'%3E%3Crect x='7' y='42' width='1' height='1' fill='%239fb4ff'/%3E%3Crect x='48' y='4' width='1' height='1' fill='%23cfd8ff' opacity='.55'/%3E%3Crect x='47' y='4' width='3' height='1' fill='%23cfd8ff' opacity='.5'/%3E%3Crect x='48' y='3' width='1' height='3' fill='%23cfd8ff' opacity='.5'/%3E%3Crect x='53' y='46' width='1' height='1' fill='%23ffffff' opacity='.55'/%3E%3Crect x='52' y='46' width='3' height='1' fill='%23ffffff' opacity='.5'/%3E%3Crect x='53' y='45' width='1' height='3' fill='%23ffffff' opacity='.5'/%3E%3Crect x='46' y='44' width='1' height='1' fill='%23ffffff' opacity='.55'/%3E%3Crect x='45' y='44' width='3' height='1' fill='%23ffffff' opacity='.5'/%3E%3Crect x='46' y='43' width='1' height='3' fill='%23ffffff' opacity='.5'/%3E%3Crect x='17' y='38' width='1' height='1' fill='%239fb4ff'/%3E%3Crect x='36' y='27' width='1' height='1' fill='%23ffffff' opacity='.55'/%3E%3Crect x='1' y='58' width='1' height='1' fill='%23ffffff'/%3E%3C/svg%3E");
+  --mola: cubic-bezier(.34, 1.56, .64, 1);   /* "pulo" com leve sobra, estilo jogo */
+  --suave: cubic-bezier(.22, 1, .36, 1);
+
+  /* Cursores em pixel (SVG desenhado com quadradinhos) */
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%2308080a' d='M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-3v1h1v2h-2v-1h-1v-2h-1v1h-1v1h-1z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1h1v1h1v1h1v1h1v1h1v1h-2v1h1v1h1v1h-1v-1h-1v-2h-1v1h-1v1h-1z'/%3E%3C/svg%3E") 0 0, auto;
+  --cursor-mao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%2308080a' d='M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h-3v1h1v2h-2v-1h-1v-2h-1v1h-1v1h-1z'/%3E%3Cpath fill='%23e5a93c' d='M1 1h1v1h1v1h1v1h1v1h1v1h1v1h-2v1h1v1h1v1h-1v-1h-1v-2h-1v1h-1v1h-1z'/%3E%3C/svg%3E") 0 0, pointer;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { border-radius: 0 !important; }
+html { cursor: var(--cursor); }
+a, button, summary, label[for], select, [role="button"], .chip, .card-link, .entidade, .carta-g { cursor: var(--cursor-mao); }
+input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], textarea { cursor: text; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+  font-variant-ligatures: none;   /* a ligadura "fl" da Pixelify vira um glifo estranho */
+  background: var(--nigredo);
+}
+::selection { background: var(--rubedo); color: var(--albedo); }
+:focus-visible { outline: var(--px) solid var(--ouro); outline-offset: 2px; }
+img, canvas { image-rendering: pixelated; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; line-height: 1.1; }
+h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); text-shadow: 4px 4px 0 var(--rubedo-d), 8px 8px 0 rgba(0, 0, 0, .55); }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); text-shadow: 3px 3px 0 #000; }
+h3 { font-size: 1.4rem; text-shadow: 2px 2px 0 #000; }
+.hero h1 em { color: var(--rubedo-l); text-shadow: 4px 4px 0 var(--rubedo-d), 8px 8px 0 rgba(0, 0, 0, .55); display: inline-block; }
+.lead { font-size: 1.2rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 12px; letter-spacing: .12em; font-weight: 400;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.eyebrow::before {
+  content: ""; width: 8px; height: 8px; flex: none; background: var(--ouro);
+  box-shadow: 2px 2px 0 var(--ouro-d);
+  animation: px-pisca 1.6s steps(2, jump-none) infinite;
+}
+@keyframes px-pisca { 50% { background: var(--rubedo); box-shadow: 2px 2px 0 var(--rubedo-d); } }
+
+/* Barra de rolagem pixelada */
+html { scrollbar-color: var(--ouro-d) var(--nigredo); }
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: var(--nigredo); box-shadow: inset 2px 0 0 var(--line); }
+::-webkit-scrollbar-thumb { background: var(--ouro-d); box-shadow: inset -4px -4px 0 #5a3c0b, inset 4px 4px 0 var(--ouro); }
+::-webkit-scrollbar-thumb:hover { background: var(--ouro); }
+::-webkit-scrollbar-corner { background: var(--nigredo); }
+
+/* Linhas de varredura CRT + vinheta (bem sutis, por cima de tudo) */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9990;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .14) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(0, 0, 0, .45) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Telas do fundo animado (criadas pelo pixel.js) */
+.px-fundo {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none;
+  image-rendering: pixelated;
+}
+.px-fundo.px-particulas { z-index: 9980; }
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  background:
+    linear-gradient(180deg, rgba(20, 18, 27, .94), rgba(8, 8, 10, .88));
+  /* Sem backdrop-filter/transform/filter aqui: criariam um bloco de contenção e o painel
+     fixo do menu no celular ficaria preso dentro da barra de 60px. */
+}
+.brand svg { width: 48px; height: 48px; image-rendering: pixelated; shape-rendering: crispEdges; }
+.brand svg { transition: transform .4s var(--mola); }
+.brand:hover svg { transform: rotate(-8deg) scale(1.08); }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 2rem; text-shadow: 3px 3px 0 #000; }
+.brand-name b { color: var(--rubedo-l); text-shadow: 3px 3px 0 var(--rubedo-d); display: inline-block; animation: px-flutua 2.4s ease-in-out infinite; }
+@keyframes px-flutua { 50% { transform: translateY(-3px); } }
+
+.nav-top { font-family: var(--font-ui); font-weight: 400; font-size: 12px; letter-spacing: .08em; transition: color .15s, transform .25s var(--mola); }
+.nav-top:hover { transform: translateY(-2px); }
+.nav-top[aria-current="page"]::after, .nav-grupo.ativo > .nav-top::after {
+  height: 4px; bottom: 0; background: var(--rubedo);
+  box-shadow: 0 4px 0 var(--rubedo-d);
+}
+.nav-top .seta { shape-rendering: crispEdges; }
+
+/* Friso: fileira de pixels dourados */
+.banner-friso {
+  height: 4px; background:
+    repeating-linear-gradient(90deg, var(--ouro) 0 8px, var(--ouro-d) 8px 12px, transparent 12px 16px);
+  opacity: .8;
+}
+.banner-friso span {
+  width: 16px; height: 16px; background: var(--rubedo); border: 0; transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 4px var(--nigredo), 0 0 0 8px var(--ouro);
+  animation: px-gira-losango 6s steps(8) infinite;
+}
+@keyframes px-gira-losango { to { transform: translate(-50%, -50%) rotate(405deg); } }
+
+/* Dropdown: janela de jogo que "salta" ao abrir */
+.nav-menu {
+  background: var(--surface); border: 0; padding: 10px;
+  box-shadow:
+    0 -4px 0 0 var(--ouro), 0 4px 0 0 var(--ouro), -4px 0 0 0 var(--ouro), 4px 0 0 0 var(--ouro),
+    inset 0 4px 0 0 var(--surface-3), 8px 12px 0 0 var(--sombra);
+  transform-origin: 50% 0;
+}
+.nav-grupo.aberto > .nav-menu, .nav-grupo:hover > .nav-menu { animation: px-abre-menu .28s var(--mola) both; }
+@keyframes px-abre-menu { from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(.92); } }
+.nav-menu a { border-left: 4px solid transparent; transition: background .12s, border-color .12s, padding .2s var(--mola); }
+.nav-menu a b { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; }
+.nav-menu a:hover, .nav-menu a:focus-visible { padding-left: 18px; background: var(--surface-3); }
+.nav-menu a:hover b::before { content: "▶ "; color: var(--ouro); font-size: .8em; }
+
+.nav-toggle { border: 0; box-shadow: 0 0 0 2px var(--ouro); }
+.nav-toggle-icone i { height: 4px; }
+
+/* ---------- Celular: barra fixa + menu em tela cheia, estilo "menu de pausa" ---------- */
+@media (max-width: 1150px) {
+  .site-header { background: var(--surface); box-shadow: 0 4px 0 var(--ouro-d), 0 8px 0 rgba(0, 0, 0, .5); }
+  .banner-friso { display: none; }
+  .brand svg { width: 36px; height: 36px; }
+  .brand-name { font-size: 1.6rem; }
+
+  /* Botão do menu: quadrado de jogo, afunda ao tocar */
+  .nav-toggle {
+    width: 46px; height: 46px; background: var(--surface-3); color: var(--ouro-l);
+    box-shadow: inset 0 -4px 0 #0b0a10, inset 0 4px 0 rgba(255, 255, 255, .1), 0 0 0 3px #000, 0 0 0 5px var(--ouro-d);
+    transition: transform .15s var(--mola);
+  }
+  .nav-toggle:active { transform: translateY(2px); }
+  .nav-toggle[aria-expanded="true"] { background: var(--rubedo); color: var(--albedo); box-shadow: inset 0 -4px 0 var(--rubedo-d), 0 0 0 3px #000, 0 0 0 5px var(--ouro-d); }
+
+  /* Painel: fundo opaco quadriculado, abre com "pulo" */
+  .nav-painel {
+    top: calc(var(--topo) + 8px); z-index: 60; gap: 18px; padding: 18px var(--gutter) 28px;
+    background:
+      repeating-conic-gradient(rgba(255, 255, 255, .018) 0 25%, transparent 0 50%) 0 0 / 16px 16px,
+      var(--nigredo);
+    border-top: 4px solid var(--ouro);
+  }
+  .nav-painel.open { animation: px-painel .32s var(--mola) both; }
+  @keyframes px-painel { from { transform: translateY(-14px); } }
+  .nav-painel.open .nav > * { animation: px-item .34s var(--mola) both; }
+  .nav-painel.open .nav > :nth-child(2) { animation-delay: .04s; }
+  .nav-painel.open .nav > :nth-child(3) { animation-delay: .08s; }
+  .nav-painel.open .nav > :nth-child(4) { animation-delay: .12s; }
+  .nav-painel.open .nav > :nth-child(5) { animation-delay: .16s; }
+  @keyframes px-item { from { opacity: 0; transform: translateX(-18px); } }
+
+  /* Itens do menu: botões grandes, fáceis de tocar */
+  .nav { gap: 10px; }
+  .nav > .nav-top, .nav-grupo { border-bottom: 0; }
+  .nav-top {
+    min-height: 54px; padding: 14px 16px; font-size: 13px; color: var(--text); transform: none !important;
+    background: var(--surface-2);
+    box-shadow: inset 0 -4px 0 #0b0a10, 0 0 0 2px var(--line), 4px 4px 0 2px #000;
+  }
+  .nav-top::before { content: "▶"; color: var(--ouro); font-family: var(--font-display); margin-right: 10px; opacity: 0; transition: opacity .15s; }
+  .nav-top[aria-current="page"]::before, .nav-grupo.ativo > .nav-top::before, .nav-grupo.aberto > .nav-top::before { opacity: 1; }
+  .nav-top[aria-current="page"], .nav-grupo.ativo > .nav-top { box-shadow: inset 0 -4px 0 #0b0a10, 0 0 0 2px var(--ouro-d), 4px 4px 0 2px #000; }
+  .nav-top[aria-current="page"]::after, .nav-grupo.ativo > .nav-top::after { display: none; }
+  .nav-grupo.aberto > .nav-top { background: var(--surface-3); box-shadow: inset 0 -4px 0 #0b0a10, 0 0 0 2px var(--ouro), 4px 4px 0 2px #000; }
+  .nav-top { justify-content: flex-start; }
+  .nav-top .seta { margin-left: auto; width: 14px; height: 14px; }
+  .nav-painel::-webkit-scrollbar { width: 6px; }
+  .nav-painel::-webkit-scrollbar-thumb { box-shadow: none; }
+
+  /* Submenu: lista encaixada embaixo do botão */
+  .nav-menu {
+    margin: 10px 0 6px 12px; padding: 6px 0 6px 12px; background: none;
+    border-left: 4px solid var(--ouro-d); box-shadow: none;
+  }
+  .nav-grupo.aberto > .nav-menu { animation: px-item .3s var(--mola) both !important; }
+  .nav-menu a { padding: 12px 12px; min-height: 48px; }
+  .nav-menu a:hover, .nav-menu a:focus-visible { padding-left: 12px; }
+  .nav-menu a[aria-current="page"] { border-left-color: var(--rubedo); }
+
+  /* Conta + "Criar personagem" no fim do painel */
+  .nav-end { gap: 14px; padding-top: 6px; }
+  .nav-auth { border: 2px solid var(--line); background: var(--surface); box-shadow: 4px 4px 0 #000; }
+  .nav-end .nav-cta { min-height: 54px; font-size: 13px; }
+}
+
+/* ---------- Botões: estilo "botão de jogo" com profundidade ---------- */
+.btn {
+  --face: var(--surface-3); --fundo: #0e0c13; --borda: #000;
+  position: relative;
+  font-family: var(--font-ui); font-weight: 400; font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+  padding: 12px 20px 14px; border: 0; color: var(--albedo);
+  background: var(--face);
+  box-shadow:
+    inset 0 -4px 0 0 var(--fundo), inset 0 4px 0 0 rgba(255, 255, 255, .16),
+    0 -3px 0 0 var(--borda), 0 3px 0 0 var(--borda), -3px 0 0 0 var(--borda), 3px 0 0 0 var(--borda),
+    0 9px 0 0 rgba(0, 0, 0, .55);
+  transition: transform .18s var(--mola), box-shadow .18s var(--suave), background .15s, color .15s, filter .15s;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, .5);
+}
+.btn:hover { transform: translateY(-3px); filter: brightness(1.12); }
+.btn:active { transform: translateY(3px); box-shadow:
+    inset 0 -2px 0 0 var(--fundo), inset 0 4px 0 0 rgba(0, 0, 0, .25),
+    0 -3px 0 0 var(--borda), 0 3px 0 0 var(--borda), -3px 0 0 0 var(--borda), 3px 0 0 0 var(--borda),
+    0 4px 0 0 rgba(0, 0, 0, .55); transition-duration: .05s; }
+.btn svg { shape-rendering: crispEdges; }
+.btn-primary { --face: var(--rubedo); --fundo: var(--rubedo-d); color: var(--albedo); }
+.btn-primary:hover { background: var(--rubedo); color: var(--albedo); }
+.btn-ghost { --face: var(--surface-2); --fundo: #0b0a10; --borda: var(--ouro-d); color: var(--ouro-l); }
+.btn-ghost:hover { border-color: transparent; color: var(--ouro-l); background: var(--surface-3); }
+.btn-small { font-size: 11px; padding: 8px 14px 10px; }
+.nav-cta { clip-path: none; font-size: 12px; padding: 10px 18px 12px; }
+
+/* Botões ainda sem classe .btn */
+.linkish { font-family: var(--font-ui); font-size: 11px; text-transform: uppercase; text-decoration: none; }
+.linkish:hover { color: var(--ouro-l); }
+
+/* ---------- Seções / divisórias ---------- */
+.rule-ouro {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--ouro-d) 0 4px, transparent 4px 12px);
+  opacity: .7;
+}
+.band { background: rgba(20, 18, 27, .88); border-top: 4px solid var(--line); border-bottom: 4px solid var(--line); }
+.page-head { border-bottom: 4px solid var(--line); }
+.page-head h1 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); }
+
+/* ---------- Cards: painéis de jogo ---------- */
+.card, .entidade, .conceito, .condicao-card, .criacao-card, .filtros, .modelo-controles,
+.modelo-ceu, #md-dados, .modelo-mes, .modelo-orbita, .deity, .mapa-interativo, .sheet, .block {
+  border-width: 2px;
+  box-shadow: 6px 6px 0 0 var(--sombra), inset 0 2px 0 0 rgba(255, 255, 255, .05);
+}
+.card { background: rgba(20, 18, 27, .94); border: 2px solid var(--line); }
+
+/* Moldura em degrau (cantos "mordidos") para os cards principais */
+.card-frame {
+  --bc: var(--line-ouro);
+  border: 0;
+  box-shadow:
+    0 -4px 0 0 var(--bc), 0 4px 0 0 var(--bc), -4px 0 0 0 var(--bc), 4px 0 0 0 var(--bc),
+    inset 0 4px 0 0 rgba(255, 255, 255, .05), inset 0 -4px 0 0 rgba(0, 0, 0, .35),
+    10px 10px 0 0 var(--sombra);
+}
+/* Rebites dourados nos 4 cantos internos */
+.card-frame::before {
+  border: 0; inset: 8px;
+  background:
+    linear-gradient(var(--ouro), var(--ouro)) top left / 4px 4px no-repeat,
+    linear-gradient(var(--ouro), var(--ouro)) top right / 4px 4px no-repeat,
+    linear-gradient(var(--ouro), var(--ouro)) bottom left / 4px 4px no-repeat,
+    linear-gradient(var(--ouro), var(--ouro)) bottom right / 4px 4px no-repeat;
+  opacity: .55;
+}
+.card .num {
+  font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; color: var(--ouro);
+  text-shadow: 3px 3px 0 var(--ouro-d), 6px 6px 0 #000;
+}
+
+/* Cartas/cards clicáveis: flutuam, inclinam (pixel.js) e brilham */
+.card-link, .entidade, .carta-g, .criacao-card, .conceito, .condicao-card, .country {
+  --rx: 0deg; --ry: 0deg; --lift: 0px;
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition: transform .35s var(--mola), box-shadow .25s var(--suave), border-color .15s, background .15s;
+  will-change: transform;
+}
+.card-link:hover, .entidade:hover, .carta-g:hover, .criacao-card:hover, .conceito:hover, .condicao-card:hover {
+  --lift: -6px; transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+}
+.card-link:hover { --bc: var(--ouro); }
+.card-link.card-frame:hover {
+  box-shadow:
+    0 -4px 0 0 var(--bc), 0 4px 0 0 var(--bc), -4px 0 0 0 var(--bc), 4px 0 0 0 var(--bc),
+    inset 0 4px 0 0 rgba(255, 255, 255, .08), inset 0 -4px 0 0 rgba(0, 0, 0, .35),
+    14px 18px 0 0 var(--sombra);
+}
+.px-inclina { transition: transform .08s linear, box-shadow .25s var(--suave), border-color .15s, background .15s; }
+
+.entidade { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 2px solid var(--line); }
+.entidade::after { height: 4px; opacity: 1; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.entidade:hover { border-color: var(--ouro); box-shadow: 10px 14px 0 0 var(--sombra); }
+.entidade .simbolo, .simbolo-g, .sigil {
+  border: 0; background: var(--nigredo);
+  box-shadow: 0 -4px 0 0 var(--line-ouro), 0 4px 0 0 var(--line-ouro), -4px 0 0 0 var(--line-ouro), 4px 0 0 0 var(--line-ouro),
+    inset 4px 4px 0 0 rgba(255, 255, 255, .06);
+  font-family: var(--font-display);
+}
+.entidade .simbolo svg, .simbolo-g svg, .astro svg { filter: url(#px-mosaico); }
+.entidade .mais, .hub .mais, .country .more { font-family: var(--font-ui); font-size: 11px; font-weight: 400; }
+.entidade:hover .mais, .hub:hover .mais { animation: px-cutuca .6s var(--mola) infinite alternate; }
+@keyframes px-cutuca { to { transform: translateX(6px); } }
+.entidade .sub, .persona .sub, .cr-cat, .carta-g .cg-tipo { font-family: var(--font-ui); font-size: 10px; font-weight: 400; }
+
+.conceito, .condicao-card, .criacao-card, .deity { background: rgba(20, 18, 27, .94); }
+.conceito { border-left-width: 6px; }
+.condicao-card { border-left-width: 6px; }
+.criacao-card { border-top-width: 6px; }
+.deity { border-left-width: 6px; }
+.conceito:hover, .condicao-card:hover, .criacao-card:hover { box-shadow: 10px 12px 0 0 var(--sombra); }
+.conceito b, .cc-topo b, .cr-nome { font-family: var(--font-display); font-weight: 600; }
+
+/* ---------- Etiquetas, chips, estatísticas ---------- */
+.tag {
+  font-family: var(--font-ui); font-size: 10px; font-weight: 400; letter-spacing: .06em;
+  border-width: 2px; padding: 2px 8px; background: rgba(0, 0, 0, .35);
+  box-shadow: 2px 2px 0 #000;
+}
+.chip, .chip-radio span, .custo-chip {
+  font-family: var(--font-ui); font-size: 11px; font-weight: 400;
+  border: 2px solid var(--line); background: var(--surface-2);
+  box-shadow: 3px 3px 0 #000;
+  transition: transform .18s var(--mola), background .12s, color .12s, border-color .12s;
+}
+.chip:hover, .custo-chip:hover, .chip-radio:hover span { transform: translateY(-2px); border-color: var(--ouro-d); color: var(--text); }
+.chip[aria-pressed="true"], .chip-radio input:checked + span, .custo-chip[aria-pressed="true"] {
+  background: var(--ouro); color: var(--nigredo); border-color: var(--ouro-l);
+  box-shadow: inset 0 -3px 0 var(--ouro-d), 3px 3px 0 #000;
+  text-shadow: none;
+}
+.chip:active, .custo-chip:active { transform: translateY(2px); box-shadow: 1px 1px 0 #000; }
+.stat, .attr, .origem-link {
+  border: 2px solid var(--line); box-shadow: 2px 2px 0 #000;
+}
+.stat { font-family: var(--font-body); }
+.stat b { font-family: var(--font-display); }
+.attr, .origem-link { font-family: var(--font-ui); font-size: 10px; font-weight: 400; border-color: var(--ouro-d); }
+.ritmo { border-width: 2px; font-family: var(--font-ui); font-weight: 400; font-size: .62em; }
+.ritmo::before { width: 6px; height: 6px; }
+
+/* ---------- Formulários ---------- */
+.input, .select, textarea.input, .ficha input, .ficha textarea, .mesa-nome {
+  font-family: var(--font-body); font-size: 1rem;
+  background: #0b0a10; border: 2px solid var(--line);
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, .6);
+  transition: border-color .15s, box-shadow .15s;
+}
+.input:focus, .select:focus, .ficha input:focus, .ficha textarea:focus {
+  border-color: var(--ouro); outline: none;
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, .6), 0 0 0 2px var(--ouro-d);
+}
+.select { appearance: none; -webkit-appearance: none; padding-right: 34px;
+  background: #0b0a10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 5 3' shape-rendering='crispEdges'%3E%3Cpath fill='%23e5a93c' d='M0 0h5v1h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") no-repeat right 12px center / 10px 6px; }
+.form label, .assist-row label { font-family: var(--font-ui); font-size: 11px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--rubedo); }
+
+/* ---------- Janelas (modais) ---------- */
+dialog.modal {
+  --bc: var(--ouro);
+  border: 0; background: var(--surface);
+  box-shadow:
+    0 -4px 0 0 var(--bc), 0 4px 0 0 var(--bc), -4px 0 0 0 var(--bc), 4px 0 0 0 var(--bc),
+    0 -8px 0 0 #000, 0 8px 0 0 #000, -8px 0 0 0 #000, 8px 0 0 0 #000,
+    inset 0 6px 0 0 var(--surface-3),
+    16px 16px 0 0 rgba(0, 0, 0, .6);
+  overflow: visible;
+}
+dialog.modal[open] { animation: px-modal .38s var(--mola) both; }
+@keyframes px-modal { from { opacity: 0; transform: translateY(24px) scale(.9); } }
+dialog.modal::backdrop {
+  background:
+    repeating-conic-gradient(rgba(0, 0, 0, .78) 0 25%, rgba(8, 0, 4, .7) 0 50%) 0 0 / 4px 4px;
+  animation: px-fade .25s ease both;
+}
+@keyframes px-fade { from { opacity: 0; } }
+.modal-close {
+  font-family: var(--font-display); font-weight: 700; font-size: 26px; top: -18px; right: -18px; width: 40px; height: 40px; padding: 0;
+  background: var(--rubedo); color: var(--albedo);
+  box-shadow: inset 0 -4px 0 var(--rubedo-d), 0 0 0 3px #000, 4px 6px 0 3px rgba(0, 0, 0, .5);
+  transition: transform .2s var(--mola);
+  z-index: 2;
+}
+.modal-close:hover { transform: rotate(90deg) scale(1.1); color: var(--albedo); }
+.modal-body { scrollbar-gutter: stable; }
+.modal h2 { font-size: 2rem; }
+.modal dt, .carta-detalhe dt, #md-dados dt { font-family: var(--font-ui); font-size: 11px; font-weight: 400; text-transform: uppercase; padding-top: 4px; }
+.md blockquote { border-left-width: 4px; }
+.md th, .md td, .tabela th, .tabela td { border-width: 2px; }
+.tabela thead th, .filtros .rotulo, .modelo-saltos .rotulo, .mapa-rel .rotulo, .cr-categorias .rotulo, .modelo-data label {
+  font-family: var(--font-ui); font-size: 10px; font-weight: 400;
+}
+
+details.tecnica { border-width: 2px; box-shadow: 4px 4px 0 #000; }
+details.tecnica > summary { font-family: var(--font-ui); font-size: 11px; font-weight: 400; }
+details.tecnica > summary::after, .locais summary::after { font-family: var(--font-ui); }
+.locais details, .hab-item { border-width: 2px; box-shadow: 3px 3px 0 #000; }
+
+/* ---------- Galeria de cartas: cartas de jogo ---------- */
+.carta-g {
+  border: 0; padding: 18px 16px 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .04) 0 4px, transparent 4px),
+    linear-gradient(180deg, var(--surface-3), var(--surface) 55%);
+  box-shadow:
+    0 -4px 0 0 var(--rar), 0 4px 0 0 var(--rar), -4px 0 0 0 var(--rar), 4px 0 0 0 var(--rar),
+    inset 0 0 0 4px #000, inset 0 0 0 6px color-mix(in srgb, var(--rar) 35%, transparent),
+    8px 10px 0 0 var(--sombra);
+  overflow: hidden;
+  rotate: var(--balanco, 0deg);
+  animation: px-balanca 5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -.73s);
+}
+.carta-g:nth-child(3n) { --i: 1; } .carta-g:nth-child(3n+1) { --i: 2; } .carta-g:nth-child(5n) { --i: 3; } .carta-g:nth-child(7n) { --i: 4; }
+@keyframes px-balanca { 0%, 100% { rotate: -.8deg; translate: 0 0; } 50% { rotate: .8deg; translate: 0 -3px; } }
+.carta-g:hover { animation-play-state: paused; box-shadow:
+    0 -4px 0 0 var(--rar), 0 4px 0 0 var(--rar), -4px 0 0 0 var(--rar), 4px 0 0 0 var(--rar),
+    inset 0 0 0 4px #000, inset 0 0 0 6px color-mix(in srgb, var(--rar) 60%, transparent),
+    14px 20px 0 0 var(--sombra); z-index: 2; }
+/* Faixa de brilho "foil" que atravessa a carta (só transform: barato para o navegador) */
+.carta-g::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 28%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16) 45%, rgba(255, 255, 255, .28) 50%, rgba(255, 255, 255, .16) 55%, transparent);
+  transform: translateX(-130%) skewX(-18deg);
+}
+.carta-g:hover::after { animation: px-foil .8s var(--suave) both; }
+@keyframes px-foil { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(520%) skewX(-18deg); } }
+
+/* ===== Efeitos por raridade =====
+   Todos ficam numa camada ::before atrás do texto (z-index -1 dentro da carta) e só animam
+   opacity/transform, para não pesar mesmo com a galeria cheia. */
+.carta-g::before { content: ""; position: absolute; pointer-events: none; z-index: -1; }
+
+/* Comum: sem brilho, moldura apagada, fundo chapado */
+.carta-g.rar-comum { --rar: #5d6857; background: var(--surface); }
+.carta-g.rar-comum::after { display: none; }
+.carta-g.rar-comum .cg-rar { color: #8a9683; }
+
+/* Notável: o brilho ao passar o mouse (padrão acima) */
+
+/* Renomado: névoa lilás que respira e desliza pelas bordas */
+.carta-g.rar-renomado::before {
+  inset: 0 -20%;
+  background:
+    radial-gradient(38% 20% at 30% 100%, rgba(190, 140, 245, .85), transparent 75%),
+    radial-gradient(32% 17% at 72% 100%, rgba(215, 185, 255, .7), transparent 75%),
+    radial-gradient(30% 12% at 40% 0%, rgba(176, 123, 232, .55), transparent 75%),
+    radial-gradient(18% 34% at 12% 55%, rgba(176, 123, 232, .5), transparent 75%),
+    radial-gradient(18% 34% at 88% 40%, rgba(176, 123, 232, .5), transparent 75%);
+  animation: px-nevoa 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -2.1s);
+}
+@keyframes px-nevoa { from { transform: translateX(-5%); opacity: .6; } to { transform: translateX(5%); opacity: 1; } }
+
+/* Heróico: chamas em pixel lambendo a base da carta, com tremulação em passos */
+.carta-g.rar-heroico {
+  background:
+    linear-gradient(0deg, rgba(201, 29, 46, .16), transparent 35%),
+    linear-gradient(180deg, var(--surface-3), var(--surface) 55%);
+}
+.carta-g.rar-heroico::before {
+  left: -8px; right: -8px; bottom: 0; height: 26px;
+  background: var(--spr-chamas) 0 100% / 32px 20px repeat-x;
+  -webkit-mask: linear-gradient(0deg, #000 30%, transparent);
+          mask: linear-gradient(0deg, #000 30%, transparent);
+  opacity: .42; transform-origin: 50% 100%;
+  animation: px-chama .9s steps(1) infinite;
+  animation-delay: calc(var(--i, 0) * -.23s);
+}
+@keyframes px-chama {
+  0%   { transform: translateX(0) scaleY(1); }
+  25%  { transform: translateX(4px) scaleY(1.18); }
+  50%  { transform: translateX(2px) scaleY(.9); }
+  75%  { transform: translateX(6px) scaleY(1.08); }
+}
+.carta-g.rar-heroico:hover::before { opacity: .6; }
+
+/* Lendário: aura áurea em faixas (brilho "em degraus", não borrado) que pulsa devagar */
+.carta-g.rar-lendario {
+  background:
+    radial-gradient(90% 50% at 50% 0%, rgba(229, 169, 60, .14), transparent 70%),
+    linear-gradient(180deg, var(--surface-3), var(--surface) 55%);
+}
+.carta-g.rar-lendario::before {
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 6px rgba(229, 169, 60, .0), inset 0 0 0 8px rgba(255, 210, 122, .45),
+    inset 0 0 0 12px rgba(229, 169, 60, .16), inset 0 0 0 18px rgba(229, 169, 60, .07);
+  animation: px-aura 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -.8s);
+}
+@keyframes px-aura { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+.carta-g.rar-lendario::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 210, 122, .14) 45%, rgba(255, 230, 170, .3) 50%, rgba(255, 210, 122, .14) 55%, transparent);
+  animation: px-foil 5s var(--suave) infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+
+/* Inigualável: fundo preto de galáxia, com estrelas que piscam */
+.carta-g.rar-inigualavel {
+  background:
+    var(--spr-estrelas) 0 0 / 80px 104px,
+    radial-gradient(70% 30% at 70% 30%, rgba(110, 80, 200, .22), transparent 70%),
+    radial-gradient(60% 25% at 25% 75%, rgba(60, 110, 220, .16), transparent 70%),
+    linear-gradient(160deg, transparent 35%, rgba(150, 110, 255, .08) 50%, transparent 65%),
+    #030306;
+}
+.carta-g.rar-inigualavel::before {
+  inset: 0;
+  background: var(--spr-cintila) 0 0 / 114px 142px;
+  animation: px-cintila 2.6s steps(2) infinite;
+  animation-delay: calc(var(--i, 0) * -.6s);
+}
+@keyframes px-cintila { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.carta-g.rar-inigualavel .cg-texto { color: #d6d3e2; }
+.carta-g.rar-inigualavel .cg-rodape { border-top-color: #2a2840; }
+.carta-g.rar-inigualavel::after { animation: px-foil 6s var(--suave) infinite; animation-delay: calc(var(--i, 0) * -1.7s); }
+.carta-g h3 { font-size: 1.12rem; }
+.carta-g .cg-custo, .carta .custo {
+  border: 0; font-family: var(--font-ui); font-weight: 400; background: var(--ouro); color: var(--nigredo);
+  box-shadow: inset 0 -3px 0 var(--ouro-d), 0 0 0 2px #000, 3px 3px 0 2px rgba(0, 0, 0, .5);
+}
+.carta-g .cg-rar { font-family: var(--font-ui); font-weight: 400; font-size: 9px; }
+.carta-g .cg-rodape, .carta footer, .skill { border-top: 2px dashed var(--line); }
+
+/* ===== Popup da carta: herda a personalidade da raridade =====
+   A janela é reaproveitada para outros conteúdos, então tudo depende de :has(.carta-detalhe.rar-…).
+   ::before = atmosfera (névoa, chamas, aura, estrelas) · ::after = brilho que atravessa.
+   O conteúdo fica por cima (z-index 1); só a janela aberta anima, então o custo é mínimo. */
+dialog.modal:has(.carta-detalhe) .modal-body { position: relative; z-index: 1; }
+dialog.modal:has(.carta-detalhe)::before,
+dialog.modal:has(.carta-detalhe)::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.carta-detalhe h2 { text-shadow: 3px 3px 0 #000, 0 0 0 transparent; }
+.carta-detalhe .eyebrow::before { background: var(--rar); box-shadow: 2px 2px 0 #000; animation: none; }
+
+/* Brilho "foil" (gradiente que desliza; um só elemento animado) */
+@keyframes px-foil-janela { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+dialog.modal:has(.rar-notavel, .rar-lendario, .rar-inigualavel)::after {
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .09) 48%, rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, .09) 52%, transparent 58%) 130% 0 / 300% 100% no-repeat;
+  animation: px-foil-janela 1.1s .25s var(--suave) both;            /* Notável: uma passada ao abrir */
+}
+
+/* Comum: janela sóbria, moldura apagada, sem efeitos */
+dialog.modal:has(.carta-detalhe.rar-comum) { --bc: #5d6857; background: var(--surface); }
+.carta-detalhe.rar-comum { --rar: #8a9683; }
+
+/* Notável */
+dialog.modal:has(.carta-detalhe.rar-notavel) { --bc: #5aa7e8; }
+
+/* Renomado: névoa lilás subindo da base e pelas laterais */
+dialog.modal:has(.carta-detalhe.rar-renomado) { --bc: #b07be8; }
+dialog.modal:has(.carta-detalhe.rar-renomado)::before {
+  background:
+    radial-gradient(45% 18% at 25% 100%, rgba(190, 140, 245, .32), transparent 75%),
+    radial-gradient(40% 15% at 75% 100%, rgba(215, 185, 255, .26), transparent 75%),
+    radial-gradient(14% 40% at 0% 60%, rgba(176, 123, 232, .2), transparent 75%),
+    radial-gradient(14% 40% at 100% 35%, rgba(176, 123, 232, .2), transparent 75%);
+  animation: px-nevoa-janela 7s ease-in-out infinite alternate;
+}
+@keyframes px-nevoa-janela { from { opacity: .55; } to { opacity: 1; } }
+
+/* Heróico: calor na base e uma fileira de chamas em pixel tremulando */
+dialog.modal:has(.carta-detalhe.rar-heroico) {
+  --bc: #e8505f;
+  background: linear-gradient(0deg, rgba(201, 29, 46, .14), transparent 30%), var(--surface);
+}
+dialog.modal:has(.carta-detalhe.rar-heroico)::before {
+  top: auto; height: 30px;
+  background: var(--spr-chamas) 0 100% / 32px 20px repeat-x;
+  -webkit-mask: linear-gradient(0deg, #000 35%, transparent);
+          mask: linear-gradient(0deg, #000 35%, transparent);
+  opacity: .5;
+  animation: px-chama-janela .8s steps(1) infinite;
+}
+@keyframes px-chama-janela {
+  0%   { background-position: 0 100%; }
+  25%  { background-position: 6px 100%; }
+  50%  { background-position: 2px 100%; }
+  75%  { background-position: 10px 100%; }
+}
+
+/* Lendário: aura dourada em degraus na borda interna + brilho dourado de tempos em tempos */
+dialog.modal:has(.carta-detalhe.rar-lendario) {
+  --bc: var(--ouro);
+  background: radial-gradient(80% 35% at 50% 0%, rgba(229, 169, 60, .12), transparent 70%), var(--surface);
+}
+dialog.modal:has(.carta-detalhe.rar-lendario)::before {
+  box-shadow: inset 0 0 0 4px rgba(255, 210, 122, .35), inset 0 0 0 10px rgba(229, 169, 60, .12), inset 0 0 0 18px rgba(229, 169, 60, .05);
+  animation: px-aura 3.2s ease-in-out infinite;
+}
+dialog.modal:has(.carta-detalhe.rar-lendario)::after {
+  background-image: linear-gradient(105deg, transparent 42%, rgba(255, 210, 122, .1) 48%, rgba(255, 230, 170, .2) 50%, rgba(255, 210, 122, .1) 52%, transparent 58%);
+  animation: px-foil-janela 1.4s .25s var(--suave) both, px-foil-janela 1.4s 6s var(--suave) infinite;
+}
+.carta-detalhe.rar-lendario h2 { color: var(--ouro-l); text-shadow: 3px 3px 0 var(--ouro-d), 6px 6px 0 #000; }
+
+/* Inigualável: a janela vira um pedaço de galáxia */
+dialog.modal:has(.carta-detalhe.rar-inigualavel) {
+  --bc: #f1f1f4;
+  background:
+    var(--spr-estrelas) 0 0 / 80px 104px,
+    radial-gradient(55% 35% at 78% 22%, rgba(110, 80, 200, .2), transparent 70%),
+    radial-gradient(50% 30% at 15% 85%, rgba(60, 110, 220, .14), transparent 70%),
+    linear-gradient(160deg, transparent 30%, rgba(150, 110, 255, .07) 50%, transparent 70%),
+    #030306;
+}
+dialog.modal:has(.carta-detalhe.rar-inigualavel)::before {
+  background: var(--spr-cintila) 0 0 / 114px 142px;
+  animation: px-cintila 2.6s steps(2) infinite;
+}
+dialog.modal:has(.carta-detalhe.rar-inigualavel)::after {
+  animation: px-foil-janela 1.4s .25s var(--suave) both, px-foil-janela 1.6s 7s var(--suave) infinite;
+}
+.carta-detalhe.rar-inigualavel h2 { text-shadow: 3px 3px 0 #2a2048, 6px 6px 0 #000; }
+.carta-detalhe.rar-inigualavel .md, .carta-detalhe.rar-inigualavel dd { color: #d6d3e2; }
+
+/* ===== Catálogo de cartas: grade 5×5 e paginador ===== */
+#cartas-lista { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 18px; }
+@media (max-width: 1100px) { #cartas-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { #cartas-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }
+@media (max-width: 380px)  { #cartas-lista { grid-template-columns: 1fr; } }
+#cartas-lista .empty { grid-column: 1 / -1; }
+
+.paginador { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 34px; }
+.paginador:empty { display: none; }
+.pag-btn {
+  min-width: 42px; height: 42px; padding: 0 10px 3px; border: 0; cursor: var(--cursor-mao);
+  font-family: var(--font-ui); font-size: 13px; color: var(--text-dim); background: var(--surface-2);
+  box-shadow: inset 0 -4px 0 #0b0a10, inset 0 4px 0 rgba(255, 255, 255, .07), 0 0 0 2px var(--line), 4px 4px 0 2px #000;
+  transition: transform .18s var(--mola), color .12s, background .12s;
+}
+.pag-btn:hover:not([disabled]) { transform: translateY(-3px); color: var(--ouro-l); box-shadow: inset 0 -4px 0 #0b0a10, inset 0 4px 0 rgba(255, 255, 255, .07), 0 0 0 2px var(--ouro-d), 4px 7px 0 2px #000; }
+.pag-btn:active:not([disabled]) { transform: translateY(2px); }
+.pag-btn[aria-current="page"] {
+  color: var(--nigredo); background: var(--ouro);
+  box-shadow: inset 0 -4px 0 var(--ouro-d), 0 0 0 2px var(--ouro-l), 4px 4px 0 2px #000;
+}
+.pag-seta { color: var(--ouro); font-family: var(--font-display); font-size: 15px; }
+.pag-btn[disabled] { opacity: .3; cursor: not-allowed; }
+.pag-reticencias { font-family: var(--font-ui); color: var(--text-faint); padding: 0 2px; }
+.pag-info { flex-basis: 100%; text-align: center; font-family: var(--font-ui); font-size: 11px; color: var(--text-faint); margin-top: 4px; }
+
+/* ---------- Home ---------- */
+.hero { overflow: visible; }
+.stars { display: none; }                 /* o céu agora é o fundo animado do pixel.js */
+.hero-art canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.hero-art { filter: drop-shadow(0 0 40px rgba(201, 29, 46, .18)); }
+.px-onda { display: inline-block; animation: px-onda 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * .09s); }
+@keyframes px-onda { 0%, 60%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-.12em) rotate(-3deg); } }
+
+.formula { font-family: var(--font-display); font-weight: 700; }
+.formula .alvo { color: var(--rubedo-l); text-shadow: 2px 2px 0 var(--rubedo-d); }
+/* Em telas médias a fórmula vai para cima do texto (lado a lado ela espremia a explicação) */
+@media (max-width: 1000px) { .teste { grid-template-columns: 1fr; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Dados 2d6 da home: faces com pontos em pixel, rolam ao clicar ---------- */
+.formula .dado {
+  --rot: -6deg;
+  width: 56px; height: 56px; padding: 9px; border: 0; cursor: var(--cursor-mao);
+  display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center;
+  background: var(--albedo);
+  box-shadow: inset -4px -4px 0 #b9b6c4, inset 4px 4px 0 #fff, 0 0 0 3px #000, 6px 6px 0 3px rgba(0, 0, 0, .5);
+  transform: rotate(var(--rot));
+  transition: transform .25s var(--mola), box-shadow .2s, background .2s;
+}
+.formula .dado + .dado { --rot: 8deg; margin-left: 10px; }
+.formula { gap: 14px; }
+.formula .dado + .dado + .op { margin-left: 6px; }
+.formula .dado:hover { transform: rotate(var(--rot)) translateY(-4px) scale(1.06); }
+.formula .dado:active { transform: rotate(var(--rot)) translateY(2px) scale(.96); }
+/* Pontos: grade 3×3; cada face acende só as casas certas */
+.formula .dado i { width: 8px; height: 8px; background: var(--nigredo); box-shadow: 2px 2px 0 rgba(0, 0, 0, .18); visibility: hidden; }
+.dado[data-face="1"] i:nth-child(5),
+.dado[data-face="2"] i:is(:nth-child(1), :nth-child(9)),
+.dado[data-face="3"] i:is(:nth-child(1), :nth-child(5), :nth-child(9)),
+.dado[data-face="4"] i:is(:nth-child(1), :nth-child(3), :nth-child(7), :nth-child(9)),
+.dado[data-face="5"] i:is(:nth-child(1), :nth-child(3), :nth-child(5), :nth-child(7), :nth-child(9)),
+.dado[data-face="6"] i:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7), :nth-child(9)) { visibility: visible; }
+.dado[data-face="1"] i:nth-child(5) { background: var(--rubedo); }   /* o "1" em carmesim, como nos dados clássicos */
+
+/* Rolando: tremida/cambalhota rápida em passos (as faces trocam pelo JS) */
+.formula .dado.rolando { animation: px-rola .16s steps(2) infinite; }
+.formula .dado + .dado.rolando { animation-duration: .19s; }
+@keyframes px-rola {
+  0%   { transform: rotate(calc(var(--rot) - 24deg)) translate(-3px, -10px); }
+  50%  { transform: rotate(calc(var(--rot) + 30deg)) translate(4px, -2px); }
+  100% { transform: rotate(calc(var(--rot) - 24deg)) translate(-3px, -10px); }
+}
+.formula .dado.pousou { animation: px-pousa .4s var(--mola); }
+@keyframes px-pousa { 0% { transform: rotate(var(--rot)) translateY(-8px) scale(1.1); } 100% { transform: rotate(var(--rot)); } }
+
+/* Parados, os dados balançam de leve de tempos em tempos para chamar o clique.
+   Usa a propriedade "rotate" (separada do transform), então não briga com o hover nem com a rolagem. */
+.formula .dado:not(.rolando):not(:hover) { animation: px-chama-clique 3.4s ease-in-out infinite; }
+.formula .dado + .dado:not(.rolando):not(.pousou):not(:hover) { animation-delay: .18s; }
+@keyframes px-chama-clique {
+  0%, 62%, 100% { rotate: 0deg; translate: 0 0; }
+  68% { rotate: -7deg; translate: 0 -3px; }
+  74% { rotate: 6deg; translate: 0 -3px; }
+  80% { rotate: -4deg; translate: 0 -1px; }
+  86% { rotate: 2deg; translate: 0 0; }
+}
+.formula .dado.pousou:not(:hover) { animation: px-pousa .4s var(--mola), px-chama-clique 3.4s ease-in-out 2.5s infinite; }
+
+/* 6 e 6: dados dourados com aura em degraus que pulsa */
+.formula.duplo-seis .dado {
+  background: var(--ouro-l);
+  box-shadow: inset -4px -4px 0 var(--ouro-d), inset 4px 4px 0 #fff3cf, 0 0 0 3px #000,
+    0 0 0 7px rgba(255, 210, 122, .45), 0 0 0 12px rgba(229, 169, 60, .18), 6px 6px 0 3px rgba(0, 0, 0, .5);
+}
+.formula.duplo-seis .dado.pousou:not(:hover) { animation: px-pousa .4s var(--mola), px-dourado 1.2s ease-in-out .4s 3, px-chama-clique 3.4s ease-in-out 4s infinite; }
+.formula.duplo-seis .dado i { background: #5a3c0b; }
+@keyframes px-dourado { 50% { filter: brightness(1.25); } }
+
+
+/* ---------- Sub-navegação ---------- */
+.subnav { background: rgba(14, 12, 19, .95); border-bottom: 4px solid var(--line); }
+.subnav a { font-family: var(--font-ui); font-size: 11px; font-weight: 400; border: 2px solid transparent; }
+.subnav a:hover, .subnav a.active { border-color: var(--ouro-d); background: var(--surface-2); color: var(--ouro-l); }
+.subnav a.active { box-shadow: inset 0 -3px 0 var(--ouro); }
+
+/* ---------- Documentos / notícias / comunidade ---------- */
+.doc-icon {
+  border: 0; font-family: var(--font-ui); font-weight: 400; font-size: 11px; background: var(--surface-2);
+  box-shadow: 0 0 0 3px var(--ouro-d), 4px 4px 0 3px #000;
+}
+.doc-icon::after { width: 12px; height: 12px; top: 0; right: 0; background: var(--nigredo); box-shadow: -3px 3px 0 0 var(--ouro-d); }
+.news-item, .comment, .conceito-grupo h3 { border-top-width: 2px; }
+.news-item time, .comment time { font-family: var(--font-ui); font-size: 11px; font-weight: 400; }
+.account-chip { border-width: 2px; font-family: var(--font-ui); font-size: 11px; font-weight: 400; box-shadow: 3px 3px 0 #000; }
+.account-chip::before { font-family: var(--font-display); box-shadow: inset 0 -2px 0 var(--ouro-d); }
+.auth-tabs button { font-family: var(--font-ui); font-size: 11px; font-weight: 400; }
+.auth-tabs button[aria-selected="true"] { box-shadow: inset 0 -4px 0 var(--rubedo); }
+
+/* ---------- Rodapé ---------- */
+.palette-strip { height: 8px; }
+.palette-strip span { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .3); }
+.site-footer { background: rgba(8, 8, 10, .9); border-top: 4px solid var(--line); font-size: 1rem; }
+.footer-links a { font-family: var(--font-ui); font-size: 11px; text-transform: uppercase; }
+
+/* ---------- Mapa e modelo do céu ---------- */
+.mapa-svg text, .mapa-svg .rotulo, .mapa-svg .rotulo-era, .mapa-svg .local-nome, .mapa-svg .evento-num,
+.md-rotulo, .md-aviso, .bodies text { font-family: "Pixelify Sans", monospace !important; }
+.mapa-svg .rotulo-era { letter-spacing: .08em; }
+.mapa-eras-marcas button { font-family: var(--font-display); font-weight: 600; }
+.mapa-eras input[type="range"]::-webkit-slider-runnable-track { height: 4px; }
+.mapa-eras input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; transform: none; border: 0;
+  box-shadow: inset 0 -4px 0 var(--rubedo-d), 0 0 0 3px var(--ouro), 3px 3px 0 3px #000; }
+.mapa-eventos .num, .mapa-legenda i { font-family: var(--font-ui); font-weight: 400; }
+.mapa-eventos button { border-width: 2px; }
+.mapa-painel, .mapa-eras, .mapa-legenda { border-width: 2px; }
+
+/* ---------- Mesa do Mestre / Ficha ---------- */
+.mesa-btn, .mesa-ferr { border-width: 2px; font-family: var(--font-ui); font-weight: 400; font-size: 10px; }
+.mesa-btn { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .45), 2px 2px 0 #000; transition: transform .15s var(--mola); }
+.mesa-btn:active { transform: translateY(2px); }
+.mesa-ferr[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ouro-d); }
+.sheet { border: 0; box-shadow: 0 0 0 4px var(--line-ouro), 10px 10px 0 4px var(--sombra); }
+.sheet::before { border: 0; }
+.block { border-width: 2px; box-shadow: 4px 4px 0 #000; }
+.block legend, .sub-legend { font-family: var(--font-ui); font-weight: 400; font-size: 11px; }
+.block legend::after { height: 4px; width: 24px; }
+.sheet-title { border-bottom-width: 4px; }
+
+/* ---------- Revelar ao rolar (classes postas pelo pixel.js) ---------- */
+.px-revela { opacity: 0; transform: translateY(28px) scale(.96); }
+.px-revela.px-visivel {
+  opacity: 1; transform: none;
+  transition: opacity .5s var(--suave), transform .6s var(--mola);
+  transition-delay: var(--atraso, 0s);
+}
+/* Cards com transform próprio: o "pop" vai pela propriedade translate/scale para não brigar com a inclinação */
+.card-link.px-revela, .entidade.px-revela, .carta-g.px-revela, .criacao-card.px-revela, .conceito.px-revela, .condicao-card.px-revela {
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  translate: 0 28px; scale: .94;
+}
+.card-link.px-revela.px-visivel, .entidade.px-revela.px-visivel, .carta-g.px-revela.px-visivel,
+.criacao-card.px-revela.px-visivel, .conceito.px-revela.px-visivel, .condicao-card.px-revela.px-visivel {
+  translate: 0 0; scale: 1;
+  transition: opacity .5s var(--suave), translate .6s var(--mola), scale .6s var(--mola), transform .35s var(--mola), box-shadow .25s;
+  transition-delay: var(--atraso, 0s), var(--atraso, 0s), var(--atraso, 0s), 0s, 0s;
+}
+
+/* ---------- Transição de tela em blocos ---------- */
+html.px-entrando body::before {
+  content: ""; position: fixed; inset: 0; z-index: 10000; background: var(--nigredo);
+  animation: px-some-capa .01s 1.2s forwards;           /* segurança: some sozinha se o JS falhar */
+}
+@keyframes px-some-capa { to { opacity: 0; visibility: hidden; } }
+.px-transicao { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 10000; pointer-events: none; image-rendering: pixelated; }
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+  .px-revela { opacity: 1 !important; transform: none !important; translate: none !important; scale: none !important; }
+  body::after { display: none; }
+}

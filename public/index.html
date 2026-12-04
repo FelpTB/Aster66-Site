@@ -8,8 +8,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pixel.css">
+  <script>if(sessionStorage.getItem("px-transicao"))document.documentElement.classList.add("px-entrando")</script>
 </head>
 <body>
 <main id="conteudo">
@@ -112,10 +114,13 @@
       </div>
 
       <div class="card card-frame teste" style="margin-top:20px">
-        <div class="formula" aria-label="2d6 mais atributo contra a dificuldade">
-          <span class="dado">d6</span><span class="dado">d6</span>
-          <span class="op">+</span><span>Atributo</span>
-          <span class="op">vs</span><span class="alvo">Dificuldade</span>
+        <div class="formula">
+          <span class="sr-only">2d6 mais atributo contra a dificuldade.</span>
+          <!-- Dados de verdade: clique para rolar 2d6 (js/pixel.js) -->
+          <button class="dado" type="button" data-face="3" title="Clique para rolar 2d6" aria-label="Dado: 3. Clique para rolar 2d6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button><button class="dado" type="button" data-face="5" title="Clique para rolar 2d6" aria-label="Dado: 5. Clique para rolar 2d6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+          <span class="op" aria-hidden="true">+</span><span aria-hidden="true">Atributo</span>
+          <span class="op" aria-hidden="true">vs</span><span class="alvo" aria-hidden="true">Dificuldade</span>
+          <p class="dado-resultado sr-only" aria-live="polite"></p>
         </div>
         <div>
           <span class="num" style="font-size:2rem;margin-bottom:6px">IV</span>
@@ -175,6 +180,7 @@
 <script src="js/config.js"></script>
 <script src="js/db.js"></script>
 <script src="js/common.js"></script>
+<script src="js/pixel.js"></script>
 <script src="js/auth-ui.js"></script>
 </body>
 </html>
