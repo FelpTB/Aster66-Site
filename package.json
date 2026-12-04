@@ -9,7 +9,8 @@
     "sync:notion": "node scripts/sync-notion.js",
     "seo": "node scripts/seo.js",
     "prerender": "node scripts/prerender.js",
-    "migrar": "node scripts/migrar.js"
+    "migrar": "node scripts/migrar.js",
+    "cores": "node scripts/cores-notion.js"
   },
   "author": "",
   "license": "ISC",

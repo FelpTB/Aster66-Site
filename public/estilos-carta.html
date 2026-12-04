@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qual estilo de carta você prefere? — Aster66</title>
+  <meta name="description" content="Três propostas de layout para as cartas do Aster66. Compare e diga qual você prefere.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#08080a">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aster66">
+  <meta property="og:title" content="Qual estilo de carta você prefere? — Aster66">
+  <meta property="og:description" content="Três propostas de layout para as cartas do Aster66. Compare e diga qual você prefere.">
+  <meta property="og:image" content="https://felptb.github.io/Aster66-Site/img/og-aster66.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pixel.css">
+  <link rel="stylesheet" href="css/carta.css">
+  <script>if(sessionStorage.getItem("px-transicao"))document.documentElement.classList.add("px-entrando")</script>
+  <style>
+    .estilo-bloco { margin-bottom: 56px; }
+    .estilo-bloco h2 { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+    .estilo-bloco h2 b { font-family: var(--font-ui); font-weight: 400; font-size: 1rem; color: var(--nigredo); background: var(--ouro);
+      padding: 4px 10px; box-shadow: inset 0 -3px 0 var(--ouro-d), 3px 3px 0 #000; }
+    .estilo-bloco > p { max-width: 70ch; margin: 0 0 26px; }
+    .estilo-fila { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 36px 28px; padding: 6px 10px 6px 6px; }
+    .lado-a-lado { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); gap: 40px; justify-content: center; }
+    .lado-a-lado p { font-family: var(--font-ui); font-size: 11px; color: var(--ouro); margin: 0 0 12px; text-transform: uppercase; }
+    .guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 6px 0 0; }
+  </style>
+</head>
+<body>
+<main id="conteudo">
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow"><a href="catalogos.html#cartas">Catálogo de cartas</a> / Estilos da carta</span>
+      <h1>Qual estilo de carta você prefere?</h1>
+      <p class="lead">Estamos escolhendo o visual das cartas do Aster66. Todas usam as mesmas informações e os mesmos símbolos, só muda a disposição. Olhe os três estilos e diga qual você prefere, e por quê.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="guia">
+        <div class="card"><h3>Borda</h3><p class="dim">A cor da borda é a raridade: verde Comum, azul Notável, roxo Renomado, vermelho Heróico, amarelo Lendário, branco Inigualável.</p></div>
+        <div class="card"><h3>Gema</h3><p class="dim">O losango dourado é o custo em Exaustão. Os valores aqui são exemplos.</p></div>
+        <div class="card"><h3>Símbolos</h3><p class="dim">Modo de uso, alcance, recarga, tipo e origens têm símbolos próprios. Passe o mouse (ou toque) para ver o nome.</p></div>
+        <div class="card"><h3>Arte</h3><p class="dim">O quadro listrado é onde vai a ilustração de cada carta, que ainda está sendo feita.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="estilo-bloco">
+        <h2><b>A</b>Moldura clássica</h2>
+        <p class="dim">Arte em cima, com o custo no canto e os três símbolos (modo, alcance, recarga) numa coluna sobre a arte. Faixa central com o nome e o tipo, depois o texto.</p>
+        <div class="estilo-fila" data-estilo="a"></div>
+      </div>
+      <div class="estilo-bloco">
+        <h2><b>B</b>Arte cheia</h2>
+        <p class="dim">A arte ocupa a carta inteira. Uma coluna à esquerda reúne custo, modo, alcance, recarga e raridade; o texto fica num painel na metade de baixo.</p>
+        <div class="estilo-fila" data-estilo="b"></div>
+      </div>
+      <div class="estilo-bloco">
+        <h2><b>C</b>Faixa de atributos</h2>
+        <p class="dim">Nome e custo no topo, arte menor e uma faixa com símbolo e palavra para modo, alcance e recarga, logo antes do texto.</p>
+        <div class="estilo-fila" data-estilo="c"></div>
+      </div>
+    </div>
+  </section>
+  <hr class="rule-ouro">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Comparação</span>
+        <h2>A mesma carta nos três estilos</h2>
+      </div>
+      <div class="lado-a-lado" id="lado-a-lado"></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/auth-ui.js"></script>
+<script src="js/data-cores-notion.js"></script>
+<script src="js/icones-carta.js"></script>
+<script src="js/carta.js"></script>
+<script src="js/estilos-carta.js"></script>
+</body>
+</html>

@@ -32,7 +32,8 @@ const BASES = {
       "Tipo": "tipo",
       "Modo de Uso": "modo_de_uso",
       "Cooldown": "cooldown",
-      "Custo em Energia": "custo_em_energia",
+      "Custo em Energia": "custo_em_energia",       // antiga; o Notion trocou por Custo em Exaustão
+      "Custo em Exaustão": "custo_em_exaustao",
       "Custo Extra": "custo_extra",
       "Raridade": "raridade",
       "Origem": "origem",
@@ -170,7 +171,7 @@ const BASES = {
 
 // Colunas de array no Supabase (para converter select ↔ multi_select sem quebrar).
 const COLUNAS_ARRAY = new Set([
-  "tipo", "modo_de_uso", "cooldown", "custo_em_energia", "origem", "alcance", "palavra_chave",
+  "tipo", "modo_de_uso", "cooldown", "custo_em_energia", "custo_em_exaustao", "origem", "alcance", "palavra_chave",
   "atributos_iniciais", "origens_relacionadas", "atributos", "locais_relacionados", "organizacoes_relacionadas",
   "carta_relacionada", "habilidade_inata", "habilidade_caracteristica", "cartas", "cenarios_relacionados", "periodo", "espaco_de_uso", "tempo_de_uso",
 ]);

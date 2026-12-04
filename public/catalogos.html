@@ -32,6 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pixel.css">
+  <link rel="stylesheet" href="css/carta.css">
   <script>if(sessionStorage.getItem("px-transicao"))document.documentElement.classList.add("px-entrando")</script>
 </head>
 <body>
@@ -121,7 +122,7 @@
           <input class="input" type="search" id="busca-cartas" placeholder="Buscar por nome, efeito ou palavra-chave…" aria-label="Buscar cartas" style="flex:1;min-width:220px">
           <button class="btn btn-ghost btn-small" id="limpar-filtros" type="button">Limpar filtros</button>
         </div>
-        <div class="linha" id="filtro-custo" role="group" aria-label="Custo em energia"><span class="rotulo">Energia</span></div>
+        <div class="linha" id="filtro-custo" role="group" aria-label="Custo em Exaustão"><span class="rotulo">Exaustão</span></div>
         <div class="linha">
           <select class="select" id="filtro-origem" aria-label="Origem"><option value="">Todas as origens</option></select>
           <select class="select" id="filtro-tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
@@ -132,8 +133,20 @@
         </div>
       </div>
 
+      <div class="cartas-barra">
+        <div class="estilo-carta" role="radiogroup" aria-label="Estilo da carta">
+          <span class="rotulo">Estilo da carta</span>
+          <button type="button" role="radio" data-estilo="a" aria-checked="false" title="Moldura clássica: arte em cima, ícones na borda da arte">A · Clássica</button>
+          <button type="button" role="radio" data-estilo="b" aria-checked="false" title="Arte cheia: atributos numa coluna à esquerda">B · Arte cheia</button>
+          <button type="button" role="radio" data-estilo="c" aria-checked="false" title="Faixa de atributos: ícone e palavra abaixo da arte">C · Faixa</button>
+        </div>
+        <details class="como-ler" id="como-ler">
+          <summary>Como ler a carta</summary>
+          <div class="como-ler-corpo" id="como-ler-corpo"></div>
+        </details>
+      </div>
       <p class="dim" id="cartas-contagem" data-prerender style="font-size:.9rem"></p>
-      <div class="galeria" id="cartas-lista" data-prerender><p class="empty">Carregando cartas…</p></div>
+      <div class="galeria galeria-u" id="cartas-lista" data-prerender><p class="empty">Carregando cartas…</p></div>
       <nav class="paginador" id="cartas-paginas" aria-label="Páginas do catálogo de cartas"></nav>
     </div>
   </section>
@@ -211,6 +224,9 @@
 <script src="js/data-conceitos.js"></script>
 <script src="js/personas.js"></script>
 <script src="js/catalogo-simples.js"></script>
+<script src="js/data-cores-notion.js"></script>
+<script src="js/icones-carta.js"></script>
+<script src="js/carta.js"></script>
 <script src="js/catalogos.js"></script>
 </body>
 </html>

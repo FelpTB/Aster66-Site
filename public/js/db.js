@@ -169,13 +169,13 @@
 
   async function cartasAster() {
     const { data, error } = await aster().from("cartas")
-      .select("id,nome,tipo,modo_de_uso,alcance,cooldown,custo_em_energia,custo_extra,raridade,origem,palavra_chave,conteudo")
+      .select("*") // "*": funciona antes e depois da migração 010 (custo_em_exaustao)
       .order("nome").limit(5000);
     falha(error);
     return data.map((c) => ({
       id: c.id, nome: c.nome, tipo: juntar(c.tipo, " / "), modo: juntar(c.modo_de_uso, " / "),
-      tipos: c.tipo || [], modos: c.modo_de_uso || [], custos: c.custo_em_energia || [],
-      alcance: juntar(c.alcance), tempo: juntar(c.cooldown), custo: juntar(c.custo_em_energia, " / "),
+      tipos: c.tipo || [], modos: c.modo_de_uso || [], custos: c.custo_em_exaustao?.length ? c.custo_em_exaustao : c.custo_em_energia || [],
+      alcance: juntar(c.alcance), tempo: juntar(c.cooldown), custo: juntar(c.custo_em_exaustao?.length ? c.custo_em_exaustao : c.custo_em_energia, " / "),
       custoExtra: c.custo_extra || "", raridade: c.raridade || "", palavras: c.palavra_chave || [],
       texto: mdTexto(c.conteudo), conteudo: c.conteudo || "", origens: [...new Set((c.origem || []).map(ren))],
     }));

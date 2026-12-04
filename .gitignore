@@ -5,3 +5,4 @@ data/comments.json
 data/notion-export/
 data/padronizacao*.md
 dist/
+.superpowers/

@@ -38,7 +38,8 @@ CREATE TABLE IF NOT EXISTS aster.cartas (
   tipo               TEXT[] NOT NULL DEFAULT '{}',   -- Tipo
   modo_de_uso        TEXT[] NOT NULL DEFAULT '{}',   -- Modo de Uso
   cooldown           TEXT[] NOT NULL DEFAULT '{}',   -- Cooldown
-  custo_em_energia   TEXT[] NOT NULL DEFAULT '{}',   -- Custo em Energia
+  custo_em_energia   TEXT[] NOT NULL DEFAULT '{}',   -- Custo em Energia (antiga)
+  custo_em_exaustao  TEXT[] NOT NULL DEFAULT '{}',   -- Custo em Exaustão
   custo_extra        TEXT,                           -- Custo Extra
   raridade           TEXT,                           -- Raridade
   origem             TEXT[] NOT NULL DEFAULT '{}',   -- Origem

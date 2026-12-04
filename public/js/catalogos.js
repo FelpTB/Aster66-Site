@@ -33,19 +33,46 @@
   $("filtro-custo").insertAdjacentHTML("beforeend", FAIXAS.map(([k, label]) =>
     `<button class="custo-chip" type="button" aria-pressed="false" data-custo="${k}" title="${label}">${k === "0" ? "–" : k}</button>`).join(""));
 
-  const cartaHTML = (c, i) => `
-    <button class="carta-g ${classeRaridade(c.raridade)}" data-idx="${i}" aria-haspopup="dialog">
-      <div class="cg-topo">
-        <h3>${esc(c.nome)}</h3>
-        ${c.custo ? `<span class="cg-custo" title="Custo em energia">${esc(c.custos.length > 1 ? c.custos[0] + "…" : c.custo).slice(0, 12)}</span>` : ""}
-      </div>
-      <span class="cg-tipo">${esc(c.tipo)}${c.modo ? " · " + esc(c.modo) : ""}</span>
-      <p class="cg-texto">${window.marcarRitmos(esc(c.texto)) || "Sem descrição."}</p>
-      <div class="cg-rodape">
-        <span class="cg-rar">${esc(c.raridade || "")}</span>
-        <span>${esc(c.origens.slice(0, 2).join(", "))}${c.origens.length > 2 ? "…" : ""}</span>
-      </div>
-    </button>`;
+  const cartaHTML = (c, i) => window.AsterCarta.html(c, { idx: i });
+
+  // Estilo da carta (A, B, C): a escolha fica salva no navegador.
+  const marcarEstilo = () => document.querySelectorAll("[data-estilo]").forEach((b) =>
+    b.setAttribute("aria-checked", String(b.dataset.estilo === window.AsterCarta.estilo())));
+  marcarEstilo();
+  document.querySelector(".estilo-carta").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-estilo]"); if (!b) return;
+    window.AsterCarta.definirEstilo(b.dataset.estilo);
+    marcarEstilo();
+    if (CARTAS.length) render();
+  });
+  // O texto encolhe até caber; recalcula quando as fontes carregam e quando a largura da galeria muda.
+  const ajustar = () => window.AsterCarta.ajustar($("cartas-lista"));
+  document.fonts?.ready.then(ajustar);
+  let larguraGaleria = 0;
+  new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (w !== larguraGaleria) { larguraGaleria = w; requestAnimationFrame(ajustar); }
+  }).observe($("cartas-lista"));
+
+  // "Como ler a carta": legenda dos símbolos, com as cores do Notion.
+  (() => {
+    const I = window.AsterIcones, cor = window.corNotion;
+    const item = (svg, nome, c) => `<span class="leg-item" style="--c:${c}">${svg}<span>${esc(nome)}</span></span>`;
+    const grupo = (titulo, itens) => `<div class="leg-grupo"><h4>${titulo}</h4><div>${itens.join("")}</div></div>`;
+    const de = (prop, mapa, chave) => Object.keys(window.ASTER_CORES.cartas[prop] || {}).filter((v) => v !== "Livre")
+      .map((v) => item(I.px(chave(v)), v, cor(prop, v)));
+    const FAM = { magia: "Magias", pacto: "Pactos", raca: "Raças", criatura: "Criaturas", livre: "Classes e outras" };
+    $("como-ler-corpo").innerHTML = `<p class="dim">A <b>borda</b> da carta tem a cor da raridade. A <b>gema</b> no canto é o custo em Exaustão. Cada símbolo usa a cor do seu valor no Notion. Passe o mouse sobre um símbolo para ver o nome.</p>`
+      + grupo("Raridade", Object.keys(window.ASTER_CORES.cartas.Raridade).map((v) => item(I.px("raridade"), v, cor("Raridade", v))))
+      + grupo("Modo de uso", de("Modo de Uso", null, I.modo))
+      + grupo("Alcance", de("Alcançe", null, I.alcance))
+      + grupo("Recarga", [["Uso Livre", "Uso livre"], ["Uso único", "Uso único"], ["Imediato", "Imediato"], ["2 Rodadas", "Rodadas / horas"]]
+          .map(([v, n]) => item(I.px(I.tempo(v)), n, cor("Cooldown", v))))
+      + grupo("Tipo", de("Tipo", null, I.tipo))
+      + grupo("Outros", [item(I.px("extra"), "Custo extra", "var(--ouro-l)")])
+      + Object.entries(FAM).map(([f, titulo]) => grupo("Origens · " + titulo,
+          I.ORIGENS.filter((o) => I.FAMILIA[o] === f).map((o) => item(I.origem(o), o, cor("Origem", o))))).join("");
+  })();
 
   let LISTA = [];
   function render() {
@@ -65,6 +92,7 @@
     $("cartas-lista").innerHTML = LISTA.slice(inicio, fim).map((c, i) => cartaHTML(c, inicio + i)).join("")
       || `<p class="empty">Nenhuma carta encontrada.</p>`;
     $("cartas-paginas").innerHTML = paginas > 1 ? paginadorHTML(pagina, paginas) : "";
+    ajustar();
   }
 
   // Botões de página: ◀ 1 … 4 5 6 … 30 ▶ (sempre a primeira, a última e as vizinhas da atual).
@@ -116,21 +144,34 @@
   $("cartas-lista").addEventListener("click", (e) => {
     const b = e.target.closest("[data-idx]"); if (!b) return;
     const c = LISTA[+b.dataset.idx];
-    const linha = (rotulo, valor) => (valor ? `<dt>${rotulo}</dt><dd>${window.linkarTermos(esc(valor))}</dd>` : "");
+    const I = window.AsterIcones, cor = window.corNotion;
+    // Linha da ficha: símbolo na cor do Notion + rótulo + valores por extenso
+    const linha = (rotulo, valores, prop, icone) => {
+      const vs = (Array.isArray(valores) ? valores : String(valores || "").split(/,s*/)).filter(Boolean);
+      if (!vs.length) return "";
+      return `<dt>${rotulo}</dt><dd>${vs.map((v) => `<span class="ficha-val" style="--c:${prop ? cor(prop, v) : "var(--ouro-l)"}">${icone ? I.px(icone(v)) : ""}${window.linkarTermos(esc(v))}</span>`).join("")}</dd>`;
+    };
+    const k = window.AsterCarta.custo(c);
     window.abrirModal(`
-      <div class="carta-detalhe ${classeRaridade(c.raridade)}">
-        <span class="eyebrow" style="color:var(--rar);margin-bottom:.3rem">${esc(c.raridade || "Carta")}</span>
-        <h2 style="margin:0 0 .3em">${esc(c.nome)}</h2>
-        <div class="md">${window.mdHTML(c.conteudo || c.texto, { termos: true }) || '<p class="dim">Sem descrição.</p>'}</div>
-        <dl>
-          ${linha("Tipo", c.tipo)}${linha("Modo de uso", c.modo)}${linha("Custo em energia", c.custo)}
-          ${linha("Custo extra", c.custoExtra)}${linha("Cooldown", c.tempo)}${linha("Alcance", c.alcance)}
-        </dl>
-        <span class="eyebrow" style="margin:.2rem 0 .4rem">Origens</span>
-        <div class="attr-list">${c.origens.map((o) => `<button class="origem-link" data-filtra-origem="${esc(o)}">${esc(o)}</button>`).join("") || '<span class="dim">—</span>'}</div>
-        ${c.palavras.length ? `<span class="eyebrow" style="margin:.6rem 0 .4rem">Palavras-chave</span>
-        <div class="attr-list">${c.palavras.map((p) => `<span class="tag">${esc(p)}</span>`).join("")}</div>` : ""}
+      <div class="carta-detalhe carta-detalhe-u ${classeRaridade(c.raridade)}" style="--rar:${cor("Raridade", c.raridade)}">
+        <div class="cd-carta">${window.AsterCarta.html(c, { tag: "div" })}</div>
+        <div class="cd-ficha">
+          <span class="eyebrow" style="color:var(--rar);margin-bottom:.3rem">${esc(c.raridade || "Carta")}</span>
+          <h2 style="margin:0 0 .3em">${esc(c.nome)}</h2>
+          <div class="md">${window.mdHTML(c.conteudo || c.texto, { termos: true }) || '<p class="dim">Sem descrição.</p>'}</div>
+          <dl>
+            ${linha("Tipo", c.tipos, "Tipo", I.tipo)}${linha("Modo de uso", c.modos, "Modo de Uso", I.modo)}
+            ${linha("Alcance", c.alcance, "Alcançe", I.alcance)}${linha("Recarga", c.tempo, "Cooldown", I.tempo)}
+            ${linha("Custo em Exaustão", k.texto, "Custo em Exaustão")}${linha("Custo extra", c.custoExtra ? [c.custoExtra] : [], null, () => "extra")}
+          </dl>
+          <span class="eyebrow" style="margin:.2rem 0 .4rem">Origens</span>
+          <div class="attr-list">${c.origens.map((o) => `<button class="origem-link" style="--c:${cor("Origem", I.nomeOrigem(o))}" data-filtra-origem="${esc(o)}">${I.origem(o)}${esc(o)}</button>`).join("") || '<span class="dim">—</span>'}</div>
+          ${c.palavras.length ? `<span class="eyebrow" style="margin:.6rem 0 .4rem">Palavras-chave</span>
+          <div class="attr-list">${c.palavras.map((p) => `<span class="tag" style="color:${cor("Palavra Chave", p)}">${esc(p)}</span>`).join("")}</div>` : ""}
+        </div>
       </div>`);
+    const d = document.querySelector("dialog[open] .cd-carta");
+    if (d) requestAnimationFrame(() => window.AsterCarta.ajustar(d));
   });
   // Clicar numa origem dentro da janela filtra o catálogo por ela.
   document.addEventListener("click", (e) => {
