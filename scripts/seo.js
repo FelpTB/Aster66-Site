@@ -35,6 +35,8 @@ const P = {
     "Formas de apoiar o Aster66: teste o sistema na mesa, divulgue para o seu grupo e contribua com arte, revisão, cartas ou apoio financeiro."],
   "mesa.html": ["Mesa do Mestre: mapa de combate online — Aster66",
     "Mapa quadriculado para conduzir cenas de combate e exploração do Aster66: tokens, paredes, régua, fichas, combate e mesa online com os jogadores."],
+  "guilda.html": ["Hall da Guilda: gestão da guilda — Aster66",
+    "Gestão da guilda para a campanha Líderes da Nova Era do Aster66: aventureiros, missões com relógio, cofre, melhorias, lojas, reputação e relatórios."],
   "noticias.html": ["Notícias — Aster66",
     "Novidades do desenvolvimento do Aster66: atualizações do sistema de regras, do site, das ferramentas e do mundo de Aster."],
 };
@@ -98,7 +100,7 @@ const docs = [...fs.readFileSync(path.join(PUB, "js", "common.js"), "utf8").matc
 const SITEMAP = [
   ["", "1.0", "weekly"], ["mundo.html", "0.9", "weekly"], ["ficha.html", "0.9", "monthly"], ["catalogos.html", "0.9", "weekly"],
   ["sumario.html", "0.8", "weekly"], ["ceu.html", "0.7", "monthly"], ["personagens.html", "0.7", "weekly"],
-  ["ferramentas.html", "0.6", "monthly"], ["mesa.html", "0.6", "monthly"], ["documentos.html", "0.6", "monthly"],
+  ["ferramentas.html", "0.6", "monthly"], ["mesa.html", "0.6", "monthly"], ["guilda.html", "0.5", "monthly"], ["documentos.html", "0.6", "monthly"],
   ...docs.map((id) => [`documento.html?id=${id}`, id === "ficha" ? "0.6" : "0.4", "monthly"]),
   ["comunidade.html", "0.5", "daily"], ["criacoes.html", "0.5", "weekly"], ["noticias.html", "0.5", "weekly"], ["apoie.html", "0.4", "monthly"],
 ];
