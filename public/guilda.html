@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hall da Guilda — Aster66</title>
+  <meta name="description" content="Gestão da guilda para a campanha Líderes da Nova Era: aventureiros, missões, cofre, melhorias, lojas, reputação, relatórios e funcionários.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Jacquard+24&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pixel.css">
+  <link rel="stylesheet" href="css/guilda.css">
+  <script>if(sessionStorage.getItem("px-transicao"))document.documentElement.classList.add("px-entrando")</script>
+</head>
+<body class="pg-guilda">
+<main id="conteudo" class="guilda">
+  <header class="gd-fachada">
+    <div class="wrap gd-fachada-in">
+      <span class="gd-trilha"><a href="ferramentas.html">Ferramentas</a> <span aria-hidden="true">/</span> Campanha Líderes da Nova Era</span>
+      <div class="gd-placa">
+        <div class="gd-brasao" id="gd-brasao" aria-hidden="true"></div>
+        <div class="gd-placa-texto">
+          <h1>Hall da Guilda</h1>
+          <p>Os jogadores são os novos líderes da guilda dos aventureiros: escolhem quem vai a cada missão, cuidam do cofre,
+            constroem melhorias e respondem pela reputação da casa.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="gd-barra">
+    <div class="wrap gd-barra-in">
+      <input class="input gd-nome" id="gd-nome" aria-label="Nome da guilda" maxlength="60">
+      <div class="gd-resumo" id="gd-resumo" aria-live="polite"></div>
+      <div class="gd-modo" role="group" aria-label="Quem está vendo">
+        <button type="button" class="chip" data-modo="mestre" title="Mostra segredos, marcos do relógio e campos de configuração">Mestre</button>
+        <button type="button" class="chip" data-modo="jogadores" title="Esconde o que só o mestre deve ver — bom para projetar na mesa">Jogadores</button>
+      </div>
+      <div class="gd-arquivo">
+        <button type="button" class="btn btn-primary btn-small" data-acao="avancar-semana">Avançar semana</button>
+        <button type="button" class="btn btn-ghost btn-small" data-acao="exportar">Exportar</button>
+        <button type="button" class="btn btn-ghost btn-small" data-acao="importar">Importar</button>
+        <button type="button" class="btn btn-ghost btn-small so-mestre" data-acao="recomecar">Recomeçar</button>
+        <input type="file" id="gd-arquivo" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </div>
+
+  <nav class="subnav gd-abas" aria-label="Seções da guilda" id="gd-abas"></nav>
+
+  <section class="gd-corpo">
+    <div class="wrap" id="gd-painel"></div>
+  </section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/auth-ui.js"></script>
+<script src="js/data-guilda.js"></script>
+<script src="js/guilda.js"></script>
+</body>
+</html>

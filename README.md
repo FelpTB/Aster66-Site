@@ -6,7 +6,7 @@ Site do RPG Aster66. O menu (montado em `public/js/common.js`, constante `NAV`) 
 |---|---|
 | Início | `index.html` — introdução ao sistema |
 | Mundo de Aster | `mundo.html` (mapa — em construção —, linha do tempo, panteão, países e locais, raças e classes) · `ceu.html` (magia, planeta, geologia — em construção — e astros) · `personagens.html` (catálogo) |
-| Ferramentas | `ferramentas.html` (visão geral) · `ficha.html` (montador) · `catalogos.html` (raças, classes, cartas, bestiário, itens, locais) · `sumario.html` (regras, termos e condições) |
+| Ferramentas | `ferramentas.html` (visão geral) · `ficha.html` (montador) · `guilda.html` (Hall da Guilda) · `catalogos.html` (raças, classes, cartas, bestiário, itens, locais) · `sumario.html` (regras, termos e condições) |
 | Documentos | `documentos.html` (lista) · `documento.html?id=…` (uma página por documento; lista em `ASTER_DOCUMENTOS`, `common.js`) |
 | Comunidade | `comunidade.html` (comentários e contato) · `apoie.html` (formulário que abre o e-mail) · `criacoes.html` (catálogo de criações, só com conta) |
 
@@ -37,6 +37,18 @@ Abra http://localhost:5173
 Novos PDFs para a página de Documentos: coloque em `public/docs/` e troque o botão "Em breve" em `documentos.html` por um link.
 
 Todas as ilustrações são SVG desenhado à mão no código — nenhuma arte gerada por IA.
+
+## Hall da Guilda (`guilda.html`)
+
+Ferramenta da campanha **Líderes da Nova Era** (Notion › Campanhas). Abas: Hall (visão geral), Aventureiros (por grau,
+com custo e situação), Missões (quadro, sorteio da missão da semana, envio de equipe com líder, relógio da missão e
+cronômetro de combate), Cofre (lançamentos, orçamento e tabela de custos), Melhorias (Unidade de Inteligência, Sala de
+Treinamento, Sala de Magia), Lojas (itens básicos, itens mágicos e armazém), Reputação (prestígio e má fama, 0–6),
+Relatórios, Funcionários e Sessão (as cinco etapas do Formato da sessão e a tabela de eventos aleatórios).
+
+O estado inicial (aventureiros, missões, melhorias, funcionários, etapas) fica em `public/js/data-guilda.js`; a lógica em
+`public/js/guilda.js`. Tudo é salvo no navegador e pode ser exportado/importado em JSON. O modo **Jogadores** esconde os
+segredos do mestre, e os detalhes/dificuldade das missões só aparecem conforme o nível da Unidade de Inteligência.
 
 ## Supabase
 

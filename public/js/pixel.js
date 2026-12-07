@@ -320,7 +320,7 @@
   const preparar = (raiz) => {
     if (!io) return;
     raiz.querySelectorAll?.(SELETOR_REVELA).forEach((el) => {
-      if (vistos.has(el) || el.closest("dialog, .nav-menu, .mesa, .site-header")) return;
+      if (vistos.has(el) || el.closest("dialog, .nav-menu, .mesa, .site-header, #gd-painel")) return;
       vistos.add(el);
       el.classList.add("px-revela");
       io.observe(el);
