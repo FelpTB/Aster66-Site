@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu perfil — Aster66</title>
+  <meta name="description" content="Configurações da sua conta no Aster66: nome exibido, foto, e-mail e senha.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#08080a">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pixel.css">
+  <script>if(sessionStorage.getItem("px-transicao"))document.documentElement.classList.add("px-entrando")</script>
+</head>
+<body>
+<main id="conteudo">
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Conta / Meu perfil</span>
+      <h1>Meu perfil</h1>
+      <p class="lead">Como você aparece no site e os dados de acesso da sua conta.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap perfil">
+      <p class="perfil-aviso" id="perfil-aviso" role="status" hidden></p>
+
+      <!-- Deslogado / carregando -->
+      <div class="card perfil-vazio" id="perfil-deslogado" hidden>
+        <h2>Entre para ver seu perfil</h2>
+        <p class="dim">Com uma conta você salva fichas na nuvem, publica criações e pode trocar seu nome, foto, e-mail e senha aqui.</p>
+        <button class="btn btn-primary" type="button" id="perfil-entrar">Entrar ou criar conta</button>
+      </div>
+      <p class="dim" id="perfil-carregando">Carregando…</p>
+      <p class="dim" id="perfil-offline" hidden>O login não está disponível nesta versão do site (sem conexão com o Supabase).</p>
+
+      <div class="perfil-grade" id="perfil-conteudo" hidden>
+        <!-- Identidade -->
+        <form class="card form perfil-bloco" id="form-identidade" novalidate>
+          <h2>Como você aparece</h2>
+          <div class="perfil-foto">
+            <div class="perfil-avatar" id="perfil-avatar" aria-hidden="true"><img id="perfil-avatar-img" alt="" hidden><span id="perfil-avatar-inicial"></span></div>
+            <div class="perfil-foto-acoes">
+              <label class="btn btn-ghost btn-small perfil-arquivo">Trocar foto<input type="file" id="perfil-arquivo" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only"></label>
+              <button class="linkish" type="button" id="perfil-remover-foto" hidden>Remover foto</button>
+              <p class="dim perfil-nota">PNG, JPG, WEBP ou GIF. A imagem é recortada em quadrado.</p>
+            </div>
+          </div>
+          <label>Nome exibido<input class="input" name="nome" maxlength="60" required autocomplete="nickname"></label>
+          <p class="dim perfil-nota">Aparece no botão da conta e é sugerido ao assinar criações e comentários. Criações já publicadas mantêm a assinatura que tinham.</p>
+          <div class="perfil-linha">
+            <button class="btn btn-primary" type="submit">Salvar nome</button>
+            <p class="form-msg" id="msg-identidade" role="status"></p>
+          </div>
+        </form>
+
+        <!-- E-mail -->
+        <form class="card form perfil-bloco" id="form-email" novalidate>
+          <h2>E-mail</h2>
+          <p class="perfil-valor">Atual: <strong id="perfil-email-atual"></strong></p>
+          <p class="dim perfil-nota" id="perfil-email-pendente" hidden></p>
+          <label>Novo e-mail<input class="input" type="email" name="email" required autocomplete="email"></label>
+          <p class="dim perfil-nota">Enviaremos um link de confirmação. Por segurança, o Supabase pode pedir a confirmação nos dois endereços, o atual e o novo; a troca só vale depois disso.</p>
+          <div class="perfil-linha">
+            <button class="btn btn-primary" type="submit">Trocar e-mail</button>
+            <p class="form-msg" id="msg-email" role="status"></p>
+          </div>
+        </form>
+
+        <!-- Senha -->
+        <form class="card form perfil-bloco" id="form-senha" novalidate>
+          <h2>Senha</h2>
+          <input type="text" name="usuario" autocomplete="username" hidden>
+          <label>Senha atual<input class="input" type="password" name="atual" required autocomplete="current-password"></label>
+          <label>Nova senha<input class="input" type="password" name="nova" minlength="6" required autocomplete="new-password"></label>
+          <label>Repita a nova senha<input class="input" type="password" name="repete" minlength="6" required autocomplete="new-password"></label>
+          <label class="perfil-check"><input type="checkbox" name="sairOutros" checked> Desconectar dos outros aparelhos</label>
+          <div class="perfil-linha">
+            <button class="btn btn-primary" type="submit">Trocar senha</button>
+            <p class="form-msg" id="msg-senha" role="status"></p>
+          </div>
+        </form>
+
+        <!-- Sessões -->
+        <div class="card perfil-bloco">
+          <h2>Sessões</h2>
+          <p class="dim">Entrou em um computador emprestado ou perdeu o celular? Desconecte a conta de todos os outros lugares.</p>
+          <div class="perfil-linha">
+            <button class="btn btn-ghost" type="button" id="perfil-sair-outros">Sair dos outros aparelhos</button>
+            <button class="btn btn-ghost" type="button" id="perfil-sair-todos">Sair de todos, inclusive este</button>
+          </div>
+          <p class="form-msg" id="msg-sessoes" role="status"></p>
+        </div>
+
+        <!-- Exclusão -->
+        <div class="card perfil-bloco perfil-perigo">
+          <h2>Excluir conta</h2>
+          <p class="dim">Apaga a conta para sempre, junto com suas fichas na nuvem, suas criações publicadas e as mesas que você criou. Os comentários continuam no site, sem ligação com você. Não dá para desfazer.</p>
+          <div class="perfil-linha">
+            <button class="btn btn-perigo" type="button" id="perfil-excluir">Excluir minha conta…</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal perfil-modal" id="dlg-excluir">
+  <button class="modal-close" aria-label="Fechar" data-close>×</button>
+  <form class="modal-body form" id="form-excluir" novalidate>
+    <h3 style="margin:0">Excluir a conta?</h3>
+    <p class="dim" style="margin:0">Suas fichas na nuvem, criações e mesas serão apagadas para sempre. Para confirmar, digite <strong>EXCLUIR</strong> abaixo.</p>
+    <label>Confirmação<input class="input" name="confirma" autocomplete="off" spellcheck="false"></label>
+    <div class="perfil-linha">
+      <button class="btn btn-perigo" type="submit" id="btn-excluir-confirma" disabled>Excluir para sempre</button>
+      <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
+    </div>
+    <p class="form-msg" id="msg-excluir" role="status"></p>
+  </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/auth-ui.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>

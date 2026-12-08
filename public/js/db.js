@@ -295,6 +295,69 @@
       db.auth.onAuthStateChange((evento, sessao) => cb(sessao?.user || null, evento));
     },
     nome(u) { return u?.user_metadata?.full_name || (u?.email || "").split("@")[0]; },
+    avatar(u) { return u?.user_metadata?.avatar_url || ""; },
+
+    // ---- Perfil (perfil.html) ----
+    // Nome e foto ficam em user_metadata (auth.users.raw_user_meta_data).
+    async atualizarPerfil(campos) {
+      const db = await pronto;
+      const { data, error } = await db.auth.updateUser({ data: campos }); falha(error);
+      return data.user;
+    },
+    // Com "Secure email change" ligado, o Supabase manda um link para o e-mail atual e outro para o novo.
+    async trocarEmail(email) {
+      const db = await pronto;
+      const { data, error } = await db.auth.updateUser({ email }, { emailRedirectTo: new URL("perfil.html", SITE_BASE).href });
+      falha(error); return data.user;
+    },
+    // Confere a senha atual (entrando de novo) antes de trocar.
+    async trocarSenha(senhaAtual, novaSenha) {
+      const db = await pronto;
+      const { data: s } = await db.auth.getSession();
+      const email = s.session?.user?.email;
+      if (!email) throw new Error("Sessão expirada. Entre de novo.");
+      const r = await db.auth.signInWithPassword({ email, password: senhaAtual });
+      if (r.error) throw new Error(/Invalid login/i.test(r.error.message) ? "A senha atual está incorreta." : traduzErro(r.error));
+      const { error } = await db.auth.updateUser({ password: novaSenha }); falha(error);
+    },
+    async sairDosOutros() { const db = await pronto; const { error } = await db.auth.signOut({ scope: "others" }); falha(error); },
+    async sairDeTodos() { const db = await pronto; const { error } = await db.auth.signOut({ scope: "global" }); falha(error); },
+    // Foto de perfil: bucket público `avatares`, pasta = id do usuário (migração 011).
+    async enviarAvatar(blob) {
+      const db = await pronto;
+      const { data: s } = await db.auth.getSession();
+      const uid = s.session?.user?.id; if (!uid) throw new Error("Sessão expirada. Entre de novo.");
+      const ext = blob.type === "image/png" ? "png" : blob.type === "image/jpeg" ? "jpg" : "webp";
+      const caminho = `${uid}/avatar-${Date.now()}.${ext}`;
+      const balde = db.storage.from("avatares");
+      const up = await balde.upload(caminho, blob, { contentType: blob.type, cacheControl: "31536000", upsert: false });
+      if (up.error) throw new Error(/bucket not found/i.test(up.error.message) ? "O armazenamento de fotos ainda não foi criado no Supabase (migração 011)." : traduzErro(up.error));
+      const url = balde.getPublicUrl(caminho).data.publicUrl;
+      await auth.atualizarPerfil({ avatar_url: url });
+      await auth.limparAvatares(caminho);
+      return url;
+    },
+    async removerAvatar() {
+      await auth.atualizarPerfil({ avatar_url: null });
+      await auth.limparAvatares();
+    },
+    // Apaga as fotos antigas da pasta do usuário (menos a que está em uso).
+    async limparAvatares(manter = "") {
+      const db = await pronto;
+      const { data: s } = await db.auth.getSession();
+      const uid = s.session?.user?.id; if (!uid) return;
+      const balde = db.storage.from("avatares");
+      const { data } = await balde.list(uid, { limit: 100 });
+      const velhos = (data || []).map((f) => `${uid}/${f.name}`).filter((p) => p !== manter);
+      if (velhos.length) await balde.remove(velhos);
+    },
+    async excluirConta() {
+      const db = await pronto;
+      await auth.limparAvatares().catch(() => {});
+      const { error } = await db.rpc("excluir_minha_conta");
+      if (error) throw new Error(/excluir_minha_conta|Could not find the function/i.test(error.message) ? "A exclusão de conta ainda não foi ativada no Supabase (migração 011)." : traduzErro(error));
+      await db.auth.signOut({ scope: "local" });
+    },
     // Endereço para onde os e-mails de confirmação/redefinição devem voltar (precisa estar
     // em Authentication → URL Configuration → Redirect URLs no Supabase).
     base: SITE_BASE,

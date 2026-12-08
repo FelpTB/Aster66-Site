@@ -90,8 +90,10 @@
 
   function render(u) {
     if (!slot) return;
+    const foto = u && DB.auth.avatar(u);
+    const atual = /(^|\/)perfil(\.html)?$/.test(location.pathname) ? ' aria-current="page"' : "";
     slot.innerHTML = u
-      ? `<a class="account-chip" href="ficha.html" title="${esc(u.email)}" data-inicial="${esc((DB.auth.nome(u) || "?").trim().charAt(0).toUpperCase())}"><span>${esc(DB.auth.nome(u))}</span></a><button class="linkish" id="btn-sair">Sair</button>`
+      ? `<a class="account-chip${foto ? " com-foto" : ""}" href="perfil.html"${atual} title="Meu perfil (${esc(u.email)})" data-inicial="${esc((DB.auth.nome(u) || "?").trim().charAt(0).toUpperCase())}">${foto ? `<img src="${esc(foto)}" alt="" width="24" height="24">` : ""}<span>${esc(DB.auth.nome(u))}</span></a><button class="linkish" id="btn-sair">Sair</button>`
       : `<button class="btn btn-ghost btn-small" id="btn-entrar">Entrar</button>`;
     slot.querySelector("#btn-entrar")?.addEventListener("click", () => window.abrirLogin());
     slot.querySelector("#btn-sair")?.addEventListener("click", () => DB.auth.sair());
