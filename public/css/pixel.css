@@ -817,12 +817,31 @@ html.px-entrando body::before {
 @keyframes px-some-capa { to { opacity: 0; visibility: hidden; } }
 .px-transicao { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 10000; pointer-events: none; image-rendering: pixelated; }
 
-/* ---------- Movimento reduzido ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
-  .px-revela { opacity: 1 !important; transform: none !important; translate: none !important; scale: none !important; }
-  body::after { display: none; }
+/* ---------- Modos de animação (html[data-anim], ver pixel.js) ---------- */
+/* Desligado: padrão de quem pede "reduzir movimento" no sistema, ou escolhido no botão do rodapé */
+html[data-anim="desligado"] *, html[data-anim="desligado"] *::before, html[data-anim="desligado"] *::after {
+  animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important;
 }
+html[data-anim="desligado"] .px-revela { opacity: 1 !important; transform: none !important; translate: none !important; scale: none !important; }
+html[data-anim="desligado"] body::after { display: none; }
+/* Sem o script do <head> (não deveria acontecer): segue o sistema */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-anim]) *, html:not([data-anim]) *::before, html:not([data-anim]) *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+  html:not([data-anim]) body::after { display: none; }
+}
+/* Leve: sem as linhas de CRT por cima da tela (recompor a tela inteira pesa em vídeo integrado) */
+html[data-anim="leve"] body::after { display: none; }
+html[data-anim="leve"] :is(.card-link, .entidade, .carta-g, .criacao-card, .conceito, .condicao-card, .country) { will-change: auto; }
+
+/* Botão "Animações" no rodapé */
+.px-anim-botao {
+  font-family: var(--font-ui); font-size: 11px; text-transform: uppercase; letter-spacing: .02em;
+  color: var(--text-dim); background: var(--nigredo); border: 2px solid var(--line); padding: 6px 10px;
+  box-shadow: 2px 2px 0 #000; cursor: inherit; transition: color .15s, border-color .15s, translate .1s;
+}
+.px-anim-botao b { color: var(--ouro); font-weight: 400; }
+.px-anim-botao:hover, .px-anim-botao:focus-visible { color: #fff; border-color: var(--ouro-d); }
+.px-anim-botao:active { translate: 1px 1px; box-shadow: 1px 1px 0 #000; }
 
 /* ---------- Meu perfil (perfil.html) ---------- */
 .btn-perigo { --face: #3a0f16; --fundo: #1a0509; --borda: var(--rubedo); color: #ffb3ba; }

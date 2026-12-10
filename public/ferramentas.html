@@ -42,7 +42,7 @@
     })();
   </script>
   <link rel="stylesheet" href="css/pixel.css">
-  <script>if(sessionStorage.getItem("px-transicao"))document.documentElement.classList.add("px-entrando")</script>
+  <script>(function(d,m){try{m=localStorage.getItem("px-animacoes")}catch(e){}if(!/^(completo|leve|desligado)$/.test(m||""))m=matchMedia("(prefers-reduced-motion: reduce)").matches?"desligado":(navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2?"leve":"completo";d.dataset.anim=m;if(m!=="desligado"&&sessionStorage.getItem("px-transicao"))d.classList.add("px-entrando")})(document.documentElement)</script>
 </head>
 <body>
 <main id="conteudo">

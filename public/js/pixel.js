@@ -1,9 +1,17 @@
 // Aster66 — camada "jogo em pixel art".
 // Fundo animado (nebulosa pontilhada + estrelas + brasas), partículas do cursor e do clique,
 // cena do céu de Aster em pixel na home, inclinação das cartas, revelação ao rolar
-// e transição de tela em blocos entre as páginas. Tudo respeita "reduzir movimento".
+// e transição de tela em blocos entre as páginas.
+// Três modos (html[data-anim], escolhido no <head> de cada página e trocado pelo botão do rodapé):
+//   completo  — tudo;
+//   leve      — nebulosa parada, céu e cena a ~30 quadros/s, sem as linhas de CRT (PCs fracos);
+//   desligado — sem movimento (padrão de quem pede "reduzir movimento" no sistema).
 (() => {
-  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const raiz = document.documentElement;
+  const MODOS = ["completo", "leve", "desligado"];
+  if (!MODOS.includes(raiz.dataset.anim)) raiz.dataset.anim = matchMedia("(prefers-reduced-motion: reduce)").matches ? "desligado" : "completo";
+  const calmo = raiz.dataset.anim === "desligado";
+  let leve = raiz.dataset.anim === "leve";
   const PALETA = { nigredo: "#08080a", albedo: "#ffffff", rubedo: "#c91d2e", ouro: "#e5a93c" };
   const hex = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   // Uint32 em little-endian: 0xAABBGGRR
@@ -163,12 +171,36 @@
   let redim;
   addEventListener("resize", () => { clearTimeout(redim); redim = setTimeout(dimensionar, 120); });
 
-  let ultimaNeb = 0;
+  // Modo leve automático: se a nebulosa custar caro neste aparelho, ela para e o resto cai para ~30 quadros/s.
+  // Só vale para esta visita (não é salvo), e não acontece se a pessoa já escolheu um modo no botão.
+  let escolhido = null;
+  try { escolhido = localStorage.getItem("px-animacoes"); } catch {}
+  const amostras = [];
+  function medir(custo) {
+    if (leve || escolhido || amostras.length >= 24) return;
+    amostras.push(custo);
+    if (amostras.length < 24) return;
+    amostras.sort((a, b) => a - b);
+    if (amostras[12] > 6) {                       // mediana acima de 6 ms por meia tela
+      leve = true;
+      raiz.dataset.anim = "leve";
+      desenharNebulosa(performance.now() / 1000);
+      atualizarBotao();
+    }
+  }
+
+  let ultimaNeb = 0, ultimoCeu = 0, faiscasLimpas = true;
   function quadro(ms) {
     const t = ms / 1000;
-    if (ms - ultimaNeb > 60) { desenharNebulosa(t, false); ultimaNeb = ms; }   // nebulosa lenta: meia tela a cada ~60 ms
-    desenharCeu(t);
-    desenharFaiscas();
+    if (!leve && ms - ultimaNeb > 60) {             // nebulosa lenta: meia tela a cada ~60 ms
+      const t0 = performance.now();
+      desenharNebulosa(t, false);
+      medir(performance.now() - t0);
+      ultimaNeb = ms;
+    }
+    if (!leve || ms - ultimoCeu >= 32) { desenharCeu(t); ultimoCeu = ms; }
+    if (faiscas.length) { desenharFaiscas(); faiscasLimpas = false; }
+    else if (!faiscasLimpas) { fctx.clearRect(0, 0, fW, fH); faiscasLimpas = true; }
     requestAnimationFrame(quadro);
   }
   if (calmo) desenharCeu(0); else requestAnimationFrame(quadro);
@@ -201,8 +233,13 @@
     const C = 64;
     const hexa = [0, 1, 2, 3, 4, 5].map((k) => { const a = -Math.PI / 2 + k * Math.PI / 3; return [C + Math.cos(a) * 38, C + Math.sin(a) * 38]; });
     const brilhos = Array.from({ length: 14 }, () => ({ x: Math.random() * R, y: Math.random() * R, f: Math.random() * 6 }));
+    // Pausa quando a cena sai da tela; no modo leve, ~30 quadros/s
+    let naTela = true, ultimaCena = -1e9;
+    if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { naTela = en.isIntersecting; }).observe(cv);
 
     const cena = (ms) => {
+      if (ultimaCena > 0 && (!naTela || (leve && ms - ultimaCena < 32))) { requestAnimationFrame(cena); return; }
+      ultimaCena = ms;
       const t = ms / 1000;
       x.clearRect(0, 0, R, R);
       // brilhos de fundo
@@ -354,6 +391,34 @@
       el.classList.remove("px-inclina");
       el.style.setProperty("--rx", "0deg");
       el.style.setProperty("--ry", "0deg");
+    });
+  }
+
+  // ---------- Botão "Animações" no rodapé ----------
+  const NOMES = { completo: "completas", leve: "leves", desligado: "desligadas" };
+  let botaoAnim = null;
+  function atualizarBotao() {
+    if (!botaoAnim) return;
+    const m = raiz.dataset.anim;
+    const auto = !escolhido && m !== "completo";
+    botaoAnim.querySelector("b").textContent = NOMES[m] + (auto ? " (auto)" : "");
+    botaoAnim.setAttribute("aria-label", `Animações: ${NOMES[m]}${auto ? ", escolhidas automaticamente" : ""}. Clique para trocar.`);
+  }
+  const rodape = document.querySelector(".site-footer .wrap");
+  if (rodape) {
+    botaoAnim = document.createElement("button");
+    botaoAnim.type = "button";
+    botaoAnim.className = "px-anim-botao";
+    botaoAnim.title = "Trocar entre animações completas, leves (para computadores mais fracos) e desligadas";
+    botaoAnim.innerHTML = '<span aria-hidden="true">✦</span> Animações: <b></b>';
+    rodape.append(botaoAnim);
+    atualizarBotao();
+    botaoAnim.addEventListener("click", () => {
+      const prox = MODOS[(MODOS.indexOf(raiz.dataset.anim) + 1) % MODOS.length];
+      try { localStorage.setItem("px-animacoes", prox); } catch {}
+      // Recarrega para ligar ou desligar tudo de uma vez (o navegador devolve a rolagem)
+      sessionStorage.removeItem("px-transicao");
+      location.reload();
     });
   }
 
